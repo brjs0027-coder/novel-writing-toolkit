@@ -1,4 +1,4 @@
-# Web小説の執筆に使える6つのSkill
+# Web小説の執筆に使える8つのSkill
 
 [简体中文](README.md)　／　日本語
 
@@ -7,6 +7,8 @@
 [![日本語版 ZIP](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E%E7%89%88-ZIP-196A58?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-skills-ja.zip) [![日本語版のダウンロード数](https://img.shields.io/github/downloads/brjs0027-coder/novel-writing-toolkit/novel-writing-skills-ja.zip?displayAssetName=false&style=for-the-badge&label=%E6%97%A5%E6%9C%AC%E8%AA%9E%E7%89%88%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E6%95%B0&color=315B87)](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest)
 
 [日本語版をダウンロードする（ZIP）](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-skills-ja.zip)　·　[ファイルを個別に読む](ja-skills/)　·　[スマホで原稿を直す](#スマホで原稿を直す)
+
+[中国語・日本語・英語の小説ローカライズ用スキルセット（ZIP）](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-localization-skills.zip)
 
 ## 最初に試すなら
 
@@ -24,8 +26,10 @@
 | 複数の場面から主人公の判断基準や行動パターンを読み取る | [主人公の行動分析](ja-skills/protagonist-persona-extractor-ja/SKILL.md) |
 | 読者層や競合作品を調べ、連載の企画を絞り込む | [題材選びと企画](ja-skills/novel-market-topic-scout-ja/SKILL.md) |
 | 英語圏の読者に合わせて語り口や一話の長さを調整する | [英語での執筆とローカライズ](ja-skills/english-webnovel-craft-ja/SKILL.md) |
+| 日本語の小説を中国語に訳す | [中国語への翻訳](ja-skills/japanese-to-chinese-novel-craft-ja/SKILL.md) |
+| 中国語や英語の小説を日本語に訳す | [日本語への翻訳](ja-skills/foreign-to-japanese-webnovel-craft-ja/SKILL.md) |
 
-ZIPを解凍すると、`ja-skills` の中に6つのフォルダがあります。使いたいものだけ選んでください。各フォルダの `SKILL.md` に、AIへの指示が日本語で書かれています。スマホで原稿を直したい方は、下のツールを別途ダウンロードしてください。
+ZIPを解凍すると、`ja-skills` の中に8つのフォルダがあります。使いたいものだけ選んでください。各フォルダの `SKILL.md` に、AIへの指示が日本語で書かれています。スマホで原稿を直したい方は、下のツールを別途ダウンロードしてください。
 
 ## スマホで原稿を直す
 

@@ -1,6 +1,6 @@
 # 小说写作工具箱
 
-[日本語版の使い方](README.ja.md)　·　[日本語版 ZIP（6 Skills）](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-skills-ja.zip)
+[日本語版の使い方](README.ja.md)　·　[日本語版 ZIP（8 Skills）](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-skills-ja.zip)
 
 用手机或电脑逐段对照两版原文，边读边选，随手改稿。把自己反复改过的句子交给 AI，找出你在对白、节奏和用词上的偏好，留给下一章参考。
 
@@ -10,13 +10,19 @@
 
 ## 中日双语审稿工具
 
+**[单独下载中日英小说互译套件（ZIP）](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-localization-skills.zip)**
+
+[07 英文写作与改写](07_英文小说写作Skill_english-webnovel-craft.md)　·　[08 日译中](08_日文书转中文小说Skill_japanese-to-chinese-novel-craft.md)　·　[09 中英转日文](09_中英转日文小说Skill_japanese-webnovel-craft.md)　·　[10 英译中](10_英文书转中文小说Skill_english-to-chinese-novel-craft.md)
+
+使用 08 时，请把 [references](references/) 文件夹和 08 文件放在同一目录。
+
 [单独下载审稿工具 ZIP](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/manuscript-review.zip)　·　[日本語の使い方](README.ja.md#スマホで原稿を直す)
 
 右上角可以切换简体中文和日语。手机扫码后沿用电脑网页当前的语言。导入日文合订稿时，可按「第1話」「第二章」「プロローグ」「エピローグ」等标题拆分。压缩包内附中日文说明和两种语言的改稿习惯分析 Skill。
 
 ## 从哪里开始
 
-新版工具箱包含中日双语审稿工具，以及中文、日文写作 Skill 各六份。Skill 是写给 AI 的工作说明，打开 Markdown 文件就能读。只想用写作规则的话，选一份发给 AI 即可，无需安装审稿工具。
+新版工具箱包含中日双语审稿工具，以及九份中文说明的 Skill 和八份日文说明的 Skill。Skill 是写给 AI 的工作说明，打开 Markdown 文件就能读。只想用写作规则的话，选一份发给 AI 即可，无需安装审稿工具。
 
 ## 在手机上改第一章
 

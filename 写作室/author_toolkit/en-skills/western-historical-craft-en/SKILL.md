@@ -5,6 +5,8 @@ description: Plan or edit historical fiction from the medieval Levant and Byzant
 
 # Western historical fiction
 
+**Dialogue and follow-through**　商人や指揮官が問いただす前に、抜けた記帳、荷車の遅れ、届いた報せなどを見せる。帳簿の数字を読み上げるより、相手が何を疑っているかに答えさせる。口を挟んだ人物への応答を飛ばさず、元手がないなら何を担保に前金を得るのかまで描く。
+
 Use the requested story language. Apply this to history and historically grounded low fantasy. Keep the separate Westeros setting out. Before writing, record the year, region, political authority, rite, class, oath or contract, coin, means of travel and what the viewpoint character can know. Treat the following dates as editorial checks. Verify local adoption separately and mark uncertainty.
 
 ## Select the relevant pressure

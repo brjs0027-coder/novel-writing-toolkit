@@ -4,7 +4,7 @@
 
 Keep your novels on your computer and work with the AI client you already use. When you need a break from your desk, open the same chapter on your phone. Leave notes next to the lines that bother you. Back at your computer, send the text and notes together, then keep the original opening, take the new ending, and edit anything in between.
 
-[**Windows portable**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-toolkit.zip) · [**macOS source package**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/writing-room-macos.zip) · [Release notes and checksums](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest)
+[**Windows portable**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-toolkit.zip) · [**macOS source package**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/writing-room-macos.zip) · [Release notes and checksums](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest) · [Download all 21 Skills separately](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/MAX-writing-skills.zip)
 
 ![The English bookshelf with sample titles in the manuscript language](写作室/docs/English.png)
 

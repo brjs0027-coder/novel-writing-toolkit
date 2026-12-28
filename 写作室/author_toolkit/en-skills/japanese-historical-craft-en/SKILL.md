@@ -5,6 +5,8 @@ description: Draft or audit premodern Japanese fiction from Asuka to the Bakumat
 
 # Premodern Japan in fiction
 
+**Dialogue and follow-through**　主従の距離は呼び方や遠慮に出す。時代らしさを狙って日常のやり取りまで書状のように切り詰めない。帳面や報告を受けてから疑問を口にさせ、家臣が口を挟めば、誰が誰に答えたかを明確にする。兵糧の不足を補う手立ても示す。
+
 Write in the requested manuscript language. In Chinese use natural vernacular and retain Japanese institutions where they matter. In Japanese adjust politeness to rank, audience and occasion. Avoid borrowed martial-arts gestures, Qing court language, anime catchphrases, modern military slogans and present-day territorial rhetoric. Never romanticize imperial aggression or maritime raiding. Possible outward-facing plots include maritime trade, licensed exchanges, action against piracy or northern and southern voyages. Show the interests of communities affected.
 
 ## Anchor authority before dialogue

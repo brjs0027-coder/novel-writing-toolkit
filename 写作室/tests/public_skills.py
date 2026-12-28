@@ -78,6 +78,30 @@ def run(folder):
                 assert store.book(c,b)['cfg']['skills']==pick
                 engine.control(c,j,'cancel')
     print('PASS 9 actual request bodies in 3 languages from a paired caller with complete 21 + 03 + 04; no paid inference')
+    # In a six-Skill selection, a long chapter can leave only a few thousand
+    # characters per Skill. Confirm the actual first editorial instruction
+    # survives both the limited and the expanded request, including aliases.
+    seen=set()
+    for language in sc.LANGUAGES:
+        pool=[k for k,row in idx.items() if row['language']==language and (
+              row['number'] in (2,3,4,5,21,*range(7,19)) or
+              row['family'] in ('web-novel-prose-craft','pragmatic-leader-protagonist'))]
+        assert len(pool)==19
+        for offset in range(0,len(pool),6):
+            keys=(pool+pool)[offset:offset+6]
+            short=sc.material(model.DATA,keys)
+            assert list(short)==keys and sum(map(len,short.values()))<=sc.BUDGET
+            ctx={'正文':'他翻开账本。'*6300}
+            sc.fill_context(model.DATA,keys,ctx)
+            shared=ctx['本书选定技能']
+            for k in keys:
+                raw=paths[k].read_text('utf8').split('\n---',1)[1].lstrip()
+                first=re.sub(r'^# [^\n]+\n','',raw).strip().split('\n\n')[0]
+                assert len(first)>20 and first in short[k] and first in shared[k],(language,k)
+                seen.add(k)
+            assert len(model.enc(ctx))<=69000
+    assert len(seen)==57
+    print('PASS 57 complete lead instructions in six-Skill combinations, both limited and long-chapter contexts')
     # Even with a matching filename, a private installation gets no PUBLIC badge or higher budget.
     native=sc.HOME/'.gemini/config/skills/carbon-pure-novel-craft/SKILL.md'
     native.parent.mkdir(parents=True)

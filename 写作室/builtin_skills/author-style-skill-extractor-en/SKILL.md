@@ -5,6 +5,8 @@ description: Extract separate prose and protagonist skills from an author's arch
 
 # From manuscripts to reusable writing guidance
 
+**Dialogue and follow-through**　会話の技法を拾うときは、誰が誰に何を尋ね、その返事で何が変わったかを追う。地の文を隠し、意図した言いよどみと、語を削りすぎて意味が通らない台詞を分ける。受け答えの仕方や因果の見せ方を残し、見本の固有名詞や金額は持ち込まない。
+
 Work in English for the report and instructions. Keep samples in their own languages, write new fiction in the requested target language and adapt measurements to its script. Use only supplied or authorized material. If the purpose remains unclear, ask once which of these three jobs is intended.
 
 - **A · Author archive.** Preserve the writer's ease, dialogue, chapter time span and characteristic decisions. Separate a stray verbal tic from a durable preference.

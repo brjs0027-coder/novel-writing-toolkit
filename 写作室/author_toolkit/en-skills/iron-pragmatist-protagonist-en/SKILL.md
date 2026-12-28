@@ -5,6 +5,8 @@ description: Write a pragmatic ruler or commander in historical, political, mili
 
 # The person in command
 
+**Dialogue and follow-through**　帳面を見る、報告を受けるなど、主役が疑問を持ったきっかけを置く。「まだ入金もないのに、その金を何に使うんだ？」なら短くても用件が通る。帳簿の数字や地の文の動詞をそのまま復唱させない。三人での交渉では誰に答えるかを示し、資金繰りを語るなら、誰に何を見せて前金を取るのかまで言わせる。
+
 Use for outlining, drafting and revising a protagonist who actually leads a faction, army or state. Explain choices in English. Keep the novel's requested language, rank conventions, technology and moral setting. This governs judgment and voice and can coexist with any book's style. Keep planning notes outside the prose.
 
 ## Work the problem at the right rank

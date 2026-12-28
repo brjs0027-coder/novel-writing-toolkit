@@ -5,6 +5,8 @@ description: Pure single-model commercial novel drafting and full-book anti-AI o
 
 # Pure `Gemini Carbon (Medium)` ("4C Medium") Single-Model Novel Drafting & Anti-AI Overhaul (`carbon-pure-novel-craft-en`)
 
+**Dialogue and follow-through**　地の文を隠して台詞だけを読む。「まだ手付金ももらってないのに、今そのお金を何に使うの？」なら自然に用件が伝わる。地の文の細かな金額や硬い動詞を復唱させない。第三者が割って入ったら誰に答えるかを示す。仕入れの元手がなければ、在庫で見本を作って買い手に前金を頼むところまで描く。謎めいた決め台詞で手順を省かず、何往復も噛み合わないときはやり取り全体を書き直す。
+
 > **Scope**: Designed for end-to-end single-model commercial serialized fiction drafting and full-manuscript anti-AI revision using **`Gemini Carbon (Medium)` (`4C Medium`)** alone—without multi-model patchwork or external storyboard handoffs. Pairs directly with universal prose craft (`web-novel-prose-craft` / `novel-three-layer-architect`), protagonist persona plugins (`iron-pragmatist-protagonist`), and period/genre historical craft modules.
 
 ---

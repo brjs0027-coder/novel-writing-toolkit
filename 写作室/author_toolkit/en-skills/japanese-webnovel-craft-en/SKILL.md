@@ -5,6 +5,8 @@ description: Plan, write, adapt or audit Japanese serialized fiction in natural 
 
 # Writing a Japanese web serial
 
+**Dialogue and follow-through**　親しい相手なら「まだ手付金ももらってないのに、今そのお金を何に使うの？」。商談なら「まだ手付金も頂いていませんが、そのお金は何にお使いですか」。関係に合わせて語尾を選び、字数のために肝心の動詞を削らない。第三者の問いを飛ばして元の相手に戻るときは、視線や呼びかけを添える。結果につながる一手も抜かさない。
+
 Use English for requested editing notes. Write the actual episode, outline or synopsis in Japanese. Direct author revisions take precedence over book conventions, setting research and these defaults. Keep unrelated books out of the response. Honor fixed paragraph IDs or structured fields. When translating faithfully, preserve facts, ambiguity, voice, figures and order of revelation. Apply plot changes only within an adaptation or drafting brief.
 
 ## Choose a voice before the first line

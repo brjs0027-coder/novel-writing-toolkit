@@ -5,6 +5,8 @@ description: Plan or revise secular Chinese historical fiction by checking the d
 
 # Secular Chinese historical fiction
 
+**Dialogue and follow-through**　中国史の場面では、身分や立場を呼び方と物の言い方に反映する。日常の問いまで公文書のように縮めない。帳面の不足に目を留めてから尋ねさせ、複数の家臣がいるなら誰に答えを求めたかを示す。不足を埋めた手立ても一つ具体的に描く。
+
 Write the story in the requested target language. Keep Chinese terms where they carry a distinction that translation would erase. This guide covers court, frontier, trade and invented dynasties grounded in a specific period. Separate house conventions and planning estimates from established evidence.
 
 ## Pin the scene to a reign

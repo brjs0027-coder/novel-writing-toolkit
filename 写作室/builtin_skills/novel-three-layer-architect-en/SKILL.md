@@ -5,6 +5,8 @@ description: "Plan, draft and revise a scene in three passes while preserving th
 
 # From event to finished passage
 
+**Dialogue and follow-through**　地の文を隠して会話を読む。「まだ手付金ももらってないのに、今そのお金を何に使うの？」と聞かれたら、相手が気にしている使い道に答える。地の文の細かな金額まで言い直さない。第三者が割り込めば、誰に向き直ったのかを示す。仕入れの元手がなければ、見本を持ち込んで前金を受け取るなど、実行できる手順を一つ描く。共通の文体には判断の仕方を、個々の数字は作品側に残す。
+
 Use only the selected guidance. Unless the author has authorized file edits or changes of model, return proposed changes and use the current model for each pass.
 
 Use the current task's format and manuscript language. Draw general craft from L1, setting constraints from L2 and current facts from L3. Apply a character profile only to its owner. Keep planning notes out of finished prose.

@@ -4,7 +4,7 @@
 
 長い原稿を読み返すとき、ずっとパソコンの前にいる必要はありません。スマホで気になった段落にコメントを残し、パソコンに戻ったら、いつも使っている AI に本文とコメントをまとめて渡せます。修正案を見比べて、どの文章を残すかは自分で決められます。
 
-[**Windows 版**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-toolkit.zip) · [**macOS ソース版**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/writing-room-macos.zip) · [リリースとチェックサム](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest)
+[**Windows 版**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-toolkit.zip) · [**macOS ソース版**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/writing-room-macos.zip) · [リリースとチェックサム](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest) · [公開 Skill 21 種をまとめて入手](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/MAX-writing-skills.zip)
 
 ![日本語の本棚。作品名は原文のまま表示されます。](写作室/docs/日本語.png)
 

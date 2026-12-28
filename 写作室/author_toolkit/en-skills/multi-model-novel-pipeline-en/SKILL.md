@@ -5,6 +5,8 @@ description: Plan a lower-cost serial production run with Carbon scene cards, ta
 
 # Budgeted serial production
 
+**Dialogue and follow-through**　台詞だけを切り出さず、きっかけの動作と前後のやり取りを添えて引き継ぐ。次の担当は誰の疑問にどう答える場面かを確かめ、第三者の割り込みも含めて自然な口調に整える。策が実現するまでの具体的な一手を確認し、会話全体で読み返してから返す。
+
 Use for model combinations, chapter batches, director cards or a light correction pass. Give operating notes in English. Preserve the author’s manuscript language. Counts below are Chinese characters, so use equivalent scene density and the author's length target for other languages. Treat the original aim of roughly 80% less premium output and two to three times the drafting speed as targets. Record actual use if available. A full second rendering of a fast draft defeats that budget.
 
 ## 1. Direct a batch

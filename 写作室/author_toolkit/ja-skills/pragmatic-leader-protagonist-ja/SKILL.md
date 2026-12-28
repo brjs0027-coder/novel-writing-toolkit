@@ -5,6 +5,8 @@ description: "現実的な指導者を描くときに使う。手持ちの資源
 
 # 実利主義リーダー主人公スタイルプラグイン（`pragmatic-leader-protagonist-ja`）
 
+**台詞と行動のつながり**　Let a practical leader see the entry or hear the report before asking about it. “We haven’t been paid yet. What do you need that money for?” is brisk and easy to say. Avoid clipped noun clusters and suspiciously exact echoes of the ledger. Deal with one interlocutor’s objection before turning to the next. When cash is short, name the stock, the buyer and the step that secures an advance.
+
 本モジュールは作品横断で着脱可能な人物スタイルプラグイン（`[スロット P1]`）であり、特定の時代や世界観から切り離して、主人公の**意思決定基準、権限階層（何を握り何を任せるか）、難局の崩し方、人間味と内外の温度差、および素朴で力まない話し方**を規定する。
 
 ---

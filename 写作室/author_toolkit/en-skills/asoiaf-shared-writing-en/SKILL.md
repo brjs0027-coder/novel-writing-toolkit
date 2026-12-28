@@ -5,6 +5,8 @@ description: Draft and audit Westeros and Essos fiction against a book-specific 
 
 # Continuity for Westeros and Essos
 
+**Dialogue and follow-through**　宮廷では、読者の知識と各人が耳にしたことを分ける。命令や脅しも、口に出して自然な長さにする。第三者が割って入れば、誰が答え、誰があえて取り合わなかったかを描く。思惑は隠しても、兵や金をどう動かせたかは読者に伝える。
+
 Work in the requested manuscript language. English instructions do not require English prose. Use this setting layer only for these fictional continents. An author's precise correction takes precedence, followed by this book's established rules, these setting conventions and finally general craft. Keep the lead's voice, original cast, ship names, inventions and divergences inside one book.
 
 ## Before drafting

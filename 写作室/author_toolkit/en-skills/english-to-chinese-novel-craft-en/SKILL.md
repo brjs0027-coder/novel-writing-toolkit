@@ -5,6 +5,8 @@ description: Translate, adapt or audit an English novel into fluent Simplified C
 
 # English source, Chinese serial
 
+**Dialogue and follow-through**　英語の長い修飾句や地の文の正確な金額を、中国語の台詞に詰め込まない。誰に何を聞いているのかが分かる語順と日常の動詞で言い直す。三人目の発言のあと、誰のどの言葉を受けた返事かをたどり、次の行動を可能にした条件が訳から抜けていないか確かめる。
+
 Work in English for editorial notes. Deliver the novel itself in Simplified Chinese. Apply the author's corrections first, then the supplied book glossary, continuity, genre and viewpoint rules. Use this craft pass only for English-to-Chinese work. For translation keep every event, clue, negation, quantity, joke's intent and level of certainty. Use the stronger cuts and chapter splits below in an authorized adaptation. A fixed paragraph or JSON contract takes priority over page layout. Never add a recap or notes to a prose-only response.
 
 ## Choose the setting before naming anything

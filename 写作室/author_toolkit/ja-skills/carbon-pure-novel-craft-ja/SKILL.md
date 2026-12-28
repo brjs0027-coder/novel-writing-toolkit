@@ -5,6 +5,8 @@ description: Gemini Carbon (Medium)（「4C中位ティア」）単独での一�
 
 # 純 `Gemini Carbon (Medium)`（4C中位ティア）シングルモデル直筆・脱AI臭改稿スキル（`carbon-pure-novel-craft-ja`）
 
+**台詞と行動のつながり**　Read the exchange once without the narration. “We haven’t even got the deposit yet. What do you need that money for?” is a question somebody might ask. Avoid echoing the narrator’s exact sum or formal verb. Answer the immediate concern. If someone cuts in, make the next addressee clear. A cash-strapped seller can use existing stock to make a sample, then ask a buyer for an advance. Show that step instead of ending on a riddle. If several turns fail, rewrite the exchange together.
+
 > **位置づけ**：本スキルは **純 `Gemini Carbon (Medium)`（通称 `4C中位ティア`）単独での商業連載小説の一気通貫執筆、および既存長編小説の全巻「脱AI臭」オーバーホール** 専用に設計されている。複数モデルの継ぎ接ぎ代筆や外部絵コンテの中継ぎを行わず、汎用文体スキル（`novel-three-layer-architect-ja` / `japanese-webnovel-craft`）、主人公造形プラグイン（`iron-pragmatist-protagonist-ja`）、および各時代考証スキル（日本史／西洋史／中国史／ファンタジー等）とそのまま組み合わせて使用できる。
 
 ---

@@ -5,6 +5,8 @@ description: Draft, revise or audit Chinese commercial web fiction in any genre,
 
 # Chinese web fiction with forward motion
 
+**Dialogue and follow-through**　説明の重複を削るときも、人物が次の行動に移れるようになったきっかけは残す。帳面を見て「まだ入金もないのに、今そのお金を何に使うの？」と聞く。台詞だけで読んで、削りすぎた言葉を戻す。三人目の問いに答えるか、あえて後に回したことを示す。決断と結果の間に、必要な行動や代償を置く。
+
 Use English to explain an edit when asked. The chapter, dialogue and replacement sentences are Chinese. Respect the author's exact choices above supplied book rules, then genre conventions, then these defaults. Limit changes to the requested passage. In a line edit, preserve the outcome, viewpoint, voice and intentional ambiguity. In an audit, anchor each material problem to a quotation, its effect and a complete replacement. If only prose is requested, keep checks out of the chapter.
 
 ## Four decisions before polishing words

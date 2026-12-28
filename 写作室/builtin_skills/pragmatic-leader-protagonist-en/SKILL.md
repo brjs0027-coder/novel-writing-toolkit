@@ -5,6 +5,8 @@ description: "Guide a practical leader's choices, delegation, speech and private
 
 # A leader who can count the cost
 
+**Dialogue and follow-through**　帳面を見る、報告を受けるなど、主役が疑問を持ったきっかけを置く。「まだ入金もないのに、その金を何に使うんだ？」なら短くても用件が通る。帳簿の数字や地の文の動詞をそのまま復唱させない。三人での交渉では誰に答えるかを示し、資金繰りを語るなら、誰に何を見せて前金を取るのかまで言わせる。
+
 Honor the book's established character and the current task format. A sensible leader can misjudge a situation. Give each decision a reason visible from what this person knows.
 
 Start with the outcome worth protecting. Distinguish a title from actual control over people, supplies and time. Check what is on hand, what is promised, and what must remain in reserve. If a plan fails that test, reduce it, delay it or abandon it. Let the lost opportunity matter later.

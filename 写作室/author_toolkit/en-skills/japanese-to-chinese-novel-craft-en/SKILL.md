@@ -5,6 +5,8 @@ description: Translate or audit Japanese novels into Simplified Chinese serial f
 
 # Japanese fiction into Simplified Chinese
 
+**Dialogue and follow-through**　日本語で省ける主語や目的語も、中国語で相手や動作が分からなくなるなら補う。たとえば「定金还没收呢，你现在带着钱去干什么？」なら、持ち出す理由を聞いていると分かる。割り込みの前後で返答の相手を取り違えず、行動の理由が訳文から抜け落ちていないか確認する。
+
 Use English for requested editorial discussion and Simplified Chinese for the story. Follow direct author corrections, book-specific terminology and viewpoint rules first. Keep meaning, uncertainty, timing and paragraph IDs intact in faithful translation. Reserve compression, removal of author afterwords and chapter restructuring for authorized adaptation. A required response schema overrides export layout. Return only the requested deliverable.
 
 ## Decide which world the reader is in

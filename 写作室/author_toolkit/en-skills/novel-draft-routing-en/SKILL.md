@@ -5,6 +5,8 @@ description: Route each serial chapter by its hardest scene, protect handoffs an
 
 # Route, hand off, then read in context
 
+**Dialogue and follow-through**　根拠を見る前に尋ねている、台詞が電報調になった、第三者の問いに別の人への返事が続く、策の途中が抜けている。こうした箇所は、発端から返事と結果までを一つのまとまりとして改稿に回す。話をまたぐ会話なら、前話末と次話冒頭も一緒に読む。
+
 Use only the selected guidance. Unless the author has authorized file edits or changes of model, return proposed changes and use the current model for each pass.
 
 Use for a new chapter, a draft comparison or a book-length revision. Coordinate in English and keep the fiction in its requested language. Apply Chinese grammar checks only to Chinese. Treat model tendencies as observations from parallel drafts. Use only available, authorized models. If there is one host, use the corresponding planning and review passes there. Never imply a model switch took place unless it did.

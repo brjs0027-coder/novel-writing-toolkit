@@ -5,6 +5,8 @@ description: Draft, polish and prepare Chinese classical cultivation fiction for
 
 # Classical Chinese cultivation fiction
 
+**Dialogue and follow-through**　術語は正確に、普段の問いかけは口に出せる言葉で書く。薬草や手付けの銀が足りないことに気づいてから尋ねさせる。師弟の会話に客が加われば、誰に答えたのかを明確にする。欠けた薬を何と引き換えに得たかを、謎めいた一言で済ませない。
+
 Use the requested manuscript language. Preserve the book's own realms, relationships and metaphysics. When rules conflict, protect the image and character first, remove redundancy second and repair wording third. Keep this separate from secular historical fiction.
 
 ## Build a scene around a limit

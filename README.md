@@ -4,7 +4,7 @@
 
 把书稿放在自己的电脑上，用自己已经在用的 AI 写小说、改小说。坐久了可以拿起手机，躺着看一章，给不满意的段落写两句批注。回到电脑前，点一次「传给 AI」，正文和修改意见就一起交过去了。
 
-[**下载 Windows 便携版**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-toolkit.zip)　[**下载 macOS 源码版**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/writing-room-macos.zip)　[发布记录与校验值](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest)　[使用说明](写作室/使用说明.md)
+[**下载 Windows 便携版**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-toolkit.zip)　[**下载 macOS 源码版**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/writing-room-macos.zip)　[发布记录与校验值](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest)　[使用说明](写作室/使用说明.md) · [单独下载 21 套公开 Skill（中日英）](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/MAX-writing-skills.zip)
 
 ![写作室首页。左侧是常用操作，右侧可以新建、导入或选择作品，黑猫下面有意见反馈按钮。](写作室/docs/我的书架.png)
 

@@ -5,6 +5,8 @@ description: 中国語の商業連載をジャンル横断で執筆・改稿・�
 
 # 中国語の連載に、読者が先を追える流れを作る
 
+**台詞と行動のつながり**　When cutting repeated narration, keep the step that changes what a character can do. A glance at the ledger can prompt “We haven’t been paid yet. Why are you taking the money out now?” Read the lines alone and put back missing everyday words. Follow each reply to its listener. A third person’s objection must be answered or visibly set aside. Let a resource, a decision or a cost connect the plan to its result.
+
 編集上の説明は日本語、本文・台詞・差し替え文は中国語で書く。作者が直接指定した文、作品の設定、ジャンルの慣習、この手順の順に従う。選択箇所の推敲では事実、視点、意図的な曖昧さを保つ。校閲なら問題の原文と読みにくい理由を示し、中国語の文全体を提案する。本文のみの依頼に検品表を付けない。
 
 ## 文を磨く前に四つの判断をする

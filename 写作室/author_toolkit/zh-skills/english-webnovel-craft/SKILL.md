@@ -13,6 +13,8 @@ description: >-
 
 # Commercial English Serialized Fiction & Prose Craft (`english-webnovel-craft`)
 
+**Dialogue check** Keep ordinary spoken English intact. Track who is answering whom and show the practical step that makes the next action possible.
+
 Master craft guide for writing and adapting commercial English serialized fiction that reads like **authentic, published-grade native English prose** (blending the kinetic clarity of Bernard Cornwell, the political texture of Sharon Kay Penman, and the logistical grit of Christian Cameron with modern web-serial momentum)—never like machine-translated web fiction ("Chinglish") and never like overwritten, self-justifying LLM prose ("AI slop").
 
 > **Progressive Disclosure**: When writing European medieval, Crusades, Papal, Maritime Republic, or Byzantine historical fiction in English, also read [`references/medieval-europe-crusades-en.md`](./references/medieval-europe-crusades-en.md).
@@ -73,7 +75,7 @@ Master craft guide for writing and adapting commercial English serialized fictio
    - **Match Q&A Scale**: Ask directly about operational reality (*"Did the northern outwork hold?"*), never about a micro-prop (*"Are the abatis stakes lashed tight?"*) when the answer reports troop deployment (*"Nardi sealed the north road with infantry at dawn"*).
 4. **Reply to Core Intent (Ban Latching Onto Incidental Words & Ban *"Even if [recap]..."* Padding)**:
    - **Address the speaker's main point, never snap at a throwaway adjective**: When a steward explains that double-baked ship biscuit *"chews hard and rough, yet packed in pitched casks it keeps six months at sea without spoiling"* (core point: **storage durability**), **never** have the ruler snap back at the incidental word *"hard"* (*"I can tell whether bread is hard when I chew it..."*)—go straight at the real fraud (*"Spare me the talk of keeping six months; only your fourth oven went bitter and moldy after eight weeks—what are these black spots?"*).
-   - Hook pushback directly onto the critical new stake without *"Even if we get the walls built up..."* recap padding.
+   - Hook pushback directly onto the critical new stake without *"Even if we get the walls built up..."* recap padding; **never compress spoken dialogue into telegraphic shorthand that real speakers wouldn't utter (*"No deposit yet—pocketing cash where?"* → say naturally *"We haven't even collected the deposit yet—what are you taking that money out for now?"*), never allow three-way `A → B → A` cross-talk where a reply skips the immediately preceding speaker, and never omit the intermediate causal step (`A → B → C`) behind cryptic half-riddles**.
 5. **Ban Ghost Eavesdropping Cut-Ins & Stage-Manager Transitions**:
    - **Establish physical presence first**: Never have two officers talking in a noisy courtyard while the King or commander finishes their sentence like a ghost from five paces up the back stairs (*"Throw a dead ass down a well and Cairo clears it in three days," a voice cut in from the steps behind them*). Seat them in council together or walk the newcomer up first.
    - Ban stage-manager transitions (*"Now that outside matters are settled, let us discuss tonight's business"*), spoken *"First... Second... Third..."* PowerPoint lists, and 150-word single-breath statistical recitations.

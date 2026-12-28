@@ -5,6 +5,8 @@ description: Build a portable protagonist skill from decisions across five scene
 
 # Extract one protagonist's working rules
 
+**Dialogue and follow-through**　主人公の口調は、相手の問い、その時点で知っていること、返事、次の行動を一組にして拾う。決断が早い人物でも、動詞まで削って片言にしない。三人以上の場面では返答の相手を明記し、焦ったときの言いさしを普段の口癖にする前に別の場面と照合する。
+
 Write the analysis and instructions in English. Read the source as written and create test dialogue in the requested fiction language. Keep each lead separate. Extract behavior and speech only. Leave general prose, history and world rules to other layers.
 
 Select A for the author's familiar lead, B for abstracting a reference character or C for diagnosing a draft against a reference. If unclear, ask once. In C compare equivalent scenes and identify which instruction produces a blank face, fussy supervision, constant sarcasm or speeches to adversaries. Retain sound earlier rules and record revisions.

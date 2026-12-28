@@ -5,6 +5,8 @@ description: Calibrate Gemini Helium High or Extra High for Chinese serial ficti
 
 # Gemini Helium · Chinese fiction pass
 
+**Dialogue and follow-through**　Helium が台詞を切り詰めたら、まず誰が、いつ、何をするのかが伝わる言い方に戻す。地の文の金額や堅い動詞を復唱させない。はぐらかす場面でも相手の問いは受け止める。直前の発言者と、解決までに必要な一手が抜けていないかを確かめる。
+
 Use for Chinese prose drafted or polished with Gemini Helium High or Extra High, or on explicit request. Discuss the work in English and keep the manuscript in the author's target language. The examples diagnose Chinese usage. If the requested text is in another language, apply the scene and turn-taking tests there and leave Chinese vocabulary tests inactive. Preserve the book's voice, setting, protagonist and plot constraints. Reuse no sample sentence or stock gesture.
 
 ## Establish the scene before drafting

@@ -345,6 +345,34 @@ function updateDock(){
 }
 const petNames={GPT:'GPT 龙娘',Claude:'Claude 大小姐',Gemini:'Gemini',Local:'Max'}
 let petPoint=null,petPress=null,petScale=Math.max(.65,Math.min(1.75,+localStorage.xjPetScale||1))
+// Keep the caption in an interline gap when the pet floats over the manuscript.
+let hintFrame=0,hintCrown=0
+function placePetHint(){
+ if(hintFrame||!petPoint||petPress||!H?.local)return
+ hintFrame=requestAnimationFrame(()=>{
+  hintFrame=0
+  const scene=$('scene')
+  if(!petPoint||petPress||!scene.classList.contains('free'))return
+  const pet=scene.getBoundingClientRect()
+  if(!pet.width)return
+  const x=pet.left+pet.width/2,top=pet.top,margin=18
+  let bottom=Math.max(margin,top+pet.height*hintCrown/100)
+  const paper=body.getBoundingClientRect(),view=$('reading').getBoundingClientRect()
+  if(paper.width&&x+44>paper.left&&x-44<paper.right&&bottom>Math.max(view.top,paper.top)&&bottom-16<Math.min(view.bottom,paper.bottom)){
+   const style=getComputedStyle(body),line=parseFloat(style.lineHeight)
+   if(line>0){
+    const origin=paper.top+parseFloat(style.paddingTop)-body.scrollTop
+    const nearest=origin+Math.round((bottom-8-origin)/line)*line+8
+    const gap=nearest>bottom+pet.height*.055?nearest-line:nearest
+    if(gap>=margin)bottom=gap
+   }
+  }
+  const rail=$('library'),bounds=rail.getBoundingClientRect()
+  const onRail=x>bounds.left&&x<bounds.right&&bottom>bounds.top&&bottom<bounds.bottom
+  scene.style.setProperty('--hint-color',onRail?getComputedStyle(rail).color:'var(--ink)')
+  scene.style.setProperty('--hint-y',(bottom-top)+'px')
+ })
+}
 function movePet(x,y){
  const node=$('scene'),viewport=window.visualViewport
  node.classList.add('free');$('petHome').hidden=false
@@ -353,6 +381,7 @@ function movePet(x,y){
  if(x!=null)petPoint=[fit((x-(viewport?.offsetLeft||0))/(w||1)),fit((y-(viewport?.offsetTop||0))/(h||1))]
  node.style.left=((viewport?.offsetLeft||0)+w*petPoint[0])+'px'
  node.style.top=((viewport?.offsetTop||0)+h*petPoint[1])+'px'
+ placePetHint()
 }
 acts.petHome=()=>{
  petPoint=null;localStorage.removeItem('xjPetSpot');$('scene').classList.remove('free');$('petHome').hidden=true
@@ -377,6 +406,8 @@ function endPetPress(e){
  if(!p||(e&&e.pointerId!==p.id))return
  clearTimeout(p.timer);petPress=null;document.body.classList.remove('dragOnEdge')
  if(p.moved){
+  $('scene').classList.remove('dragging')
+  placePetHint()
   live.drag(false)
   localStorage.xjPetSpot=JSON.stringify(petPoint)
  }else if(e?.type==='pointerup')acts.petTap()
@@ -394,7 +425,7 @@ function bindPet(c){
   let p=petPress
   if(p&&p.id!==e.pointerId)return
   if(p&&!p.large&&(p.moved||Math.hypot(e.clientX-p.x,e.clientY-p.y)>5)){
-   if(!p.moved){clearTimeout(p.timer);live.drag(true);p.moved=true;$('scene').classList.add('free')}
+   if(!p.moved){clearTimeout(p.timer);live.drag(true);p.moved=true;$('scene').classList.add('free','dragging')}
    live.pull(e.clientX-(p.lastX??p.x),e.clientY-(p.lastY??p.y),e.timeStamp-(p.stamp??e.timeStamp-17))
    p.lastX=e.clientX;p.lastY=e.clientY;p.stamp=e.timeStamp
    movePet(e.clientX-c.offsetWidth*p.u,e.clientY-c.offsetHeight*p.v)
@@ -418,6 +449,7 @@ function motionButtons(){
  if($('petPause'))$('petPause').textContent=$('motion').title
 }
 function alignPet(){
+ $('scene').classList.toggle('computerPet',!!H.local)
  const c=$('actor')
  if(live?.actor===petIdentity(H.host))return
  if($('petPlay'))closePane()
@@ -434,12 +466,28 @@ function animate(){
   if(Array.isArray(a)&&a.length===2&&a.every(x=>Number.isFinite(x)&&x>=0&&x<=1))petPoint=a
  }catch{}
  acts.petScale();updateDock()
+ const scene=$('scene')
+ let scrollEnd
+ const measure=new ResizeObserver(placePetHint)
+ for(const element of [scene,body,$('reading')])measure.observe(element)
+ $('reading').addEventListener('scroll',()=>{
+  if(!petPoint)return
+  scene.classList.add('hintScrolling')
+  clearTimeout(scrollEnd)
+  scrollEnd=setTimeout(()=>{scene.classList.remove('hintScrolling');placePetHint()},130)
+ },{passive:true})
  function frame(t){
   const j=active()||window.outsideJob,working=['running','pausing'].includes(j?.state)
   const reviewOpen=dlg.open&&$('taskPet')&&$('record')?.childElementCount
   const m=preview||(working?(['draft','polish','line','translate'].includes(j.stage)?'write':'read'):reviewOpen||sel?.trim()?'read':Date.now()-lastType<4200?'write':side==='notes'&&$('info').offsetWidth?'read':'idle')
   live.setScene(m)
   if(localStorage.xjHidePet!=='1'&&(!document.body.classList.contains('deskActive')||$('taskPet')?.contains($('actor'))||$('petPlay')))live.tick(t)
+  if(petPoint&&!petPress&&H.local){
+   // The seated pose is lower inside the same 512 × 576 canvas. Keep the caption above the head.
+   const eye=live.frame().eyeY||206
+   const crown=live.actor==='Local'?0:Math.max(0,Math.min(21,Math.round((eye-206)/6)))
+   if(crown!==hintCrown){hintCrown=crown;placePetHint()}
+  }
   const s=ui(paused?'已暂停':working&&!preview?roomDesk.stage(j.stage):m==='write'?'写字中':m==='read'?'读稿中':petNames[live.actor])
   if($('activity').textContent!==s)$('activity').textContent=s
   requestAnimationFrame(frame)

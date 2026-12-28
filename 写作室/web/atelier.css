@@ -1,0 +1,177 @@
+#dialog .speechNote select#vSource{white-space:nowrap;text-overflow:ellipsis}
+@media(max-width:780px){
+ #dialog .speechNote select#vSource{max-width:min(154px,100%);padding:5px}
+}
+/* The editor, its companion and its adaptive book rules share theme variables. */
+.assistRail,.skHabitHint,.hbTop,.hbHead,.hbTools,.hbFoot,.hbTabs,.hbEdit,.talkScope,.talkBy,.talkQuick{display:flex;align-items:center;gap:8px;min-width:0}
+.assistRail button,.skHabitHint button{color:var(--pur);min-height:34px;font-weight:600;font-size:12px;border:1px solid var(--line);background:var(--paper);padding:6px 9px}
+.assistRail #studioEntry{flex:1.1;background:var(--soft);white-space:nowrap}
+.assistRail #habitEntry{flex:1.7;min-width:0}
+#habitEntry span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.assistRail button:hover,.skHabitHint button:hover{border-color:var(--pur)}
+.assistRail .ico,.skHabitHint .ico{width:16px;height:16px}
+.skHabitHint{flex-wrap:wrap;margin:6px 0}
+.skHabitHint button{font-size:13px;background:var(--soft);min-height:32px}
+.hbTask{color:var(--pur)}
+#dialog:has(#habitView){width:min(980px,96vw);max-height:92dvh}
+#habitView,#talkRoom{font:14px/1.6 var(--sans);color:var(--ink);min-width:0;overflow-wrap:anywhere}
+#habitView .hbHead,.talkScope{padding:18px 21px;background:linear-gradient(112deg,var(--soft2),var(--soft));border-radius:17px;justify-content:space-between;gap:20px}
+.hbHead h3{font:600 20px/1.55 var(--sans);margin:3px 0 5px}
+.hbHead small,.talkScope small{color:var(--pur);font-weight:600}
+.hbHead p,.hbSide p{max-width:60ch;font-size:13px;line-height:1.7}
+.hbHead button{flex:none;background:var(--paper)}
+.hbWrap{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(234px,1fr);gap:22px;padding:18px 0}
+.hbMain{min-width:0}
+.hbSide{display:flex;flex-direction:column;gap:13px;min-width:0}
+.hbSide>div{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;border:1px solid var(--line);padding:14px;border-radius:14px;background:var(--paper)}
+.hbSide>div:last-child{background:var(--soft2);border:0}
+.hbSide small{line-height:1.65}
+.hbSide .hbEdit{align-items:stretch;flex-direction:column}
+.hbEdit textarea{font-size:14px;resize:vertical;min-height:74px}
+.hbEdit button{flex:none}
+#habitView button{white-space:normal;font-size:13px;font-weight:500;min-height:35px}
+#habitView .hbTabs{overflow-x:auto;gap:2px;padding-bottom:5px;border-bottom:1px solid var(--line);margin-bottom:12px}
+#habitView .hbTabs button{flex:auto;white-space:nowrap;color:var(--dim);padding:7px 6px}
+#habitView .hbTabs button[aria-pressed=true]{background:var(--soft);color:var(--pur);font-weight:700}
+.hbTabs span{font-size:12px;opacity:.82}
+#habitRows{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.hbCard,.hbSource{border-radius:14px;border:1px solid var(--line);background:var(--paper);overflow:hidden;padding:14px 16px}
+.hbTop{justify-content:space-between;flex-wrap:wrap}
+.hbState{font-size:12px;border-radius:7px;padding:3px 9px;background:var(--soft2);color:var(--dim)}
+.hbState.hbYes{background:var(--soft);color:var(--pur)}
+.hbRule{font-size:16px;line-height:1.7;margin:10px 0 8px}
+.hbCard details,.talkRemember{padding:9px 11px;border-radius:10px;background:var(--soft2);margin:8px 0}
+.hbCard summary,.talkRemember summary{font-size:13px;color:var(--pur);cursor:pointer}
+.hbCard .hbSource{margin-top:7px;padding:10px;border:none}
+.hbSource p{font-size:13px;white-space:pre-wrap;color:var(--pur)}
+.hbMatch,.talkDiff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0}
+.hbMatch>div,.talkDiff>div{padding:9px 12px;border-radius:10px;background:color-mix(in srgb,#ec9166 10%,var(--paper));font:15px/1.72 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere}
+.hbMatch>div+div,.talkDiff>div+div{background:var(--soft2);border-left:2px solid var(--pur)}
+.hbMatch i,.talkDiff small{display:block;font:12px/1.6 var(--sans);margin-bottom:4px;color:var(--dim)}
+.hbEmpty{border:1px dashed var(--line);border-radius:16px;padding:32px 18px;text-align:center;color:var(--dim)}
+.hbEmpty img,.talkEmpty img{width:56px;height:56px;display:block;margin:0 auto 9px}
+.hbEmpty p{font-size:13px;margin:6px 0}
+.hbEmpty b,.talkEmpty b{color:var(--ink);font-size:16px}
+.hbTools,.hbFoot{flex-wrap:wrap;gap:6px}
+.hbFoot{border-top:1px solid var(--line);padding-top:9px;color:var(--pur)}
+#hbTarget>div{max-height:180px;overflow:auto;display:grid;gap:3px;grid-template-columns:minmax(0,1fr)}
+#hbTarget>div button{text-align:left;justify-content:flex-start}
+#hbTarget:empty{display:none}
+#hbTarget b,#hbTarget small{display:block;margin:6px}
+#dialog:has(#talkRoom){width:min(840px,97vw);max-height:min(94dvh,var(--usable,94dvh))}
+#dialog:has(#talkRoom) #panel{padding:15px 20px}
+#talkRoom .talkScope{padding:12px 16px;gap:9px;flex-wrap:wrap;margin:0 0 10px}
+.talkScope>div{min-width:0;flex:1 1 65%}
+.talkScope p{max-height:88px;overflow-y:auto;font:16px/1.65 var(--serif);margin-top:4px;white-space:pre-wrap}
+.talkScope span{font-size:12px;color:var(--pur);font-weight:600}
+#talkRoom .talkAudio,#talkRoom .talkUnused{display:none!important}
+#talkRoom #vPanel{border:0;background:var(--paper);padding:0;gap:10px}
+#talkRoom #vLog{max-height:min(44dvh,530px);padding:0 3px 0 0}
+#talkRoom #vQuestion{min-height:76px;font-size:15px;border-radius:14px}
+#talkMain,.talkFull,#vPanel{min-width:0}
+#vPanel .talkHead b,.talkBy{color:var(--pur);font-size:14px;display:flex;align-items:center;gap:7px}
+#vPanel .talkHead .ico,.talkBy .ico{width:16px;height:16px}
+#vPanel .talkEmpty{background:var(--soft2);border-radius:15px;text-align:center;padding:28px 10px}
+#vPanel .talkQuick{flex-wrap:wrap;gap:6px}
+#dialog #vPanel .talkQuick button{background:var(--soft2);font-weight:500;min-height:32px;border-radius:20px;padding:7px 12px}
+#dialog #vPanel .talkQuick button:hover{background:var(--soft)}
+#dialog #vPanel button#vSend,#dialog #vPanel button.useRewrite,#dialog #vPanel button.pinRule{background:var(--pur);color:var(--paper);font-weight:600}
+#vPanel #vLog section.talkExchange{padding:8px 12px 13px;border-radius:16px;display:flow-root}
+#talkRoom #vLog section.talkExchange{padding:5px 2px 11px;border-radius:0;border-bottom:1px solid var(--line)}
+#vLog .talkQuestion{display:block;width:fit-content;max-width:86%;margin:0 0 12px auto;padding:10px 16px;border-radius:16px 16px 3px 16px;font-size:14px!important;white-space:pre-wrap;background:var(--soft);color:var(--ink)}
+#vLog .talkExchange p{color:var(--ink);font-size:15px}
+#vLog .talkDiff p{font:16px/1.7 var(--serif);margin:0}
+#vLog .talkExchange blockquote{font-size:13px;line-height:1.55;margin:8px 0 12px}
+#vLog .talkAmend{font:16px/1.6 var(--serif);min-height:72px;padding:6px 8px}
+#dialog #vLog .useRewrite{margin-left:auto}
+#vPanel .talkRemember{margin-bottom:0}
+#vPanel .talkRemember .hbEdit{margin-top:8px}
+#talkRoom #talkMemo{display:flex;gap:10px;align-items:center;padding-top:12px}
+#talkRoom #talkMemo label{flex:1 1 60%}
+#talkRoom .talkMore{display:flex;justify-content:flex-end;padding-top:4px}
+#talkRoom .talkMore button{font-size:12px}
+#dialog:has(#revPane #vPanel:not([hidden])) #vLog{max-height:clamp(200px,37vh,425px)}
+@media(max-width:780px){
+ .hbWrap{grid-template-columns:minmax(0,1fr);gap:12px;padding:10px 0}
+ #habitView .hbHead{padding:12px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+ .hbHead h3{font-size:17px}
+ #dialog:has(#habitView) #panel,#dialog:has(#talkRoom) #panel{padding:10px}
+ .hbCard,.hbSide>div{padding:11px 12px}
+ .hbRule{font-size:15px}
+ .hbTabs button{gap:4px}
+ #habitView .hbTabs button{font-size:12px}
+ .hbMatch,.talkDiff{grid-template-columns:minmax(0,1fr)}
+ .hbEdit{align-items:stretch;flex-direction:column}
+ #dialog .speechNote .talkQuick button{font-size:12px}
+ #talkRoom #vLog{max-height:43dvh}
+ #talkRoom #vQuestion,.hbEdit textarea{font-size:16px;min-height:62px}
+ #talkRoom #vPanel{gap:8px}
+ #talkRoom #vPanel .talkEmpty{padding:14px 0}
+ #talkRoom #vPanel .talkEmpty img{height:36px;width:36px}
+ #vPanel .talkHead b,.talkBy{font-size:13px}
+ #talkRoom .talkScope{padding:9px 12px}
+ .talkScope p{font-size:15px}
+}
+@media(max-height:720px){#actions .assistRail button{min-height:30px;padding:5px 7px}#actions{gap:6px}.talkEmpty{display:none}}
+
+#dialog .talkRef{margin:0;padding:0;background:none;border:0;min-width:0}
+.talkRef summary{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px}
+.talkRef summary small{flex:1}
+.talkRef summary span{color:var(--pur);white-space:nowrap}
+.talkRef summary span:after{content:' ﹀';font-size:11px}
+.talkRef[open] summary span:after{content:' ︿'}
+.talkRef>div{margin-top:8px;padding:10px 14px;background:var(--soft2);color:var(--ink);font-size:13px;max-height:175px;overflow-y:auto;border-radius:12px}
+.talkRef>div ul{margin:0;padding-left:18px}
+#talkRoom #vPanel .talkEmpty{display:flex;align-items:center;text-align:left;gap:19px;padding:23px 26px}
+#talkRoom #vPanel .talkEmpty[hidden]{display:none!important}
+#talkRoom #vPanel .talkEmpty img{margin:0}
+.talkEmpty p{font-size:13px;color:var(--dim);margin-top:4px;font-weight:400}
+#actions .assistRail button{font-size:13px;font-weight:600;min-height:37px}
+#actions #studioEntry{border-color:color-mix(in srgb,var(--pur) 27%,var(--paper));background:var(--soft2)}
+#dialog #vPanel #vSend{padding:8px 18px;min-height:38px}
+#vPanel button:focus-visible,#habitView button:focus-visible,.talkRef summary:focus-visible{outline:2px solid var(--pur);outline-offset:1px}
+#revPane .tagTray,#noteEdit .tagTray{grid-template-columns:repeat(3,minmax(0,1fr))}
+#revPane .tagTray button:last-child,#noteEdit .tagTray button:last-child{border-style:dashed;color:var(--pur)}
+@media(max-width:780px){
+ #talkRoom #vLog{max-height:clamp(182px,calc(90dvh - 397px),386px);overscroll-behavior:auto;scroll-padding:4px}
+ #talkRoom #vPanel{gap:7px}
+ #talkRoom .talkScope{margin-bottom:7px}
+ #talkRoom #vPanel .talkEmpty{padding:14px;gap:10px}
+ #talkRoom .talkRef summary{align-items:start}
+ #talkRoom .talkRef summary small{font-size:11px}
+ #talkRoom #vPanel #vQuestion{padding:7px 11px;line-height:1.45;min-height:60px}
+ #talkRoom #vPanel>.vLine:last-child{row-gap:5px}
+ #dialog #vPanel #vSend{padding:7px 10px}
+ #vPanel .talkQuick{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:1px}
+ #dialog .speechNote .talkQuick button{flex-shrink:0;white-space:nowrap}
+ #talkRoom #vLog section.talkExchange{padding:7px 1px 9px}
+ #talkRoom #vLog .talkQuestion{padding:8px 12px;margin-bottom:7px}
+ #talkRoom .talkDiff>div{padding:7px 10px}
+ #talkRoom .talkDiff small{margin-bottom:1px}
+ #talkRoom #vPanel #vLog .talkDiff p{font-size:15px;line-height:1.5}
+}
+@media(max-width:369px),(max-height:720px){
+ #actions .assistRail button{min-height:32px;padding:5px 6px;font-size:12px}
+ #talkRoom #vPanel .talkEmpty{display:none}
+}
+
+#talkRoom .selectExamples[open]>div{max-height:clamp(150px,28dvh,305px);overscroll-behavior:contain;padding:8px 10px}
+#talkRoom .sampleIntro{font-size:12px;color:var(--dim);padding:3px 4px}
+#vPanel .sampleRow{display:grid;cursor:pointer;grid-template-columns:24px minmax(0,1fr);align-items:center;gap:4px;white-space:normal;margin:7px 0;line-height:1.45}
+#vPanel .sampleRow>input{width:18px;height:18px;min-height:0;margin:0 3px;accent-color:var(--pur)}
+#vPanel .sampleRow .hbSource{overflow-wrap:anywhere;padding:9px 12px;font-weight:400}
+#vPanel .sampleRow input:checked+.hbSource{border-color:color-mix(in srgb,var(--pur) 44%,var(--paper))}
+#vPanel .sampleRow input:not(:checked)+.hbSource{opacity:.64}
+#vPanel .sampleRow .hbMatch{margin-bottom:0}
+#vPanel .sampleRow p{margin:2px 0 0}
+#talkRoom .selectExamples[open]~.talkEmpty{display:none!important}
+@media(max-width:780px){
+ #vPanel .sampleRow .hbMatch{grid-template-columns:1fr}
+ #talkRoom .selectExamples[open]>div{max-height:28dvh}
+ #talkRoom .selectExamples summary{flex-wrap:wrap}
+ #talkRoom .selectExamples summary span{white-space:nowrap}
+}
+
+@supports(field-sizing:content){
+ #talkRoom #vPanel #vQuestion{field-sizing:content;max-height:min(132px,22dvh);overflow-y:auto}
+}

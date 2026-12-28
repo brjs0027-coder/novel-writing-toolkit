@@ -1,0 +1,49 @@
+/* MAX's note uses the current room palette, including high-contrast and dark themes. */
+#roomTools [data-act=feedback] .ico{color:var(--accent)}
+#fbReminder{
+ position:fixed;z-index:82;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));
+ width:min(394px,calc(100vw - 40px));max-height:calc(100dvh - 40px);overflow:auto;
+ color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:20px;
+ box-shadow:0 14px 50px #36280e23,0 2px 8px #3827170e;padding:20px 18px 14px;
+ animation:fbHello .25s ease-out both
+}
+@keyframes fbHello{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#fbReminder{animation:none}}
+#fbReminder .fbClose{
+ position:absolute;right:7px;top:7px;width:36px;height:36px;border-radius:50%;padding:0;color:var(--dim)
+}
+#fbReminder .fbClose:hover{background:var(--soft2);color:var(--pur)}
+#fbReminder .fbLead{padding-right:24px}
+.fbNote .fbLead{display:flex;align-items:center;gap:12px}
+.fbNote .fbLead img{width:48px;height:48px;flex:none;border-radius:15px;border:1px solid #2319100a}
+.fbNote .fbLead h3{margin:0;color:var(--ink);font-size:17px;font-weight:700;line-height:1.45;text-wrap:balance}
+.fbNote p{margin:0;line-height:1.55;font-size:14px;color:var(--ink);text-wrap:pretty}
+.fbNote .fbLead p{color:var(--dim);font-size:13px;margin-top:3px}
+.fbNote .fbAsk{margin:15px 0}
+.fbNote .fbAddress{font-size:12px;text-align:center;color:var(--dim);margin:10px 0 0;overflow-wrap:anywhere}
+.fbNote .fbAddress span{user-select:all;cursor:text}
+.fbNote .fbActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fbNote .fbActions a{
+ display:flex;align-items:center;justify-content:center;gap:7px;padding:10px 8px;min-height:44px;
+ font-size:14px;line-height:1.45;text-decoration:none;text-align:center;letter-spacing:0;
+ font-weight:600;border-radius:12px;text-wrap:balance;transition:filter .16s ease
+}
+.fbNote .fbActions .ico{width:18px;height:18px;color:inherit;flex:none}
+.fbNote .fbActions a:hover{filter:brightness(.95)}
+.fbNote .fbActions a:focus-visible{outline:2px solid var(--ribbon);outline-offset:2px}
+.fbNote #fbMail{background:var(--pur);color:var(--paper)}
+.fbNote #fbStar{background:var(--soft);color:var(--pur);border:1px solid var(--line)}
+#dialog:has(#fbMail){width:min(462px,calc(100% - 24px));height:fit-content;margin:auto;border-radius:20px}
+#dialog:has(#fbMail) #panel{padding:20px}
+@media(max-width:530px){
+ #fbReminder{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:calc(100vw - 24px);padding:16px 14px 12px}
+ .fbNote .fbLead{gap:10px}
+ .fbNote .fbLead h3{font-size:16px}
+ .fbNote .fbLead img{width:42px;height:42px;border-radius:13px}
+ .fbNote .fbActions a{font-size:13px;gap:5px;padding:10px 5px}
+ #dialog:has(#fbMail) #panel{padding:16px 14px}
+}
+@media(max-width:371px){
+ .fbNote .fbActions{grid-template-columns:1fr}
+ .fbNote .fbLead{align-items:flex-start}
+}

@@ -1,0 +1,144 @@
+#skillPicker,#skillPicker :is(#skList,#skEditor){
+ display:grid;gap:10px;grid-template-columns:minmax(0,1fr);line-height:1.55;min-width:0
+}
+#skillPicker :is(.skHeading,.skManage,#skSelected,#skPresets,.skFooter,.skActions,.skEditorBar,#skReplacement){
+ display:flex;align-items:center;gap:7px;min-width:0
+}
+#skillPicker button{font-size:13px;line-height:1.4}
+#skillPicker .ico{width:16px;height:16px;flex:none}
+#skillPicker :is(.skHeading,#skSelected,#skPresets,.skActions,.skLanguage){flex-wrap:wrap}
+#skillPicker .skHeading b{font-size:16px;color:var(--pur)}
+#skillPicker .skHeading span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--dim)}
+#skillPicker #skRemoveAll{color:var(--dim);padding:6px}
+#skillPicker .skManage{border-left:1px solid var(--line);padding-left:12px}
+#skillPicker #skNew{padding:9px 13px;background:var(--rose);color:white;border-radius:11px;font-weight:600}
+#skillPicker #skNew .ico{color:inherit}
+#skillPicker #skNew:hover{filter:brightness(1.1)}
+#skillPicker #skSelected{max-height:86px;overflow:auto}
+#skillPicker #skSelected button{border-radius:14px;padding:6px 10px;background:var(--soft);color:var(--pur);max-width:100%}
+#skillPicker #skSelected .ico{width:14px;height:14px}
+#skillPicker .skLanguage{display:flex;align-items:baseline;gap:3px 12px;background:var(--soft2);padding:8px 12px;border-radius:12px}
+#skillPicker .skLanguage b{font-size:13px;color:var(--pur)}
+#skillPicker .skLanguage small:not(.skScope){flex-basis:100%}
+#skillPicker :is(.skLanguage small,#skPresets):empty{display:none}
+#skillPicker #skPresets button{color:var(--ink);background:var(--soft2);padding:6px 10px;border:1px solid var(--line)}
+#skillPicker #skPresets button[aria-pressed=true]{color:var(--pur);border-color:var(--ribbon);background:var(--soft)}
+#skillPicker #skReplacement{font-size:13px;color:var(--pur);justify-content:space-between}
+#skillPicker #skReplacement button{flex:none}
+#skillPicker .skFilter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px) minmax(0,160px);gap:8px}
+#skillPicker #choices{
+ display:grid;align-content:start;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow:auto;
+ overscroll-behavior:contain;height:clamp(210px,calc(88dvh - 410px),500px);padding:2px 6px 2px 1px
+}
+#skillPicker .skItem{display:flex;flex-direction:column;min-width:0;border-radius:14px;background:var(--soft2);border:1px solid var(--line)}
+#skillPicker .skItem:hover,#skillPicker .skItem.chosen{border-color:var(--ribbon)}
+#skillPicker .skItem.chosen{background:var(--soft)}
+#skillPicker .skItem label{display:flex;flex:1;align-items:flex-start;gap:10px;min-width:0;padding:12px 14px 8px;cursor:pointer}
+#skillPicker .skItem input{margin:3px 0 0;flex:none;accent-color:var(--rose)}
+#skillPicker .skItem label>span{min-width:0;display:grid;gap:4px;font-size:13px}
+#skillPicker .skItem b{color:var(--ink);font-size:15px}
+#skillPicker .skItem .skKey{font-family:Consolas,monospace;font-size:11px}
+#skillPicker .skItem .skLocale{display:inline-block;padding:1px 7px;background:var(--paper);color:var(--pur);border-radius:10px;font-weight:600}
+#skillPicker .skOther{background:transparent;border-style:dashed}
+#skillPicker .skOther :is(label,input){cursor:not-allowed}
+#skillPicker .skOther :is(b,.skLocale){color:var(--dim)}
+#skillPicker .skOther .skLocale{background:var(--soft2)}
+#skillPicker .skActions{gap:4px;margin:0 10px 9px}
+#skillPicker .skActions button{color:var(--pur);font-size:12px;padding:6px 8px}
+#skillPicker .skActions .skToggle{margin-left:auto;color:var(--dim)}
+#skillPicker .skActions .skPick{background:var(--paper);border:1px solid var(--line)}
+#skillPicker #skConfirm{padding:10px 12px;border-top:1px solid var(--line);font-size:13px;text-align:right}
+#skillPicker #skConfirm span{display:block;text-align:left;margin-bottom:6px}
+#skillPicker #skConfirm button{padding:8px 10px}
+#skillPicker .skFooter{
+ background:var(--paper);border-top:1px solid var(--line);padding-top:12px;justify-content:space-between;
+ position:sticky;bottom:-26px;padding-bottom:10px;z-index:1
+}
+#skillPicker .skFooter button{flex:none;min-height:42px;font-size:14px;max-width:44%}
+#skillPicker :is(.skWarning,#skMessage,#skSuspended){color:var(--pur);font-size:13px}
+#skillPicker .skEditorBar{justify-content:space-between}
+#skillPicker .skFields{display:grid;grid-template-columns:1fr .62fr 1fr;gap:12px}
+#skillPicker #skText{height:clamp(150px,calc(86dvh - 470px),420px);font:14px/1.65 Consolas,monospace}
+#skillPicker #skName:read-only{color:var(--dim);background:var(--soft2)}
+#skillPicker :is(label,button,.skFooter>div),#translator .box p{overflow-wrap:anywhere;min-width:0;white-space:normal}
+@media(max-width:960px){
+ #skillPicker .skFooter{bottom:-16px}
+}
+@media(max-width:700px){
+ #skillPicker :is(#skList,#skEditor){gap:8px}
+ #skillPicker .skHeading{gap:4px}
+ #skillPicker .skHeading b{font-size:14px}
+ #skillPicker .skManage{border:0;flex:1 0 100%;padding:0;justify-content:space-between;flex-wrap:wrap}
+ #skillPicker .skManage button{flex:1;padding:8px 6px}
+ #skillPicker .skFilter{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6px}
+ #skillPicker .skFilter input{grid-column:1/-1}
+ #skillPicker .skFilter :is(input,select){padding:8px 10px;font-size:15px}
+ #skillPicker #choices{grid-template-columns:minmax(0,1fr);height:clamp(230px,calc(90dvh - 460px),500px);padding:1px;overscroll-behavior:auto}
+ #skillPicker #skPresets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+ #skillPicker #skPresets>*{flex:none}
+ #skillPicker #skSelected{max-height:76px}
+ #skillPicker .skFooter{padding:10px 0;font-size:13px}
+ #skillPicker .skFooter button{padding:9px 11px}
+ #skillPicker .skItem label{padding:12px}
+ #skillPicker .skItem input{width:20px;height:20px}
+ #skillPicker .skActions button{padding:8px 7px}
+ #skillPicker .skFields{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+ #skillPicker .skFields label:first-child{grid-column:1/-1}
+ #skillPicker #skText{height:30dvh;font-size:16px}
+}
+@media(max-width:700px) and (max-height:720px){
+ #skillPicker .skFooter{position:static}
+ #skillPicker .skLanguage{line-height:1.4;padding:6px 9px}
+ #skillPicker button{font-size:12px}
+ #skillPicker .skHeading span{display:none}
+ #skillPicker .skHeading{justify-content:space-between}
+}
+
+#skHost,.skCommit{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+#skHost{margin:8px 0 5px;padding:5px 12px;border-radius:14px;background:var(--soft);font-size:13px}
+#skHost span{opacity:.84}
+#skHost button{margin-left:auto;min-height:32px;padding:4px 11px;font-size:13px}
+#skillPicker .skFooter .skCommit{justify-content:flex-end;flex:1 0 43%;min-width:min(100%,280px)}
+#skillPicker .skFooter .skCommit button{max-width:100%;min-height:39px}
+#skillPicker .skCommit small{width:100%;text-align:right}
+@media(max-width:600px){#skHost button{margin:0}#skillPicker .skFooter .skCommit{justify-content:flex-start}#skillPicker .skCommit small{text-align:left}}
+#skillPicker #skEditor .skFooter{flex-wrap:wrap}#skillPicker #skEditor .skFooter>div:first-child{flex:1 1 210px}
+
+#skillPicker .skRecommend,#skillPicker .skBrainstorm{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;min-width:0}
+#skillPicker .skRecommend:not(:has(button)){display:none}
+#skillPicker #skRecommendation{flex:1 1 280px;line-height:1.6;overflow-wrap:anywhere}
+#skillPicker .skBrainstorm{background:var(--soft);padding:12px;border-radius:12px;align-items:flex-end}
+#skillPicker .skBrainstorm label{flex:1 1 280px;min-width:0}
+#skillPicker .skBrainstorm small{flex-basis:100%;overflow-wrap:anywhere}
+#skillPicker .skBrainstorm button{min-height:40px}
+#skillPicker :is(#skMatch,#skExtract){white-space:normal}
+@media (max-width:530px){#skillPicker .skRecommend button{flex:1 1 auto;padding-inline:7px}#skillPicker #skIdea{font-size:14px}}
+
+#skillPicker .skLanguage{align-items:center}
+#skillPicker #skPublic:not([hidden]){
+ display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:6px 10px;
+ font-weight:650;background:var(--paper);border:1px solid var(--ribbon);border-radius:10px;color:var(--pur)
+}
+#skillPicker #skPublic span,#skillPicker .skNumber{
+ display:inline-block;border-radius:6px;padding:2px 6px;color:var(--pur);background:var(--soft);
+ font-size:11px;font-variant-numeric:tabular-nums;font-weight:700;vertical-align:middle;white-space:nowrap
+}
+#skillPicker #skPublic[aria-pressed=true]{background:var(--pur);color:var(--paper)}
+#skillPicker #skPublic[aria-pressed=true] .ico{color:inherit}
+#skillPicker #skPublic[aria-pressed=true] span{background:var(--paper);color:var(--pur)}
+#skillPicker .skItem .skNumber{margin:0 7px 2px 0;border:1px solid var(--line)}
+#skillPicker .skFilter.skPublicMode{grid-template-columns:minmax(0,1fr) minmax(0,190px)}
+@media(max-width:700px){
+ #skillPicker .skFilter.skPublicMode{grid-template-columns:minmax(0,1fr)}
+ #skillPicker #skPublic:not([hidden]){min-height:38px}
+}
+#skillPicker #choices .skItem:only-child{grid-column:1/-1}
+@media(max-width:700px){
+ #skillPicker .skPublished #skSelected{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+ #skillPicker .skPublished #skSelected button{flex:none;white-space:nowrap}
+ #skillPicker .skPublished:not(:has(#skHost)) #skScope:not(.skWarning){display:none}
+}
+@media(min-width:355px) and (max-width:700px){
+ #skillPicker .skFilter.skPublicMode{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+ #skillPicker .skFilter.skPublicMode input{grid-column:auto}
+}

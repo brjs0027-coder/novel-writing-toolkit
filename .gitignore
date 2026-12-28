@@ -1,0 +1,22 @@
+# Locally generated user content and service state
+**/data/
+**/work/
+**/outputs/
+**/.env
+**/.env.*
+**/*.sqlite*
+**/*.db
+**/*.db-*
+**/*.log
+**/desktop/*.exe
+**/*.exe
+**/*.zip
+**/node_modules/
+**/__pycache__/
+**/.venv/
+**/dist/
+**/build/
+*.py[cod]
+.DS_Store
+Thumbs.db
+

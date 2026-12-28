@@ -1,0 +1,79 @@
+#skillLinks{overflow-wrap:anywhere;gap:13px}
+#skillLinks small{display:block;font-size:13px;line-height:1.65}
+#skillLinks .linkLead{background:var(--soft2);border-radius:14px;padding:13px 16px;font-size:14px;line-height:1.65}
+#skillLinks .linkHead,#skillLinks .linkRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+#skillLinks .linkHead small,#skillLinks .linkSection b{color:var(--pur)}
+#skillLinks .linkCard{display:grid;gap:8px;padding:15px}
+#skillLinks code{font-family:Consolas,monospace;font-size:12px;line-height:1.5;color:var(--mut);white-space:normal}
+#skillLinks .linkSection span{padding:3px 9px;background:var(--soft2);border-radius:9px;display:inline-block;max-width:100%;margin:4px 4px 0 0}
+#skillLinks strong{display:block;color:var(--pur);font-size:14px}
+#deployRail{display:flex;align-items:center;justify-content:space-evenly;gap:4px;flex:none;padding:4px 8px;background:var(--soft2);border-bottom:1px solid var(--line)}
+#deployRail button{font-size:12px;line-height:1.4;padding:5px 8px;white-space:nowrap;gap:6px;color:var(--pur)}
+#deployRail button .ico{height:15px;width:15px}
+#deployRail button span{overflow:hidden;text-overflow:ellipsis}
+#deployRail button:hover{background:var(--soft)}
+#hosts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#hosts button{padding:12px;display:grid;justify-content:start;text-align:left;gap:3px;border:1px solid var(--line);background:var(--soft2)}
+#hosts button[aria-pressed=true]{border-color:var(--pur);color:var(--pur);background:var(--soft)}
+#deploySheet,#pairedDeployment{overflow-wrap:anywhere}
+#deploySheet small{font-size:13px;line-height:1.55}
+#deploySheet .deploySummary,#deploySheet .deployApply{display:flex;gap:14px;align-items:center;justify-content:space-between}
+#deploySheet .deploySummary{padding:12px 14px;border:1px solid var(--line);border-radius:14px}
+#deploySheet .deploySummary button,#deploySheet .deployApply button{flex:none;max-width:52%;font-size:14px}
+#deployStatus{font-size:15px;min-width:0}
+#deployStatus span{font-size:13px;color:var(--dim)}
+#deploySheet .deployTag{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);margin-top:3px;overflow-wrap:anywhere}
+#deploySheet .deployTag:before{content:"";width:7px;height:7px;flex:none;border-radius:50%;background:var(--dim);opacity:.6}
+#deploySheet .deployTag[data-ready=true]:before{background:var(--pur);opacity:1}
+#deploySheet #deployStatus .deployTag[data-ready=false],#deploySheet .deployWarning{color:var(--ink);font-weight:600}
+#deploySheet #hosts button{align-content:start;min-width:0;grid-template-columns:minmax(0,1fr)}
+#deploySheet #hosts b{display:flex;align-items:center;gap:5px 9px;flex-wrap:wrap;font-size:15px}
+#deploySheet .inUse{background:var(--paper);color:var(--pur);border-radius:10px;padding:1px 7px;font-weight:600;font-size:11px}
+#hostMsg{color:var(--dim)}
+#hostModel:empty,#hostMsg:empty,#deploySheet #hosts:empty{display:none}
+#deploySheet .deployApply{border-top:1px solid var(--line);padding-top:12px}
+#deploySheet .deployApply small{font-size:12px}
+#deploySheet #externalSettings[hidden]{display:none}
+@media(max-width:465px){
+ #deploySheet .deploySummary{padding:10px;gap:7px}
+ #deploySheet .deployApply{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+ #deploySheet .deployApply button{width:100%;max-width:none}
+ #deploySheet #hosts button{padding:9px 10px}
+ #recheckHost{padding:7px 8px;font-size:13px}
+ #deploySheet small{font-size:12px}
+}
+@media(max-width:365px){
+ #deploySheet #hosts{gap:6px}
+ #deploySheet #hosts b{font-size:14px}
+ #deploySheet .deploySummary{align-items:start;flex-direction:column;gap:8px}
+ #deploySheet .deploySummary button{max-width:100%}
+}
+#deploySheet .check{display:flex;align-items:center}
+#deploySheet .check input{width:auto}
+.shelfStatus{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.novelRow{padding:14px 4px;border-top:1px solid var(--line);display:grid;gap:4px}
+.novelRow h4{font-size:16px}
+.novelRow summary{color:var(--dim);cursor:pointer;font-size:12px}
+.novelRow p{font-size:13px}
+.novelRow .row{flex-wrap:wrap;gap:6px}
+.novelRow .row button{font-size:13px}
+#novelRoot{font-size:12px;color:var(--dim)}
+@media(max-width:460px),(min-width:961px) and (max-width:1050px){
+ #deployRail button{font-size:12px;padding:5px 2px;gap:4px}
+ #deployRail button .ico{width:14px;height:14px}
+ #deployRail{padding-inline:4px;gap:2px}
+}
+@media(max-width:386px){
+ #deployRail button .ico{display:none}
+ #deployRail button{padding-inline:2px}
+}
+body.focus #deployRail,body.mini #deployRail{display:none}
+
+body #meter button:is(:first-child,:last-child){font:500 12px/1.4 var(--sans);padding:4px}
+body.deskActive #dock,body.deskActive #taskPet,body.deskActive #restorePet{display:none!important}
+#dropHint{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:33;border-radius:16px;padding:9px 16px;background:var(--pur);color:var(--paper);pointer-events:none;display:none}
+.dragOnEdge #dropHint{display:block}
+#floatButton{font-weight:600}
+@media(max-width:510px),(min-width:961px) and (max-width:1130px){#deployRail button{font-size:12px;padding-inline:1px}#deployRail button .ico{display:none}}
+@media(max-width:355px){#deployRail button{font-size:11px;letter-spacing:0}}
+@media(max-width:380px){#meter #historyLink{font-size:10px}body #meter{gap:0}}

@@ -1,0 +1,318 @@
+/* Shared shelf and writing area. The active tools occupy one rail on the left. */
+body[data-view]{--rail-width:clamp(264px,21vw,306px)}
+body[data-view] main{min-width:0}
+body[data-view] #homePage,body[data-view=book] #shelfNav,body[data-view=book] #quickHelp,
+body[data-view=shelf] :is(#pal,#meter,#reading,.qbar,#saved,#crumb,#sel,#backToShelf,#deskBody,#compactRelay),
+body[data-view=shelf] #bar :is([data-act=more],[data-act=focus],[data-act=fold]),
+body[data-view=shelf] #library :is(.shelf,footer,#list,#restingCat),body[data-view=book] #restingCat,
+body[data-view=book]:not([data-mode=write]) #reading,
+body[data-view] [hidden]{display:none!important}
+body[data-view=shelf] #homePage{display:block!important;overflow:auto;flex:1;min-height:0}
+body[data-view=shelf] #bar{padding:0 clamp(16px,3vw,52px);height:62px;border-bottom:0;background:transparent}
+body[data-view=shelf] #bar:before{content:"";flex:1}
+body[data-view=shelf] #bar em{display:none}
+body[data-view=shelf] #bar #quickHelp{display:flex;color:var(--ink);white-space:nowrap}
+body[data-view] #library header{height:68px;padding:0 18px}
+body[data-view] #shelfNav{display:flex;flex-direction:column;gap:4px;padding:10px 15px;min-height:0;overflow:auto;flex:1}
+body[data-view] #shelfNav button{border:0;justify-content:flex-start;gap:13px;text-align:left;padding:10px 16px;color:inherit;font-size:14px;line-height:1.55;flex:none;border-radius:11px}
+body[data-view] #shelfNav button:hover,body[data-view] #deskActions button:not(.primary):hover{background:var(--soft)}
+body[data-view] #shelfNav button[aria-current=page]{background:var(--soft);color:var(--pur);font-weight:650}
+body[data-theme=ayan][data-view] #shelfNav button[aria-current=page],
+body[data-theme=ayan][data-view] #deskActions .primary{background:var(--sun);color:#302316;border:0}
+body[data-view] #shelfNav hr{width:auto;align-self:stretch;border:0;border-top:1px solid var(--line);margin:9px 10px}
+body[data-view] #shelfNav .ico{width:19px;height:19px}
+#shelfInbox{margin-left:auto;background:var(--soft);color:var(--pur);padding:1px 7px;border-radius:9px;font-size:12px}
+.shelfWrap{max-width:1270px;padding:clamp(6px,1.2vw,18px) clamp(24px,4.3vw,84px) 80px;margin:0 auto}
+.shelfHero{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:clamp(24px,3vw,46px);border:1px solid var(--line);border-radius:23px;background:linear-gradient(112deg,var(--soft2),var(--soft));overflow:hidden}
+.shelfHero h1{margin:0;color:var(--ink);font:750 clamp(28px,2.5vw,40px)/1.35 var(--sans);letter-spacing:.035em}
+.shelfHero p{margin:8px 0 23px;color:var(--dim);font-size:14px;line-height:1.7}
+.shelfHero img{width:36%;max-width:354px;height:auto;object-fit:contain;filter:drop-shadow(0 9px 7px #37200a12);transform:rotate(-3deg);pointer-events:none}
+body[data-theme=ayan]:not(.dark) .shelfHero{border-color:#f4dfb3;background:linear-gradient(104deg,#fff9ec,#ffe9ad)}
+body[data-theme=ayan] .shelfHero:after{content:"";position:absolute;inset:0 0 0 44%;background:url(/ayan-scribbles.svg) center/cover no-repeat;opacity:.36;pointer-events:none;z-index:-1}
+.createRow,#shelfPocket,#shelfFilter,.lineHead,.lineBar,#sideReturn,.requestLead,.guideHost{display:flex;align-items:center;gap:10px}
+.createRow button{padding:11px 18px;gap:8px;font-weight:650;border-radius:11px;white-space:nowrap}
+#shelfPocket{justify-content:space-between;color:var(--dim);margin:10px 0 0;font-size:13px;min-height:30px}
+#shelfPocket button{gap:6px;color:var(--dim)}
+#shelfPocket #shelfHost{padding:5px 1px}
+#shelfPocket .ico{width:15px;height:15px}
+#shelfPocket [data-act=shelfMenu]{display:none}
+#shelfFilter{margin:25px 0 17px}
+#shelfFilter h2{flex:1;margin:0;line-height:1.4;font:700 20px var(--sans);letter-spacing:.02em}
+#shelfFilter label{position:relative;width:min(34%,255px);padding:0}
+#shelfFilter label .ico{position:absolute;top:50%;left:11px;transform:translateY(-50%);width:17px;height:17px;color:var(--dim)}
+#shelfFilter :is(input,select){width:100%;height:38px;font-size:13px;color:var(--ink);padding:0 12px;line-height:1.5;background:var(--paper);border:1px solid var(--line);border-radius:10px;margin:0}
+#shelfFilter input{padding-left:35px}
+#shelfFilter select{width:auto;max-width:40%}
+#bookGrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+body[data-view] #bookGrid .bookrow{display:flex;position:relative;align-items:center;gap:17px;justify-content:flex-start;text-align:left;padding:19px 15px 19px 19px;min-height:146px;white-space:normal;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 13px #30211905;transition:border-color .15s,box-shadow .15s,transform .15s;min-width:0;width:100%}
+body[data-view] #bookGrid .bookrow:hover{border-color:var(--ribbon);box-shadow:0 7px 16px #3823090d;transform:translateY(-2px)}
+.bookBinding{flex:none;width:79px;aspect-ratio:3/4;border-radius:4px 8px 8px 4px;box-shadow:1px 2px var(--paper),1px 3px var(--line),2px 6px 10px #311b0c20;object-fit:contain;overflow:hidden}
+.bookMeta{display:flex;min-width:0;gap:4px;align-items:flex-start;flex-direction:column;flex:1}
+.bookMeta strong{font:680 17px/1.55 var(--sans);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;overflow-wrap:anywhere;text-align:left}
+.bookMeta>span,.bookMeta>small{font-weight:400;font-size:12px;color:var(--dim);line-height:1.6;white-space:nowrap;overflow:hidden;max-width:100%;text-overflow:ellipsis}
+.bookMeta>small:first-child{font-weight:600;color:var(--accent)}
+.bookMeta>small:empty{display:none}
+#bookGrid .bookrow>.ico{width:16px;height:16px;flex:none;color:var(--dim)}
+.workDot{display:inline-block;vertical-align:middle;margin-right:5px;width:7px;height:7px;background:var(--ribbon);border-radius:50%}
+.shelfEmpty{grid-column:1/-1;padding:50px 10px;text-align:center;color:var(--dim);background:var(--soft2);border-radius:16px}
+.shelfEmpty p{margin-bottom:10px}
+@media(min-width:961px){
+ body[data-view]:not(.focus):not(.fold){display:grid;grid-template-columns:var(--rail-width) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ body[data-view]:not(.focus):not(.fold) main{grid-column:2;grid-row:1;display:flex}
+ body[data-view]:not(.focus):not(.fold) :is(#pal,#library){grid-column:1;grid-row:1}
+ body[data-view=book][data-tab=pal]:not(.focus):not(.fold){--rail-width:clamp(322px,25vw,375px)}
+ body[data-view=book][data-tab=pal]:not(.focus):not(.fold) #pal{display:flex;border-right:1px solid var(--line);border-left:none}
+ body[data-view=book][data-tab=pal] #library,body[data-view]:not([data-tab=pal]) #pal{display:none!important}
+ body[data-view]:is(.fold,.focus){grid-template-columns:minmax(0,1fr)}
+ body[data-view]:is(.fold,.focus) main{grid-column:1;grid-row:1}
+ body[data-view]:is(.fold,.focus) :is(#library,#pal){display:none!important}
+ body[data-view=book] #library footer{display:none}
+ body[data-view=book] #library header{height:56px}
+ body[data-view=book] #library header img{width:35px}
+ body[data-view=book] #library #book{margin:0 0 6px;padding:7px 10px}
+ body[data-view=book] #library #book .cover{width:33px;height:46px}
+ body[data-view=book] #library #bookActions button{min-height:34px;padding:6px 5px}
+ body[data-view=book] #library .cap{padding-block:6px}
+ body[data-view=book] #library #list{padding-top:1px;min-height:92px}
+ body[data-view] #library{overflow-y:auto}
+ body[data-view] #library #stationCredit{flex:none}
+}
+#deskActions{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:5px 0}
+body[data-view] #library #deskActions button{font:550 13px/1.45 var(--sans);min-width:0;padding:7px 4px;min-height:36px;color:inherit;gap:6px;white-space:normal}
+body[data-view] #library #deskActions :is(.ico){height:16px;width:16px;flex:none}
+body[data-view] #library #deskActions button:first-child{grid-column:span 2;font-weight:650;font-size:14px;min-height:38px;color:var(--on-primary,#fff)}
+body[data-theme=ayan][data-view] #library #deskActions button:first-child{color:#302316}
+body[data-view] #library #deskActions button:last-child{display:none}
+body[data-view] #library #deskActions button small{color:var(--ribbon)}
+body[data-view] #library .shelf{flex:none}
+body[data-view] #sideReturn{padding:12px 0 6px;justify-content:space-between}
+#sideReturn button{gap:5px;font-size:13px;color:var(--dim)}
+#sideReturn .ico{width:15px;height:15px}
+body[data-view] #pal #tabs button{font-size:13px;gap:5px}
+body[data-view] #pal #tabs button:last-child{flex:1.6}
+body[data-view] #actions button b{font-weight:inherit}
+body[data-view] #library #railDesk{flex:none;margin:0 14px;position:relative}
+body[data-view] #railDesk #dock{--pet-height:clamp(86px,14vh,154px);border-radius:15px;gap:2px;overflow:visible;padding:3px 4px;background:transparent;border:0}
+body[data-view=shelf] #railDesk #dock{--pet-height:clamp(120px,22vh,225px)}
+body[data-view] #railDesk #dock .tape{gap:4px;background:none;border:0;color:inherit;max-width:100%;justify-content:center}
+body[data-view] #railDesk .tape button{color:inherit;font-size:12px}
+body[data-view] #railDesk #activity{color:inherit;font-size:12px;padding:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-view] #bar [data-act=more],body[data-view] #bar #backToShelf{display:flex;white-space:nowrap;align-items:center;gap:6px;flex:none;color:var(--ink);font-weight:600}
+body[data-view=book] #bar [data-act=more]{background:var(--soft2);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+body[data-view=book] #bar [data-act=more] .ico{width:16px;height:16px}
+body[data-view=book] #bar #backToShelf{order:-1;color:var(--pur)}
+body[data-view] #bar #crumb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+body[data-view] #bar #saved{flex:none}
+body[data-view=book] .qbar #authorTools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:1100px;margin:0 auto;padding:8px 14px;gap:7px}
+body[data-view=book] .qbar #authorTools button:not(#noteCount){display:flex!important;position:relative;align-items:center;justify-content:center;gap:7px!important;padding:8px 4px!important;border-radius:10px!important;min-height:38px;height:auto;white-space:normal;line-height:1.35;box-shadow:none}
+body[data-view=book] .qbar #authorTools button.goEdit:not([aria-pressed=true]){background:transparent;color:var(--ink);border-color:transparent}
+body[data-view=book] .qbar #authorTools button[aria-pressed=true]{color:var(--pur)!important;background:var(--soft)!important;font-weight:680;border:1px solid transparent}
+body[data-theme=ayan][data-view=book] .qbar #authorTools button[aria-pressed=true]{box-shadow:inset 0 -2px var(--sun)}
+body[data-view=book] .qbar #authorTools [data-act=handoff] .aiSub{display:none!important}
+body[data-view=book] #mobile{grid-column:auto}
+body[data-view=book] #quickHelp{display:flex!important}
+
+#deskBody{flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scroll-padding-block:12px;scrollbar-gutter:stable both-edges;outline:none;background:var(--bg);border:none}
+#deskBody:focus{outline:none}
+#deskLines,#deskBody #comparison{padding:22px clamp(18px,3vw,42px) 46px;max-width:1100px;width:100%;min-width:0;margin:auto}
+#deskBody #comparison{max-width:1320px}
+#deskLines>header{display:block;margin:0 0 20px}
+#deskLines>header h2{font:700 21px/1.4 var(--sans);color:var(--ink);overflow-wrap:anywhere;margin:0 0 6px}
+#deskLines>header div{font-size:13px;color:var(--dim)}
+#deskLines>header span{margin-inline-start:15px}
+.deskLine{margin-bottom:12px;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:14px 20px 18px;scroll-margin:4px}
+.deskLine:is(:hover,:focus-within,.currentLine){border-color:color-mix(in srgb,var(--ribbon) 60%,var(--line))}
+.lineText{font:400 var(--fs,19px)/var(--lh,1.9) var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;padding:3px 0 0;color:var(--ink)}
+.lineBar{gap:7px;color:var(--dim);font-size:13px}
+.lineBar small{color:var(--pur);display:inline-flex;align-items:center;gap:2px}
+.lineBar small .ico{width:13px;height:13px}
+.lineBar em,.lineHead em{flex:1}
+.lineBar button,.lineHead button{padding:6px 12px;color:var(--pur);border:1px solid var(--line);background:var(--paper);border-radius:9px;gap:6px;font-size:13px;min-height:34px}
+.lineBar button[data-row-action=edit]{border-color:transparent;background:var(--soft)}
+.lineBar button:hover,.lineHead button:hover{border-color:var(--ribbon)}
+.lineBar button .ico{width:15px;height:15px}
+.lineNote{display:flex;align-items:start;justify-content:flex-start;gap:8px;text-align:left;white-space:pre-wrap;font-size:13px;color:var(--pur);margin:10px 0 0;max-width:100%;background:var(--soft2);padding:8px 12px;overflow-wrap:anywhere}
+.lineNote .ico{flex:none;height:18px;width:15px}
+.currentLine>:is(.lineBar,.lineText,.lineNote),.currentLine #nearby{display:none}
+.lineHead{margin-bottom:6px;flex-wrap:wrap;gap:6px}
+.lineHead strong{font:650 15px var(--sans)}
+body #deskBody .currentLine .chNav{display:none}
+#deskBody .currentLine[data-intent=note] .twoProof{display:block}
+#deskBody .currentLine[data-intent=note] .twoProof section+section{display:none}
+#deskBody #revPane{gap:10px;min-width:0}
+#deskBody .revFoot{bottom:0;background:var(--paper);padding:10px 0 0}
+#deskBody #revSource{min-height:84px}
+#deskBody #revText{min-height:100px}
+#deskBody .cm-actions{background:var(--bg)}
+#deskBody .cm-head{flex-wrap:wrap}
+#deskBody .cm-head>span{overflow-wrap:anywhere}
+#deskBody #cmRows section{background:var(--paper)}
+#deskBody .deskLine.lineSaved{box-shadow:inset 4px 0 var(--ribbon)}
+#requestPane .requestLead{align-items:flex-start;line-height:1.85;gap:20px}
+#requestPane .requestLead button{flex:none;white-space:nowrap}
+#requestPane .requestSpec .row{justify-content:space-between;font-size:13px;gap:5px}
+#requestPane #writeScope{margin-bottom:8px;color:var(--dim);font-size:13px}
+#requestPane .requestSpec{overflow-wrap:anywhere}
+#requestPane>details{font-size:13px;color:var(--dim)}
+#requestPane #num{max-width:130px;margin:4px 0 0}
+#guidePane{display:grid;gap:8px}
+#guidePane details{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:3px 14px;margin:0}
+#guidePane details[open]{background:var(--soft2)}
+#guidePane summary{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:650;line-height:1.5;padding:11px 0;color:var(--ink);list-style:none}
+#guidePane summary::-webkit-details-marker{display:none}
+#guidePane summary .ico{color:var(--pur);flex:none}
+#guidePane summary .i-chevron{margin-left:auto}
+#guidePane details[open] .i-chevron{transform:rotate(90deg)}
+#guidePane details p{font-size:14px;line-height:1.9;color:var(--ink);margin:0 0 9px}
+#guidePane details .guideTip{font-size:13px;color:var(--dim)}
+#guidePane details button{margin:0 0 7px;gap:8px}
+.guideHost{justify-content:space-between;font-size:13px;color:var(--dim);margin-bottom:3px}
+@media(min-width:961px) and (max-height:810px){
+ body[data-view=book] #railDesk #dock{--pet-height:78px;flex-direction:row;align-items:center}
+ body[data-view=book] #railDesk #dock .tape{display:flex;flex-wrap:wrap;justify-content:center;gap:1px;width:135px}
+ body[data-view=book] #railDesk #activity{width:100%;justify-content:center;padding:0}
+ #railDesk .tape em{display:none}
+ body[data-view=book] #library #deskActions button{padding-block:4px;min-height:30px}
+ body[data-view=book] #library .current{max-height:64px}
+}
+@media(max-width:1200px){
+ body[data-view] #bar{gap:3px;padding:0 10px}
+ body[data-view=book] #bar #backToShelf{display:none}
+ body[data-view=book] #bar #quickHelp span{display:none}
+ body[data-view=book] #bar #quickHelp{font-size:0;padding-inline:5px}
+ body[data-view=book] #bar #quickHelp .ico{width:18px;height:18px}
+ body[data-view=book] #library #deskActions button:last-child{display:flex;grid-column:1/-1}
+}
+@media(max-width:960px){
+ body[data-view=shelf] main{display:flex!important;flex:1}
+ body[data-view=shelf] :is(#library,#mobile){display:none!important}
+ body[data-view=shelf] #bar{padding:0 13px;height:54px;gap:6px;justify-content:space-between}
+ body[data-view=shelf] #bar:before{display:none}
+ body[data-view=shelf] #bar button{white-space:nowrap;padding:7px 9px;font-size:12px}
+ body[data-view=shelf] #shelfPocket [data-act=shelfMenu]{display:flex}
+ body[data-view=shelf] #shelfPocket{flex-wrap:wrap;gap:4px}
+ body[data-view=shelf] #shelfPocket #dock{--pet-height:70px;max-width:100%;width:auto;flex:none;display:flex;flex-direction:row;gap:2px;background:transparent;border:none;padding:0}
+ body[data-view=shelf] #shelfPocket #dock .tape{display:none}
+ body[data-view=shelf].noPet #shelfPocket #dock,body[data-view=shelf].deskActive #shelfPocket #dock{display:none}
+ body[data-view=book] #library #deskActions button:last-child{display:none}
+ body[data-view=book] #library{overflow:auto}
+ body[data-view=book] #pal #sideReturn{display:none}
+ body[data-view=book] #bar #backToShelf{display:flex;gap:3px;font-size:12px;padding:6px 4px}
+ body[data-view=book] #bar [data-act=more]{font-size:12px;padding:6px 8px}
+ body[data-view=book] #bar [data-act=more] .ico{display:none}
+ body[data-view=book] #bar #quickHelp{display:none!important}
+ body[data-view=book] #library #deskActions{grid-template-columns:repeat(3,1fr)}
+ body[data-view=book] #library #deskActions button:first-child{grid-column:auto;font-size:13px}
+ body[data-view=book] #library #deskActions button:last-child{display:flex;grid-column:1/-1}
+ body[data-view=book] main>#dock{--pet-height:68px;max-height:78px;gap:8px;padding-block:1px}
+ body[data-view=book] main>#dock #activity{font-size:11px}
+ .shelfWrap{padding:8px 18px 46px}
+}
+@media(max-width:680px){
+ .shelfWrap{padding:4px 13px 40px}
+ .shelfHero{padding:19px 16px;gap:0;border-radius:17px}
+ .shelfHero h1{font-size:25px}
+ .shelfHero p{font-size:12px;margin:5px 0 18px;max-width:95%}
+ .shelfHero img{position:absolute;right:2%;top:8px;width:31%;z-index:-1}
+ .shelfHero>div{width:100%}
+ .shelfHero>div p{width:65%;min-height:32px}
+ .shelfHero .createRow{gap:8px}
+ .createRow button{padding:10px 12px;font-size:13px;flex:1;gap:5px}
+ #shelfPocket{font-size:12px;margin-top:5px}
+ #shelfPocket button{gap:3px;padding:4px 2px}
+ #shelfFilter{margin:14px 0;gap:6px;flex-wrap:wrap}
+ #shelfFilter h2{width:100%;flex-basis:100%;font-size:17px;margin-bottom:5px}
+ #shelfFilter label{width:auto;flex:1;min-width:0}
+ #shelfFilter select{max-width:45%;padding:0 5px}
+ #bookGrid{gap:11px}
+ body #bookGrid .bookrow{min-height:116px}
+ .bookBinding{width:63px}
+ .bookMeta strong{font-size:16px}
+ body[data-view=book] #bar{padding:0 6px;gap:3px;justify-content:space-between;max-width:100%}
+ body[data-view=book] #bar #backToShelf .ico,body[data-view=book] #bar #crumb,body[data-view=book] #bar [data-act=fold],body[data-view=book] #bar #themes .ico{display:none}
+ body[data-view=book] #bar #saved{white-space:nowrap;font-size:10px;margin-right:auto}
+ body[data-view=book] #bar #themes{font-size:12px;padding-inline:6px}
+ body[data-view=book] .qbar #authorTools{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:6px 8px}
+ body[data-view=book] .qbar #authorTools button:not(#noteCount){flex-direction:row!important;font-size:12px;min-height:36px;padding:5px 2px!important;gap:4px!important;white-space:normal}
+ body[data-view=book] .qbar #authorTools button .ico{height:15px!important;width:15px!important;display:inline-block!important}
+ body[data-view=book] .qbar #authorTools :is(#noteCount,#skillCount){left:auto!important;right:1px;top:0}
+ #deskBody{scrollbar-gutter:auto}
+ #deskLines,#deskBody #comparison{padding:16px 10px 48px}
+ #deskLines>header{margin:0 4px 14px}
+ #deskLines>header h2{font-size:18px}
+ #deskLines>header div{font-size:12px}
+ #deskLines>header span{margin-inline-start:9px}
+ .deskLine{padding:10px 12px 13px}
+ .lineText{font-size:17px;line-height:1.85}
+ .lineBar button,.lineHead button{padding:6px 9px;font-size:12px}
+ .lineHead strong{font-size:14px}
+ #deskBody .revFoot{flex-wrap:wrap;gap:6px}
+ #deskBody .revFoot button{padding:8px 4px;font-size:12px}
+ #deskBody .revProgress{flex-wrap:wrap;gap:5px}
+ #requestPane .requestLead{display:block}
+}
+@media(max-width:430px){
+ body[data-view=book] #bar [data-act=focus],body[data-view=book] #bar #saved:not(.warn){display:none}
+ body[data-view=book] #bar em{display:none}
+ body[data-view=book] #bar #themes{max-width:35%;white-space:normal;line-height:1.2}
+ body[data-view=shelf] #bar #quickHelp{padding:5px}
+ body[data-view=shelf] #bar #quickHelp .ico{display:none}
+}
+@media(max-width:370px){
+ body[data-view=shelf] #bar #themes .ico,body[data-view=book] .qbar #authorTools button:not(#noteCount) .ico{display:none!important}
+ body[data-view=shelf] #bar{padding-inline:7px;gap:3px}
+ body[data-view=shelf] #bar button{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){body[data-view] #bookGrid .bookrow{transition:none!important;transform:none!important}}
+
+
+body[data-view=book] #library header #hostSwitch{margin-left:auto;display:flex;gap:5px;padding:6px 7px;border-radius:9px;background:var(--soft2);border:1px solid var(--line);color:var(--ink);max-width:46%;justify-content:flex-end}
+body[data-view=book] #library header #hostSwitch #ai{padding:0;border:none;margin:0;min-width:0;background:transparent;font:600 12px/1.55 var(--sans);color:var(--pur);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body[data-view=book] #library header #hostSwitch .ico{width:15px;height:15px}
+body[data-view=book] #library #book>svg.i-chevron,#bookGrid .bookrow>.i-chevron{transform:rotate(-90deg)}
+body[data-view=book] #library #book>svg.i-chevron{transform:rotate(90deg)}
+@media(max-width:960px){
+ body[data-view=book] main>#dock:not(:has(.free)) #scene,body[data-view=shelf] #shelfPocket #dock:not(:has(.free)) #scene{height:min(calc(65px * var(--pet-scale,1)),75px)}
+}
+@media(min-width:961px){
+ html:not(:lang(zh)) body[data-view=book] #library header{padding-inline:12px;gap:8px}
+ html:not(:lang(zh)) body[data-view=book] #library header b{font-size:15px}
+ html:not(:lang(zh)) body[data-view=book] #library header #hostSwitch{padding-inline:5px;max-width:38%}
+}
+
+body[data-view=book] main .qbar #authorTools{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+@media(max-width:680px){
+ body[data-view=book] main .qbar #authorTools{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ body[data-view=book] #bar [data-act=focus]{display:flex!important;padding:4px;flex:none}
+ body[data-view=book] #bar [data-act=focus] .ico{height:16px;width:16px}
+ body[data-view=book] #bar #themes{min-width:0;white-space:normal;line-height:1.25;overflow-wrap:anywhere}
+ body[data-view=book] #bar #languageSwitch{flex-shrink:0}
+}
+@media(max-width:374px){
+ body[data-view=book] #bar #languageSwitch>.ico{display:none}
+ body[data-view=book] #bar #languageSwitch{padding-inline:4px}
+ body[data-view=book] #bar #backToShelf,body[data-view=book] #bar #themes,body[data-view=book] #bar [data-act=more]{font-size:11px;padding-inline:4px}
+}
+
+#shelfReach{display:flex;align-items:center;gap:9px;margin-left:auto}
+#shelfReach a{display:inline-flex;align-items:center;justify-content:center;gap:7px;line-height:1.3;text-decoration:none;padding:9px 13px;min-height:38px;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:13px;font-weight:580}
+#shelfReach #homeFeedback{background:var(--soft2);color:var(--pur)}
+#shelfReach a:hover,#shelfReach a:focus-visible{border-color:var(--ribbon);background:var(--soft);outline-offset:3px}
+#shelfPocket #shelfReach svg{width:17px;height:17px;flex:none}
+@media(max-width:960px){
+ #shelfReach{flex-basis:100%;justify-content:stretch;margin:2px 0}
+ #shelfReach a{flex:1;min-height:42px;font-size:13px;padding:8px 5px;gap:5px;text-align:center}
+}
+@media(max-width:360px){
+ #shelfReach a{font-size:12px}
+}
+
+.shelfWrap #stationCredit{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin:24px auto 0;min-height:44px;width:fit-content;max-width:100%;font-size:12px;color:var(--dim);text-decoration:none}
+.shelfWrap #stationCredit strong{font-weight:600}
+.shelfWrap #stationCredit:is(:hover,:focus-visible){color:var(--pur)}
+
+#feedbackAddress:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:0 9px;margin:4px 0 12px;padding:4px 10px 4px 14px;border-radius:12px;background:var(--soft2);font-size:13px;color:var(--dim);line-height:1.6}
+#feedbackAddress b{font-weight:600;color:var(--ink);user-select:all;-webkit-user-select:all}
+#feedbackAddress button{min-width:36px;min-height:36px;padding:4px;font-size:13px}
+#feedbackAddress #dismissAddress{font-size:18px}
+@media(max-width:680px){#feedbackAddress:not([hidden]){justify-content:flex-start;gap:0 5px}#feedbackAddress span{flex-basis:100%}#feedbackAddress #dismissAddress{margin-inline-start:auto}}

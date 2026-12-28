@@ -1,0 +1,24 @@
+#dialog:has(#noteSkill){width:min(920px,96vw)}
+#noteSkill{display:grid;gap:12px;line-height:1.6;overflow-wrap:anywhere;grid-template-columns:minmax(0,1fr)}
+#noteSkill .nsBar,#noteSkill .nsBar>div,#noteSkill .nsDraft>b{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#noteSkill .nsBar{justify-content:space-between}
+#noteSkill .nsBar>b:first-child{flex:1 1 230px;font-size:14px}
+#noteSkill .nsBody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#noteSkill #nsList,#noteSkill .nsDraft{max-height:min(48dvh,490px);overflow:auto;overscroll-behavior:contain}
+#noteSkill #nsList{display:flex;flex-direction:column;gap:7px;padding:2px 5px 2px 2px}
+#noteSkill label{display:flex;align-items:start;gap:10px;border-radius:13px;border:1px solid var(--line);padding:11px;cursor:pointer;color:var(--ink);font-size:14px}
+#noteSkill label:hover,#noteSkill label:has(:checked){background:var(--soft2);border-color:var(--pur)}
+#noteSkill input[type=checkbox]{height:18px;width:18px;flex:none;margin:1px 0 0;padding:0;accent-color:var(--pur)}
+#noteSkill label>span{min-width:0}
+#noteSkill label small,#noteSkill label span span{display:block}
+#noteSkill label em{display:inline-block;background:var(--soft);color:var(--pur);font:600 12px/1.7 var(--sans);border-radius:8px;padding:0 7px;margin:3px 6px 3px 0}
+#noteSkill .nsDraft{background:var(--soft2);border-radius:14px;padding:16px;min-height:155px;display:flex;gap:10px;flex-direction:column}
+#noteSkill .nsDraft>b,#noteSkill #nsCount{color:var(--pur)}
+#noteSkill #nsPreview{white-space:pre-wrap;font-size:14px;overflow:auto}
+#noteSkill #nsLength{color:var(--rose)}
+@media(max-width:690px){
+ #noteSkill .nsBody{grid-template-columns:minmax(0,1fr);gap:10px}
+ #noteSkill #nsList,#noteSkill .nsDraft{max-height:26dvh}
+ #noteSkill .nsDraft{min-height:110px;padding:11px;gap:5px}
+ #noteSkill .nsBar>#nsCount{flex:1 1 auto}
+}

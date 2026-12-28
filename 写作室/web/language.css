@@ -1,0 +1,124 @@
+/* Language selection stays available on all three mobile workspaces. */
+body .chooseLanguage{
+ position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;
+ gap:6px;margin:0;padding:0 9px;min-height:35px;white-space:nowrap;
+ font:600 13px/1.2 var(--sans);letter-spacing:0;background:var(--soft2);
+ color:var(--pur);border:1px solid color-mix(in srgb,var(--pur) 22%,var(--line));border-radius:11px;cursor:pointer
+}
+body .chooseLanguage:hover{background:var(--soft)}
+body .chooseLanguage:focus-within{outline:2px solid var(--pur);outline-offset:2px}
+body .chooseLanguage .i-globe{width:17px;height:17px}
+body .chooseLanguage .i-chevron{width:13px;height:13px}
+body #library header .chooseLanguage span{font:inherit;letter-spacing:0;color:inherit;display:inline;padding:0;margin:0;border:0}
+body .chooseLanguage select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0;padding:0;min-height:0}
+#library header .chooseLanguage,#pal header .chooseLanguage{display:none}
+body #bar #saved{min-width:0;text-overflow:ellipsis;overflow:hidden}
+body #bar #saved::before{flex:none}
+html:lang(en) #library header b{font-size:18px;letter-spacing:0}
+html:lang(en) #library .tree button{font-size:13px;gap:5px}
+html:not(:lang(zh)) #authorTools button{font-size:12.5px;gap:4px}
+html:not(:lang(zh)) #deployRail button{min-width:0;overflow-wrap:anywhere;white-space:normal;text-align:center;line-height:1.3;min-height:28px}
+html:not(:lang(zh)) #deployRail button span{overflow:visible}
+html:not(:lang(zh)) #pal header{gap:6px;font-size:14px}
+html:not(:lang(zh)) #pal header small{max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html:not(:lang(zh)) #info .row,html:not(:lang(zh)) #panel .row{flex-wrap:wrap}
+html:not(:lang(zh)) #dialog :is(.row,.twos,.stack) button{white-space:normal;line-height:1.35}
+html:not(:lang(zh)) #dialog :is(.stack,.twos)>*{min-width:0}
+html:not(:lang(zh)) #dialog header h2{letter-spacing:0;overflow-wrap:anywhere}
+html:not(:lang(zh)) .quick button{gap:5px;padding:9px 3px;font-size:13px}
+html:not(:lang(zh)) #tabs button{gap:4px}
+html:not(:lang(zh)) #bar button{padding-inline:6px}
+html:not(:lang(zh)) #bar #themes,html:not(:lang(zh)) #bar #cuteToggle{padding-inline:8px}
+html:not(:lang(zh)) #library header b{letter-spacing:0}
+html:not(:lang(zh)) #meter button{font-size:12px}
+html:not(:lang(zh)) #authorTools button{white-space:normal}
+@container(max-width:870px){
+ html:not(:lang(zh)) #authorTools button{flex-direction:column;min-height:49px;font-size:12px;padding:4px 1px;gap:3px}
+}
+@container(max-width:650px){
+ html:not(:lang(zh)) #authorTools{grid-template-columns:repeat(4,minmax(0,1fr))}
+ html:not(:lang(zh)) #authorTools button{min-height:34px;flex-direction:row;background:var(--soft2)}
+}
+@container(max-width:405px){
+ html:not(:lang(zh)) #authorTools button{font-size:12px;gap:3px}
+ html:not(:lang(zh)) #authorTools button .ico{display:none}
+}
+@media(max-width:960px){
+ #library header .chooseLanguage,#pal header .chooseLanguage{display:inline-flex}
+ #library header .chooseLanguage{margin-left:auto}
+ #library header button{margin-left:0}
+}
+@media(max-width:710px),(min-width:961px) and (max-width:1240px){
+ body #bar #crumb,body[data-tab=paper] #bar #crumb{display:none}
+ body #bar{padding:0 8px;gap:4px}
+ body .chooseLanguage{font-size:12px;gap:3px;padding-inline:6px;min-height:33px}
+ html:not(:lang(zh)) #deployRail button{padding-inline:2px;font-size:12px}
+ html:not(:lang(zh)) #deployRail button .ico{display:none}
+}
+@media(max-width:520px),(min-width:961px) and (max-width:1100px){
+ body #bar #saved{max-width:66px}
+ body #bar{padding-inline:5px;gap:3px}
+ body #bar :is(#themes,#cuteToggle),html:not(:lang(zh)) body #bar :is(#themes,#cuteToggle){padding:5px 6px;gap:4px;font-size:12px}
+ body #bar :is(#themes,#cuteToggle) .ico{display:none}
+ body #bar button,html:not(:lang(zh)) #bar button{padding-inline:4px}
+ html:not(:lang(zh)) #meter{gap:3px;padding-inline:5px}
+ html:not(:lang(zh)) #meter button{padding-inline:4px}
+}
+@media(max-width:405px){
+ #bar .chooseLanguage .i-chevron,#pal header>.ico{display:none}
+ body #bar{gap:2px}
+ body #bar #saved{max-width:54px;font-size:11px}
+ html:not(:lang(zh)) #bar #saved:before{display:none}
+ body #bar button .ico{width:16px}
+ html:not(:lang(zh)) #meter button,html:not(:lang(zh)) #meter button:is(:first-child,:last-child){font-size:11px;padding:3px}
+ html:not(:lang(zh)) #meter #length{font-size:11px}
+ html:not(:lang(zh)) #library header{padding:0 9px;gap:6px}
+ html:not(:lang(zh)) #pal header{gap:3px}
+ html:not(:lang(zh)) #pal header small{max-width:58px}
+ html:not(:lang(zh)) #pal .tape{gap:3px}
+ html:not(:lang(zh)) #pal #activity{font-size:12px}
+}
+@media(max-width:365px){
+ body .chooseLanguage{min-height:30px;padding-inline:4px}
+ body #bar button.aa{font-size:15px}
+ body #bar .chooseLanguage .i-globe{width:15px}
+ body #bar #saved{max-width:42px}
+ html:not(:lang(zh)) #library header b{font-size:16px}
+ html:not(:lang(zh)) #library header .chooseLanguage .i-chevron{display:none}
+ html:not(:lang(zh)) #meter #length{font-size:10px}
+ html:not(:lang(zh)) #meter{gap:1px}
+ html:not(:lang(zh)) #meter button,html:not(:lang(zh)) #meter button:is(:first-child,:last-child){padding-inline:2px}
+}
+
+@media(min-width:961px) and (max-width:1300px){
+ html:lang(en) #library header{padding-inline:8px;gap:5px}
+ html:lang(en) #library header b{font-size:16px;letter-spacing:0}
+ html:lang(en) #library header img{width:32px}
+ html:lang(en) #library header button{padding-inline:4px}
+}
+@media(max-width:319px){body #bar button[data-act=focus]{display:none}}
+@media(max-width:380px){
+ html:not(:lang(zh)) #bar #saved{max-width:54px;min-width:39px;display:block}
+ html:not(:lang(zh)) #bar #saved:before{display:none}
+ html:lang(ja) #bar #saved{font-size:10px;min-width:40px}
+ html:not(:lang(zh)) #deployRail button{font-size:11px;gap:0;min-width:min-content;white-space:normal;overflow-wrap:normal;word-break:normal}
+ html:lang(ja) #deployRail button{min-width:0;line-height:1.35}
+ html:lang(ja) #hostSwitch{max-width:87px}
+ html:lang(en) #hostSwitch{max-width:76px}
+ html:lang(en) #deployRail button span{word-break:normal}
+ html:not(:lang(zh)) #deployRail button{flex:1 1 auto}
+ html:not(:lang(zh)) #deployRail #hostSwitch{flex:none}
+ html:not(:lang(zh)) #bar #cuteToggle,html:not(:lang(zh)) #bar #themes{padding-inline:4px}
+ html:not(:lang(zh)) #bar .aa{padding-inline:2px}
+}
+
+/* Let the breadcrumb shorten before the save indicator. */
+@media(min-width:500px){
+ body #bar #saved{flex:0 0 auto;max-width:105px}
+ body #bar #saved.warn{display:block;text-overflow:ellipsis}
+}
+@media(min-width:1241px) and (max-width:1340px){
+ body #bar{gap:3px;padding-inline:8px}
+ body #bar button{padding-inline:5px}
+ body #bar :is(#themes,#cuteToggle){padding-inline:8px}
+}

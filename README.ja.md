@@ -1,48 +1,51 @@
-# Web小説の執筆に使える8つのSkill
+# 執筆室
 
-[简体中文](README.md)　／　日本語
+[简体中文](README.md) · **日本語** · [English](README.en.md)
 
-自分で直した原稿を、次の一話に生かすためのツール集です。書き直す前と後の文章を比べて、台詞の間の取り方や、主人公が何を優先して動くのかを言葉にできます。
+長い原稿を読み返すとき、ずっとパソコンの前にいる必要はありません。スマホで気になった段落にコメントを残し、パソコンに戻ったら、いつも使っている AI に本文とコメントをまとめて渡せます。修正案を見比べて、どの文章を残すかは自分で決められます。
 
-[![日本語版 ZIP](https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E%E7%89%88-ZIP-196A58?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-skills-ja.zip) [![日本語版のダウンロード数](https://img.shields.io/github/downloads/brjs0027-coder/novel-writing-toolkit/novel-writing-skills-ja.zip?displayAssetName=false&style=for-the-badge&label=%E6%97%A5%E6%9C%AC%E8%AA%9E%E7%89%88%E3%83%80%E3%82%A6%E3%83%B3%E3%83%AD%E3%83%BC%E3%83%89%E6%95%B0&color=315B87)](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest)
+[**Windows 版**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-toolkit.zip) · [**macOS ソース版**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/writing-room-macos.zip) · [リリースとチェックサム](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest)
 
-[日本語版をダウンロードする（ZIP）](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-skills-ja.zip)　·　[ファイルを個別に読む](ja-skills/)　·　[スマホで原稿を直す](#スマホで原稿を直す)
+![日本語の本棚。作品名は原文のまま表示されます。](写作室/docs/日本語.png)
 
-[中国語・日本語・英語の小説ローカライズ用スキルセット（ZIP）](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-localization-skills.zip)
+## 起動する
 
-## 最初に試すなら
+1. 書き込み可能なフォルダーに ZIP をすべて展開します。Windows は `写作室.exe`、Mac は `打开写作室.command` を開きます。Mac には Python 3.11 以降と SQLite が必要です。
+2. 本棚の「AI 接続」で、Codex、Claude Code、Antigravity、または Ollama を選びます。外部クライアントは事前にインストールし、ログインを済ませてください。Ollama の場合は使いたいモデルを用意します。
+3. 本棚から作品を開くか、「原稿を取り込む」で手元の原稿を読み込みます。「使い方」から各機能を試せます。言語は画面上部の地球アイコンで切り替えられます。
 
-自分で書いた一場面の初稿と改稿を用意します。下の「文体と構成の分析」を開き、`SKILL.md` と原稿を普段使っているAIに渡して、こう頼んでみてください。
+パソコンを操作できる AI には、展開先で次のように頼めます。
 
-> 初稿と改稿を比べて、台詞を短くした箇所と、逆に説明を足した箇所を探してください。それぞれ前後の文を引用し、読んだときに何が変わるかを説明してください。一例だけでは判断できないことは、質問として残してください。
+> このフォルダーの `writing-room-deploy/SKILL.md` を読んで、今使っているクライアントで執筆室を日本語で起動してください。既存の本棚とモデル設定は維持してください。
 
-## 目的に合わせて選ぶ
+ソースから起動する場合は `写作室` フォルダーで `python3 -B start.py --deploy claude --language ja` を実行します。利用環境に応じて `claude` を `codex` または `antigravity` に変更してください。Ollama は `--deploy ollama --model モデル名` で指定します。
 
-| やりたいこと | 使うSkill |
-| --- | --- |
-| 長編の設定、プロット、各話の進行を作品ごとに整理する | [長編の設計](ja-skills/novel-layered-architecture-framework-ja/SKILL.md) |
-| 手直しの傾向を見つけ、次の原稿に生かす | [文体と構成の分析](ja-skills/author-style-skill-extractor-ja/SKILL.md) |
-| 地の文と会話のバランスを整え、場面を書き進める | [日本語の小説執筆](ja-skills/novel-three-layer-architect-ja/SKILL.md) |
-| 複数の場面から主人公の判断基準や行動パターンを読み取る | [主人公の行動分析](ja-skills/protagonist-persona-extractor-ja/SKILL.md) |
-| 読者層や競合作品を調べ、連載の企画を絞り込む | [題材選びと企画](ja-skills/novel-market-topic-scout-ja/SKILL.md) |
-| 英語圏の読者に合わせて語り口や一話の長さを調整する | [英語での執筆とローカライズ](ja-skills/english-webnovel-craft-ja/SKILL.md) |
-| 日本語の小説を中国語に訳す | [中国語への翻訳](ja-skills/japanese-to-chinese-novel-craft-ja/SKILL.md) |
-| 中国語や英語の小説を日本語に訳す | [日本語への翻訳](ja-skills/foreign-to-japanese-webnovel-craft-ja/SKILL.md) |
+## 原稿を直す
 
-ZIPを解凍すると、`ja-skills` の中に8つのフォルダがあります。使いたいものだけ選んでください。各フォルダの `SKILL.md` に、AIへの指示が日本語で書かれています。スマホで原稿を直したい方は、下のツールを別途ダウンロードしてください。
+- 「段落編集」で各段落を直接修正したり、原文を残したままコメントを付けたりできます。音声入力に対応した環境では、話した内容を確認してからその段落に保存できます。
+- 「AI に送る」で、講評だけを求めるか、修正案を作ってもらうかを選べます。「差分比較」で元の文章と修正案を見比べ、段落ごとに採用する文章を選びます。
+- 「Skill 選択」では 21 種類の公開 Skill から作品ごとに最大 6 個を組み合わせられます。日本語、英語、中国語に対応しています。修正やコメントをもとに、次回も使いたい書き方を作品ごとに記録できます。
+- 「AI に続きを書いてもらう」で、何章書くか、どこで原稿を確認するかを決めます。「進捗と結果」で確認、一時停止、再開ができます。
+- 「作品ツール」から翻訳や書き出し、投稿の依頼ができます。翻訳は指定した章を別の作品に保存します。投稿にはブラウザーを操作できる AI と投稿先へのログインが必要です。
 
-## スマホで原稿を直す
+![段落ごとの修正とコメント](写作室/docs/日语工作区.png)
 
-[添削ツールをダウンロード（日本語・簡体字中国語対応）](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/manuscript-review.zip)
+## スマホをつなぐ
 
-1. パソコンに Python 3.11 以上を用意し、ZIP を解凍します。`manuscript-review` フォルダでターミナルを開き、次のコマンドを実行します。
+パソコン側のスマホ連携画面で QR コードを表示し、同じ信頼できる LAN に接続したスマホのブラウザーで開きます。アプリのインストールは不要です。原稿の修正、コメント、差分比較、作品に使う Skill の変更ができます。保存した原稿はパソコン側でそのまま AI に渡せます。
 
-   ```sh
-   python server.py --inbox "./antigravity-inbox" --lang ja
-   ```
+**パソコンと執筆室は起動したままにしてください。** 接続は HTTP です。ペアリングした端末は本棚の読み書きと AI への依頼ができます。QR コードを共有しないでください。有効期間は最長 8 時間で、パソコンからいつでも解除できます。
 
-2. ターミナルに表示されたパソコン用の URL を開き、原稿を読み込みます。「プロローグ」「第1話」「第二章」「エピローグ」などの見出しで分割できます。
-3. スマホをパソコンと同じ信頼できる Wi-Fi に接続します。画面右上で日本語を選び、「スマホ接続」の QR コードを読み取ると、スマホでも日本語で添削できます。
-4. 「アップロードしてSkill抽出」を押すと、上の設定ではパソコンの `antigravity-inbox` に修正前後の文章やメモが保存されます。Antigravity で分析するには、画面の案内に従って指示を送ってください。
+## データと動作環境
 
-接続用の URL と QR コードにはアクセスキーが含まれます。第三者には共有しないでください。終了時はターミナルで Ctrl+C を押します。
+原稿は `data/books.db` に保存されます。更新前にバックアップを取り、旧版を終了して `data` を残してください。執筆用フォルダーから原稿を探す自動検出はオフにできます。章立てが明確な原稿は自動で取り込むことがあります。元ファイルは保持します。
+
+クラウド型の AI に依頼すると、対象の原稿などがそのサービスに送られ、利用枠を消費する場合があります。通常のチャット画面を開いただけでは依頼は届きません。現在の会話で処理するには、AI 側で依頼を取得し、結果を返す必要があります。
+
+Windows で起動を確認しました。スマホはペアリングしたブラウザーのタッチ操作で検証し、Mac は起動処理と連携をテストしました。スマホと Mac の実機検証は未実施です。Mac のデスクトップマスコットには Swift と macOS SDK が必要です。
+
+## ご意見・ご感想
+
+本棚の「ご意見・ご感想」を押すと、メールアプリが開きます。宛先は [zbb17910@gmail.com](mailto:zbb17910@gmail.com) です。本文はご自身で記入して送信してください。GitHub のスターは別のボタンです。
+
+[MAX の 𝕏](https://x.com/BbZ33415817501) · [クレジット](写作室/ATTRIBUTION.md) · [詳しい説明（中国語）](写作室/使用说明.md)

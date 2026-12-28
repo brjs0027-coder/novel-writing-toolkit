@@ -1,0 +1,9 @@
+# Reference links and the bundled catalog are checked byte for byte.
+* -text
+*.command text eol=lf
+*.sh text eol=lf
+*.png binary
+*.mp4 binary
+*.ico binary
+*.exe binary
+

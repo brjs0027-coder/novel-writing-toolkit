@@ -1,0 +1,351 @@
+/* Max — the author's X portrait and one proofreader, across all devices. */
+#library header img,.talkEmpty img,.hbEmpty img,#ayanFold{
+ object-fit:cover;aspect-ratio:1;border-radius:27%;flex:none;border:1px solid #211a1015
+}
+#library header img{height:auto}
+#ayanFold{display:none}
+#library #restingCat{
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:none;
+ width:calc(100% - 32px);height:clamp(85px,16.2vh,156px);position:relative;
+ margin:6px auto 13px;padding:0;border:0;gap:4px;filter:none;color:var(--dim);isolation:isolate
+}
+#library #restingCat img{width:100%;object-fit:contain;height:calc(100% - 26px);position:relative;z-index:1;pointer-events:none}
+#library #restingCat span{
+ border-radius:20px;font:500 12px/1.2 var(--sans);display:inline-flex;
+ padding:3px 9px;gap:5px;align-items:center;margin:0;background:var(--soft2);color:var(--ink)
+}
+#library #restingCat .ico{width:14px;height:14px}
+#ayanCount{background:var(--rose);color:#fff;padding:0 4px;border-radius:12px;font:600 11px/1.38 var(--sans);min-width:16px}
+#library #restingCat:is(:hover,:focus-visible) span{background:var(--soft);color:var(--pur)}
+#library #restingCat:is(:hover,:focus-visible) img{transform:translateY(-2px) rotate(-1deg)}
+@media(prefers-reduced-motion:no-preference){#restingCat img{transition:transform .24s ease}}
+@media(prefers-reduced-motion:reduce){#library #restingCat:is(:hover,:focus-visible) img{transform:none}}
+#library #list{min-height:64px}
+body[data-decor=none] #library #restingCat{display:none}
+/* First swatch gives the actual artwork room, the other four retain their previews. */
+#themeEditor .schemes{grid-template-columns:repeat(4,minmax(0,1fr))}
+#themeEditor [data-scheme=ayan]{
+ grid-column:1/-1;position:relative;overflow:hidden;flex-direction:row;
+ align-items:center;justify-content:start;padding:9px 13px;min-height:68px;
+ gap:13px;background:#272423;color:#fff9ef;isolation:isolate;font-weight:650;font-size:16px;border:2px solid #272423
+}
+#themeEditor [data-scheme=ayan] .sample{display:block;background:url('/ayan-192.png') center/cover;width:48px;height:48px;border-radius:12px}
+#themeEditor [data-scheme=ayan] .sample>*,
+#themeEditor [data-scheme=ayan] .sample:before,#themeEditor [data-scheme=ayan] .sample:after{display:none}
+#themeEditor [data-scheme=ayan]::after{content:"";position:absolute;right:22px;bottom:-4px;background:url('/ayan-proof.png') center bottom/contain no-repeat;width:28%;height:91%;z-index:-1}
+#themeEditor [data-scheme=ayan]::before{content:"";position:absolute;right:2%;top:12px;width:34%;height:200%;border-radius:50% 60% 0 0;transform:rotate(-9deg);background:#ffbc16;z-index:-2}
+#themeEditor [data-scheme=ayan][aria-pressed=true]{box-shadow:0 0 0 2px #372718;border-color:#ffb91a;color:#ffcc4f}
+#themeEditor [data-scheme=ayan]:hover{border-color:#ffb91a}
+@media(max-width:480px),(max-height:730px){
+ #themeEditor [data-scheme=ayan]{min-height:50px;padding:6px 9px;gap:9px;font-size:14px}
+ #themeEditor [data-scheme=ayan] .sample{width:36px;height:36px;border-radius:10px}
+ #themeEditor .schemes .sample{height:45px}
+ #themeEditor [data-scheme=ayan]::after{right:12px}
+}
+body[data-theme=ayan]{
+ --sun:#ffbc18;--on-sun:#241e16;--sun-up:#ffca3a;
+ --charcoal:#262422;--shelf-card:#34312f;--shelf-rule:#4b4641;--shelf-dim:#bdb7af;
+ --ink:#272422;--dim:#6c655e;--paper:#fffefd;--garden:#f6f4f0;--bg:#faf9f6;
+ --soft:#ffefc2;--soft2:#f6f4f0;--tab:#ece9e3;--wash:#fff8e8;
+ --cream:#fff6d9;--peach:#ffe4a4;--wood:#7c480a;--line:#e3ded7;--haze:#ffcd4985;
+ --pur:#493826;--violet:#493826;--accent:#99531a;--ribbon:#c5840a;--rose:#b33c25;--warm:#fff7ec;
+ --red-ink:#c83921;--ruling:#dfd9d2;--press:#282522;--press-letter:#fffdfa;
+ --on-note:#472b0b;--caption:#684012;--pencil-wash:#fff1ed;--toolbar:#fffefd;
+ --sans:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Hiragino Sans","Yu Gothic UI",system-ui,sans-serif;
+ --serif:"Songti SC","Noto Serif CJK SC","STSong","SimSun",serif
+}
+body.dark[data-theme=ayan]{
+ --ink:#f0ebe5;--dim:#c1b9b0;--paper:#232220;--garden:#242220;--bg:#201f1e;--soft:#4a391c;
+ --soft2:#2e2c29;--tab:#36322f;--wash:#3c301c;--cream:#3d311e;--peach:#534021;
+ --wood:#ffcd77;--line:#48443f;--haze:#c486295f;--pur:#ffc960;--violet:#ffc960;--accent:#ffd784;
+ --ribbon:#d7a436;--rose:#b3371d;--warm:#4b392e;--red-ink:#ff947f;--pencil-wash:#402c24;--toolbar:#242321;
+ --charcoal:#1a1918;--shelf-card:#2a2826;--shelf-rule:#3c3732;--press:#f4eee3;--press-letter:#242220;
+ --on-note:#ffe39d;--caption:#edc777;--ruling:#484743
+}
+html:lang(ja) body[data-theme=ayan]{--sans:"Yu Gothic UI","Hiragino Sans","Meiryo",sans-serif;--serif:"Yu Mincho","Hiragino Mincho ProN",serif}
+html:lang(en) body[data-theme=ayan]{--sans:"Segoe UI",system-ui,sans-serif;--serif:Georgia,"Times New Roman",serif}
+body[data-theme=ayan] :is(button,select,input,textarea):focus-visible{outline:2px solid var(--ribbon);outline-offset:2px}
+body[data-theme=ayan] :is(#body,#heading,#ask):focus{outline:0}
+body[data-theme=ayan] :is(input[type=checkbox],input[type=radio],progress){accent-color:var(--red-ink)}
+body[data-theme=ayan] :is(#library,#pal,main) ::selection,body[data-theme=ayan] #body::selection{background:var(--haze);color:var(--ink)}
+body[data-theme=ayan] .ico{stroke-width:1.85}
+body[data-theme=ayan] .primary,body[data-theme=ayan] .primary:hover{background:var(--press);color:var(--press-letter);border-radius:10px;box-shadow:none}
+body[data-theme=ayan] button.primary .ico{color:inherit}
+body[data-theme=ayan] button.primary:enabled:hover{background:var(--sun);color:var(--on-sun);filter:none}
+body[data-theme=ayan] :is(#sel,#toast){color:#fffefa;background:#282525;box-shadow:0 6px 18px #19170824}
+body[data-theme=ayan] #sel button:hover{color:var(--on-sun);background:var(--sun)}
+/* Ink shelf. The dark sidebar has its own contrast, even on a bright page. */
+body[data-theme=ayan] #library{
+ --ink:#fffaf3;--dim:var(--shelf-dim);--pur:#ffce61;--paper:#332e2a;--soft:var(--shelf-rule);
+ --soft2:var(--shelf-card);--line:var(--shelf-rule);--ribbon:var(--sun);--rose:#ba432b;
+ background:var(--charcoal);border:0;color:var(--ink);scrollbar-color:#615952 transparent
+}
+body[data-theme=ayan] #library header{padding-inline:20px;gap:12px;height:80px}
+body[data-theme=ayan] #library header img{width:44px;border-radius:13px}
+body[data-theme=ayan] #library header b{position:relative;color:#fffbf3;letter-spacing:.08em;font-size:21px;line-height:1.5}
+body[data-theme=ayan] #library header b::after{
+ position:absolute;content:"";bottom:-3px;left:-1px;width:104%;height:5px;
+ background:linear-gradient(170deg,#ff6834 13%,#ff5129);clip-path:polygon(0 56%,16% 30%,42% 17%,87% 1%,98% 18%,100% 41%,86% 40%,26% 72%,9% 100%,2% 88%)
+}
+html:not(:lang(zh)) body[data-theme=ayan] #library header b{font-size:17px;letter-spacing:0}
+body[data-theme=ayan] #library header button{color:#d8d3cd}
+body[data-theme=ayan] #library button:not(.current):not(.on):hover{color:#ffdb88}
+body[data-theme=ayan] #library button:focus-visible{outline-color:#ffcd62}
+body[data-theme=ayan] #library .current{border:1px solid var(--shelf-rule);background:var(--shelf-card);border-radius:12px;color:var(--ink);box-shadow:none;padding:12px 13px}
+body[data-theme=ayan] #library .current:hover,body[data-theme=ayan] #library #relayButton:hover{background:var(--shelf-rule);color:var(--ink)}
+body[data-theme=ayan] #library .current::after{display:none}
+body[data-theme=ayan] #book b{font-size:16px}
+body[data-theme=ayan] .cover .inkCover{--binding:#da8e2b;display:block}
+body[data-theme=ayan] .cover[data-binding="1"] .inkCover{--binding:#df5533}
+body[data-theme=ayan] .cover[data-binding="2"] .inkCover{--binding:#b57643}
+body[data-theme=ayan] #library #relaySlot{margin-top:10px}
+body[data-theme=ayan] #relaySlot #relayButton{border-radius:10px;border-color:var(--shelf-rule);background:transparent;font-weight:500;color:#f5eee7;min-height:39px;padding:8px 12px}
+body[data-theme=ayan] #relaySlot #relayButton .i-mail{color:var(--sun)}
+body[data-theme=ayan] #relaySlot #relayButton .i-forward{color:var(--dim)}
+body[data-theme=ayan] #relaySlot #relayButton strong{background:var(--sun);color:var(--on-sun)}
+body[data-theme=ayan] #library .tree{margin-block:13px 15px;gap:4px 1px}
+body[data-theme=ayan] #library .tree button{color:#ece7df}
+body[data-theme=ayan] #library .tree button .ico{color:var(--shelf-dim)}
+body[data-theme=ayan] #library .tree button:hover .ico{color:var(--sun)}
+body[data-theme=ayan] #library .cap{color:#d5cec4;font-weight:500;padding-top:14px}
+body[data-theme=ayan] #chapCount{font:600 12px/20px var(--sans);color:#f2ede8;background:#504a45;min-width:22px}
+body[data-theme=ayan] #library .cap button{color:#ffd367;background:#3c3834;border-radius:9px}
+body[data-theme=ayan] #list{padding:0 13px;scrollbar-color:#625951 transparent}
+body[data-theme=ayan] #library #list button{gap:9px;min-height:40px;padding:10px 11px;border-radius:9px;margin-block:3px;color:#e9e3db}
+body[data-theme=ayan] #library #list button.on{background:var(--sun);color:var(--on-sun);box-shadow:none}
+body[data-theme=ayan] #list button.on :is(strong,i,small){color:var(--on-sun)}
+body[data-theme=ayan] #list button.on strong{font-weight:700}
+body[data-theme=ayan] #list button.on small{color:#583708}
+body[data-theme=ayan] #list i{font:500 12px/1.5 Consolas,monospace;letter-spacing:.03em}
+body[data-theme=ayan] #list small{font:12px/1.2 var(--sans);font-variant-numeric:tabular-nums}
+body[data-theme=ayan] #filter{background:var(--shelf-card);color:white}
+body[data-theme=ayan] #library footer{padding:12px 14px;gap:3px}
+body[data-theme=ayan] #library footer :is(button,.ico){color:#f5ece4}
+body[data-theme=ayan] #library footer button:last-child{background:var(--shelf-card);border-color:#59544d;color:#ffcf67;border-radius:10px}
+body[data-theme=ayan] #library footer button:last-child .ico{color:inherit}
+body[data-theme=ayan] #library #restingCat{background:none}
+body[data-theme=ayan] #library #restingCat::before{
+ content:"";position:absolute;z-index:-1;top:4%;height:74%;width:88%;
+ border-radius:54% 48% 35% 53%/81% 74% 26% 28%;transform:rotate(-3deg);
+ background:repeating-linear-gradient(165deg,#f8a20f08 0 1px,transparent 1px 4px),var(--sun);
+ clip-path:polygon(0 5%,97% 0,100% 95%,57% 96%,26% 95%,6% 97%,0 78%)
+}
+body[data-theme=ayan] #library #restingCat img{filter:drop-shadow(0 3px 1px #100b0833)}
+body[data-theme=ayan] #library #restingCat span{background:none;color:var(--shelf-dim)}
+body[data-theme=ayan] #library #restingCat span .ico{color:var(--sun)}
+body[data-theme=ayan] #library #restingCat:is(:hover,:focus-visible) span{color:#ffe0a1}
+body[data-theme=ayan] #library #restingCat:is(:hover,:focus-visible)::before{background:var(--sun-up)}
+body[data-theme=ayan] #library #restingCat:has(#ayanCount:not([hidden])) span{color:#ffce6c}
+
+/* Editorial controls and manuscript. The colour comes from the pencil and the cat's eyes. */
+body[data-theme=ayan] #bar{background:var(--toolbar);color:var(--dim)}
+body[data-theme=ayan] #bar :is(.chooseLanguage,#themes,#cuteToggle){border-radius:9px;background:var(--toolbar);border:1px solid var(--line);color:var(--ink);font-weight:500}
+body[data-theme=ayan] #bar #themes{background:var(--soft);border-color:var(--soft);color:var(--on-note);font-weight:600}
+body[data-theme=ayan] #bar #cuteToggle .ico{color:var(--red-ink)}
+body[data-theme=ayan] #bar #saved:not(.warn):before,body[data-theme=ayan] #activity::before{background:var(--sun);box-shadow:0 0 0 1px #88570233}
+body[data-theme=ayan] #bar #crumb{font-weight:600;letter-spacing:.03em}
+body[data-theme=ayan] .qbar{border-bottom-color:transparent}
+body[data-theme=ayan] #authorTools{padding-block:9px}
+body[data-theme=ayan] #authorTools button{background:transparent;border-radius:8px;color:var(--ink);letter-spacing:0}
+body[data-theme=ayan] #authorTools button .ico{color:currentColor}
+body[data-theme=ayan] #authorTools button[data-act="annotate"] .ico,
+body[data-theme=ayan] #authorTools button[data-act="showNotes"] .ico{color:var(--red-ink)}
+body[data-theme=ayan] #authorTools button:hover{background:var(--soft2);border-color:var(--line)}
+body[data-theme=ayan] #authorTools button.goEdit{background:var(--sun);color:var(--on-sun);font-weight:700}
+body[data-theme=ayan] #authorTools button[data-act="handoff"]{background:var(--press);color:var(--press-letter);border-color:transparent;font-weight:650;box-shadow:none}
+body[data-theme=ayan] #authorTools button[data-act="handoff"] .ico{color:inherit}
+body[data-theme=ayan] #deployRail{background:var(--soft2);border-block:1px solid var(--line);padding-block:4px}
+body[data-theme=ayan] #deployRail button{color:var(--dim)}
+body[data-theme=ayan] #deployRail button:is(#hostSwitch,#pickSkills){color:var(--ink);font-weight:600}
+body[data-theme=ayan] #deployRail #relayButton{color:var(--on-note)}
+body[data-theme=ayan] #deployRail #relayButton.received{color:var(--on-sun);background:var(--sun)}
+body[data-theme=ayan] #deployRail button:hover{background:var(--paper);color:var(--ink)}
+body[data-theme=ayan] #reading,body[data-theme=ayan] #sheet{background:var(--paper)}
+body[data-theme=ayan] #sheet:after{background:url('/ayan-pencil.svg') center/contain no-repeat;width:clamp(92px,9.2vw,158px);height:55px;top:16px;right:clamp(14px,4vw,62px);opacity:.97;filter:none}
+body[data-theme=ayan] #sheet .orn{color:var(--dim);letter-spacing:.07em;gap:7px}
+body[data-theme=ayan] #sheet .orn .ico{color:var(--red-ink);fill:var(--red-ink);width:14px}
+body[data-theme=ayan] #sheet .orn b{display:none}
+body[data-theme=ayan] #heading{letter-spacing:.02em;margin-top:11px}
+body[data-theme=ayan] #body{letter-spacing:.022em;caret-color:var(--red-ink)}
+body[data-theme=ayan] #penline{height:1px;background:var(--ruling);position:relative;opacity:1;margin-top:17px}
+body[data-theme=ayan] #penline::before{content:"";display:block;position:absolute;z-index:0;top:-2px;left:-2px;width:66px;height:5px;background:var(--sun);transform:rotate(-1deg);clip-path:polygon(0 8%,9% 0%,100% 11%,96% 67%,42% 92%,4% 100%)}
+body[data-theme=ayan] #meter .track b{background:var(--sun)}
+body[data-theme=ayan] #meter button{color:var(--ink)}
+body[data-theme=ayan] #meter button.danger,body[data-theme=ayan] #meter #lint{color:var(--red-ink)}
+body[data-theme=ayan] #meter #lint{background:var(--pencil-wash);padding-inline:8px;border-radius:8px}
+body[data-theme=ayan] #meter #pct{color:var(--dim)}
+body[data-theme=ayan] #blank .orn{font-size:0;color:transparent;height:96px;background:url('/ayan-proof.png') left center/contain no-repeat}
+body[data-theme=ayan][data-decor=none] #blank .orn{display:none}
+/* The actor is never tinted. Stationery is painted behind the live, draggable canvas. */
+body[data-theme=ayan] #pal{background:var(--bg)}
+body[data-theme=ayan] #pal header>.ico{fill:var(--sun);stroke:#382519;stroke-width:1.65}
+body[data-theme=ayan] #ai{color:var(--caption);font-weight:600;font-size:12px}
+body[data-theme=ayan]:not([data-decor=none]) #pal #dock:not(:has(.free)){
+ background:url('/ayan-scribbles.svg') center top/auto calc(100% - 36px) no-repeat
+}
+body[data-theme=ayan]:not([data-decor=none]) .petTray{background:url('/ayan-scribbles.svg') center/contain no-repeat}
+body[data-theme=ayan] #tabs{background:var(--tab);border-radius:11px;margin-top:5px}
+body[data-theme=ayan] #tabs button{border-radius:8px}
+body[data-theme=ayan] #tabs button.on{color:var(--ink);box-shadow:0 1px 4px #27140014}
+body[data-theme=ayan] #tabs button.on .ico{stroke:var(--red-ink)}
+body[data-theme=ayan] #info .hint{background:var(--cream);border-color:color-mix(in srgb,var(--sun) 45%,var(--paper));border-radius:12px}
+body[data-theme=ayan] #info .hint :is(small,h4){color:var(--on-note)}
+body[data-theme=ayan] .hint .memo{color:var(--on-sun);background:var(--sun);border-radius:10px}
+body[data-theme=ayan] .hint .memo .ico{fill:#fff3bc;transform:rotate(-7deg)}
+body[data-theme=ayan] .quick button{border-radius:11px;background:var(--paper);box-shadow:0 1.5px 0 #432c0711;color:var(--ink);font-weight:500}
+body[data-theme=ayan] .quick button:hover{border-color:var(--sun);background:var(--wash)}
+body[data-theme=ayan] .quick button::before{background-image:url('/ayan-stamps.svg');width:25px;height:25px}
+body[data-theme=ayan] #actions .assistRail button{color:var(--ink);border-color:var(--line);background:var(--paper)}
+body[data-theme=ayan] #actions .assistRail #studioEntry{border-color:var(--line);background:var(--tab)}
+body[data-theme=ayan] #actions .assistRail button:hover{background:var(--soft);border-color:var(--ribbon)}
+body[data-theme=ayan] #actions #habitEntry .ico{color:var(--red-ink)}
+body[data-theme=ayan] #askbox{border-radius:13px;border-color:var(--ruling);background:var(--paper);box-shadow:none}
+body[data-theme=ayan] #askbox:focus-within{border-color:var(--ribbon);box-shadow:0 0 0 3px var(--soft)}
+body[data-theme=ayan] #skill{color:var(--dim)}
+body[data-theme=ayan] #skill:hover{color:var(--ink)}
+body[data-theme=ayan] #askbox .send{background:var(--press);color:var(--press-letter);border-radius:8px}
+body[data-theme=ayan] #actions .primary.wide{background:var(--sun);color:var(--on-sun);border-radius:11px;box-shadow:inset 0 -2px 0 #9c4f122b;font-weight:700}
+body[data-theme=ayan] #actions .primary.wide:hover{background:var(--sun-up);box-shadow:inset 0 -2px 0 #9c4f122b}
+body[data-theme=ayan] #actions .primary.wide .ico{stroke:currentColor}
+body[data-theme=ayan] #actions .primary.wide span{color:inherit}
+/* Editor, review, live preview and dialogue sheets. */
+body[data-theme=ayan] dialog{background:var(--paper);border-radius:19px;border:1px solid var(--line);box-shadow:0 18px 74px #160e0533}
+body[data-theme=ayan] dialog::backdrop{background:#1d191448;backdrop-filter:blur(3px)}
+body[data-theme=ayan] #dialog>header{background:var(--bg);border-bottom:1px solid var(--line)}
+body[data-theme=ayan] #dialog>header h2{display:flex;align-items:center;gap:10px}
+body[data-theme=ayan] #dialog>header h2:before{content:"";width:6px;min-height:1.05em;background:var(--sun);border-radius:2px;transform:rotate(5deg);flex:none}
+body[data-theme=ayan] #dialog:has(#revPane)>header h2:before,
+body[data-theme=ayan] #dialog:has(#skillPicker)>header h2:before,
+body[data-theme=ayan] #dialog:has(#themeEditor)>header h2:before{background:url('/ayan-192.png') center/cover;width:29px;height:29px;transform:none;border-radius:9px}
+body[data-theme=ayan] #dialog .quote{border-left-color:var(--red-ink)}
+body[data-theme=ayan] :is(.talkScope,#habitView .hbHead){background:var(--cream);color:var(--ink);border-radius:12px}
+body[data-theme=ayan] #talkRoom #vPanel .talkEmpty{background:var(--soft2)}
+body[data-theme=ayan] #habitView .hbTabs [aria-pressed=true],
+body[data-theme=ayan] #revPane .tagTray button[aria-pressed=true]{background:var(--sun);color:var(--on-sun);border-color:var(--sun)}
+body[data-theme=ayan] #revText{border-color:var(--ribbon)}
+body[data-theme=ayan] #revPane .twoProof section:last-child .revLabel b{color:var(--red-ink)}
+body[data-theme=ayan] #revPane .revFoot .primary,
+body[data-theme=ayan] #dialog #themeHere,body[data-theme=ayan] #dialog #skNew{color:var(--on-sun);background:var(--sun)}
+body[data-theme=ayan] #dialog #themeHere:hover,body[data-theme=ayan] #dialog #skNew:hover{background:var(--sun-up)}
+body[data-theme=ayan] #dialog #themeAll{background:var(--press);color:var(--press-letter)}
+body[data-theme=ayan] #dialog #followTheme{background:var(--soft2);color:var(--dim)}
+body[data-theme=ayan][data-decor=full] #library{background-color:var(--charcoal);background-image:radial-gradient(#faffff10 .9px,transparent 1px);background-size:15px 15px}
+body[data-theme=ayan][data-decor=full] #reading{background-color:var(--paper);background-image:radial-gradient(var(--line) .7px,transparent .8px);background-size:15px 15px}
+body[data-theme=ayan][data-decor=full] #sheet{background:linear-gradient(90deg,transparent,var(--paper) 5%,var(--paper) 95%,transparent)}
+body[data-theme=ayan][data-decor=full] #dock #scene:not(.free){background:none}
+body[data-theme=ayan][data-decor=full] #library>#dock:not(:has(.free)){background:none}
+body[data-theme=ayan][data-decor=none] #penline::before{display:none}
+
+
+/* Small writing windows and paired phones. */
+@media(min-width:961px) and (max-width:1260px){
+ body[data-theme=ayan] #library header{gap:8px;padding:0 13px}
+ body[data-theme=ayan] #library header img{width:37px}
+ html:lang(en) body[data-theme=ayan] #library header{padding-inline:8px;gap:5px}
+ html:lang(en) body[data-theme=ayan] #library header b{font-size:16px;letter-spacing:0}
+ html:lang(en) body[data-theme=ayan] #library header img{width:32px}
+ body[data-theme=ayan] #library .tree button{font-size:13px;gap:5px;padding-inline:3px}
+ body[data-theme=ayan] #sheet:after{width:89px;top:7px;height:39px}
+}
+@media(max-height:790px){
+ #library #restingCat{height:103px;margin-block:1px 6px}
+ body[data-theme=ayan] #library header{height:60px}
+ body[data-theme=ayan] #library .tree{margin:9px 0}
+ body[data-theme=ayan] #library .current{padding-block:9px}
+ body[data-theme=ayan] #authorTools{padding-block:6px}
+}
+@media(max-width:960px){
+ body[data-theme=ayan] #library header{height:57px;padding-inline:15px;gap:8px}
+ body[data-theme=ayan] #library header img{width:36px}
+ body[data-theme=ayan] #library .current{padding:8px 13px}
+ body[data-theme=ayan] #library .tree{margin:7px 0}
+ body[data-theme=ayan] #library .tree button{font-size:13px;padding-inline:2px;gap:4px}
+ #library #restingCat{height:clamp(85px,13vh,126px);width:208px;margin:2px auto 6px}
+ body[data-theme=ayan] #ayanFold{display:block;width:27px;height:27px}
+ body[data-theme=ayan] #bar [data-act=fold]{padding:2px}
+ body[data-theme=ayan] #bar [data-act=fold] .ico{display:none}
+ body[data-theme=ayan] #authorTools{padding-block:6px}
+ body[data-theme=ayan] #mobile{padding-inline:6px;border-color:var(--line)}
+ body[data-theme=ayan] #mobile .on{background:var(--sun);color:var(--on-sun);border-radius:10px}
+ body[data-theme=ayan] #sheet:after{width:98px;height:38px;right:24px;top:7px}
+ body[data-theme=ayan][data-decor=full] :is(main,#library)>#dock:not(:has(.free)){background:none}
+}
+@media(max-width:550px){
+ body[data-theme=ayan] #sheet:after{width:71px;height:30px;top:9px;right:18px}
+ body[data-theme=ayan] #penline{margin-top:12px}
+ body[data-theme=ayan] #library .tree button{font-size:12px;padding-inline:0;gap:3px}
+}
+@media(max-width:365px){
+ body[data-theme=ayan] #ayanFold{width:23px;height:23px}
+ body[data-theme=ayan] #library header{padding:0 8px;gap:6px}
+ body[data-theme=ayan] #library header img{width:31px}
+ #themeEditor [data-scheme=ayan]::after{width:26%;right:10px}
+}
+@media(max-height:650px),(max-width:960px) and (max-height:720px){
+ body #library #restingCat{display:none}
+}
+
+
+/* Keep the title and chapter count readable when all three panes are open. */
+body[data-theme=ayan] #book small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+body[data-theme=ayan] #book b{margin-bottom:2px}
+body[data-theme=ayan] #book .cover{flex:none}
+body[data-theme=ayan] :is(.current,.bookrow) .cover{overflow:visible}
+body[data-theme=ayan] #library #list button{scroll-margin:4px}
+#themeEditor .schemes [data-scheme=ayan] .sample{aspect-ratio:1;height:auto;flex:none;overflow:hidden}
+#themeEditor [data-scheme=ayan]::before{right:5%;width:29%;top:9px;height:164%;border-radius:53% 46% 0 0}
+#themeEditor [data-scheme=ayan]::after{bottom:1px;height:89%}
+#themeEditor [data-scheme=ayan]:focus-visible{outline-offset:3px}
+@media(min-width:961px) and (max-width:1200px){
+ body[data-theme=ayan] #library .current{padding-inline:9px;gap:8px}
+ body[data-theme=ayan] #library .cover{width:33px;height:46px}
+ body[data-theme=ayan] #book b{font-size:15px}
+ body[data-theme=ayan] #book small{font-size:11px}
+}
+@media(max-width:480px),(max-height:730px){
+ #themeEditor .schemes [data-scheme=ayan] .sample{width:37px;height:37px}
+ #themeEditor [data-scheme=ayan]::after{right:14px;bottom:0}
+ #themeEditor [data-scheme=ayan]::before{right:7%;top:9px}
+}
+@media(max-width:365px){
+ #themeEditor .schemes [data-scheme=ayan] .sample{width:34px;height:34px}
+ #themeEditor [data-scheme=ayan]::before{right:5%;top:12px;height:114%;width:31%}
+ #themeEditor [data-scheme=ayan]::after{width:32%;right:4%;height:89%}
+ html:lang(zh) body #bar #saved{max-width:48px}
+}
+@media(max-width:580px){
+ #dialog #vPanel .talkQuick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;overflow:visible}
+ #dialog #vPanel .talkQuick button{white-space:normal;padding:6px 5px;justify-content:center;line-height:1.35;min-width:0}
+}
+
+
+/* The proofreader points at the author's words. No replacement is applied. */
+#proofDesk .paperSummary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:var(--soft);color:var(--ink);border-radius:14px}
+#proofDesk .paperSummary strong{display:block;font:650 18px/1.48 var(--sans);margin-bottom:4px}
+#proofDesk .paperSummary small{display:block;color:var(--dim);font:13px/1.6 var(--sans)}
+#proofDesk .paperSummary img{max-width:38%;height:auto;object-fit:contain}
+body[data-decor=none] #proofDesk .paperSummary img{display:none}
+#dialog #proofDesk{gap:12px}
+#dialog #proofDesk .paperFault{
+ display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:13px 15px 11px;
+ background:var(--paper);color:var(--ink);text-align:left;border:1px solid var(--line);
+ white-space:normal;overflow-wrap:anywhere;line-height:1.6;border-radius:12px
+}
+#dialog #proofDesk .paperFault:first-of-type{margin-top:1px}
+#dialog #proofDesk .paperFault:is(:hover,:focus-visible){border-color:var(--ribbon);background:var(--soft2)}
+#proofDesk .paperFault>span:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#proofDesk .paperFault b{font:600 14px/1.6 var(--sans)}
+#proofDesk .paperFault small{margin:0;white-space:nowrap;font-size:12px}
+#proofDesk .paperLine{font:16px/1.65 var(--serif);color:var(--ink)}
+#proofDesk .paperLine mark{color:var(--ink);background:var(--soft);border-bottom:2px solid var(--red-ink,var(--rose));padding:1px 2px}
+#proofDesk .paperLocate{display:flex;gap:4px;align-items:center;align-self:flex-end;color:var(--pur);font:600 13px/1.2 var(--sans)}
+#proofDesk .paperLocate .ico{width:15px;height:15px}
+body[data-theme=ayan] #proofDesk .paperSummary{background:var(--cream);color:var(--on-note)}
+body[data-theme=ayan] #proofDesk .paperLocate{color:var(--red-ink)}
+@media(max-width:420px){
+ #proofDesk .paperSummary{padding:10px 13px;gap:8px}
+ #proofDesk .paperSummary strong{font-size:16px}
+ #dialog #proofDesk .paperFault{padding:11px 12px 9px;gap:6px}
+ #proofDesk .paperFault>span:first-child{flex-wrap:wrap;gap:4px 9px}
+}
+

@@ -1,48 +1,56 @@
-# 小说写作工具箱
+# 写作室
 
-[日本語版の使い方](README.ja.md)　·　[日本語版 ZIP（8 Skills）](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-skills-ja.zip)
+**简体中文** · [日本語](README.ja.md) · [English](README.en.md)
 
-用手机或电脑逐段对照两版原文，边读边选，随手改稿。把自己反复改过的句子交给 AI，找出你在对白、节奏和用词上的偏好，留给下一章参考。
+把书稿放在自己的电脑上，用自己已经在用的 AI 写小说、改小说。坐久了可以拿起手机，躺着看一章，给不满意的段落写两句批注。回到电脑前，点一次「传给 AI」，正文和修改意见就一起交过去了。
 
-[![下载最新版 ZIP](https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%E7%89%88-ZIP-196A58?style=for-the-badge&logo=github&logoColor=white)](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-toolkit.zip) [![工具箱下载次数](https://img.shields.io/github/downloads/brjs0027-coder/novel-writing-toolkit/novel-writing-toolkit.zip?displayAssetName=false&style=for-the-badge&label=%E5%B7%A5%E5%85%B7%E7%AE%B1%E4%B8%8B%E8%BD%BD%E6%AC%A1%E6%95%B0&color=315B87)](https://github.com/brjs0027-coder/novel-writing-toolkit/releases)
+[**下载 Windows 便携版**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-toolkit.zip)　[**下载 macOS 源码版**](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/writing-room-macos.zip)　[发布记录与校验值](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest)　[使用说明](写作室/使用说明.md)
 
-**[直接下载完整工具箱](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-writing-toolkit.zip)**　·　[查看发行说明](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest)
+![写作室首页。左侧是常用操作，右侧可以新建、导入或选择作品，黑猫下面有意见反馈按钮。](写作室/docs/我的书架.png)
 
-## 中日双语审稿工具
+## 第一次打开
 
-**[单独下载中日英小说互译套件（ZIP）](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/novel-localization-skills.zip)**
+1. **完整解压到一个可写的文件夹。** Windows 双击 `写作室.exe`。Mac 需要 Python 3.11 或更新版本和 SQLite，双击 `打开写作室.command`。也可以让能操作本机的 AI 在解压目录里启动。
+2. **确认接稿的 AI。** 书架上会显示当前连接的客户端。点「AI 部署」可以切换 Codex、Claude Code、Antigravity（反重力）或已有模型的 Ollama。外部客户端需要安装、登录并能从命令行运行。写作室不附送账号、模型或额度。
+3. **点封面选书。** 初次打开可以试读《第十三声》。有自己的稿子就点「导入书稿」。只想试试灵感，就点「写新书」。首页和书里都能点「使用教程」。
 
-[07 英文写作与改写](07_英文小说写作Skill_english-webnovel-craft.md)　·　[08 日译中](08_日文书转中文小说Skill_japanese-to-chinese-novel-craft.md)　·　[09 中英转日文](09_中英转日文小说Skill_japanese-webnovel-craft.md)　·　[10 英译中](10_英文书转中文小说Skill_english-to-chinese-novel-craft.md)
+可以把下面这段发给正在使用的本地 AI 客户端。
 
-使用 08 时，请把 [references](references/) 文件夹和 08 文件放在同一目录。
+> 请读取本目录的 `writing-room-deploy/SKILL.md`，用你当前所在的客户端和我们这次对话的语言启动写作室，保留已有书库和模型，打开本地页面，检查连接和界面语言。
 
-[单独下载审稿工具 ZIP](https://github.com/brjs0027-coder/novel-writing-toolkit/releases/latest/download/manuscript-review.zip)　·　[日本語の使い方](README.ja.md#スマホで原稿を直す)
+从源码运行，请进入 [写作室](写作室/) 目录，用 Python 3.11+ 执行 `python -B start.py --deploy codex --language zh`。按需把 `codex` 换成 `claude` 或 `antigravity`。本机模型使用 `--deploy ollama --model 模型名`。详见[启动方式和界面语言](写作室/docs/部署与语言.md)。
 
-右上角可以切换简体中文和日语。手机扫码后沿用电脑网页当前的语言。导入日文合订稿时，可按「第1話」「第二章」「プロローグ」「エピローグ」等标题拆分。压缩包内附中日文说明和两种语言的改稿习惯分析 Skill。
+## 改一章，试试手感
 
-## 从哪里开始
+| 你想做的事 | 在哪里操作 |
+| --- | --- |
+| 这段对话写得不好，先记下来 | 「逐段修改」里每段都有「修改」和「批注」。支持听写的设备也可以说出意见，转写后仍对应这一段 |
+| 想让 AI 先提建议，或者直接改一稿 | 「传给 AI」里选「AI 批改」或「AI 修改」。也可以先在写作助手里商量 |
+| 开头用原来的，下面用新写的 | 点「对比修改」，正文区并排看两稿。每段由你选，也可以自己再改 |
+| 想让 AI 下次少犯相同的问题 | 从手改和批注里提炼本书的写法，查看和调整「本书习惯」。提交时可选是否自动完善 Skill |
+| 想用自己的写法续写 | 「选择 Skill」里组合写作方法。打开「让 AI 续写」，确认章数和要求，到「进度与结果」看稿 |
+| 想查谁知道了哪件事 | 「整理人物和剧情」把已有章节里的关系、事件和伏笔收进「世界档案」 |
+| 翻译、导出、投稿 | 进入「作品工具」。翻译可按章节范围另存一本。投稿由连接的 AI 操作浏览器，需相应能力和平台登录，完成状态以平台回执为准 |
 
-新版工具箱包含中日双语审稿工具，以及九份中文说明的 Skill 和八份日文说明的 Skill。Skill 是写给 AI 的工作说明，打开 Markdown 文件就能读。只想用写作规则的话，选一份发给 AI 即可，无需安装审稿工具。
+![原稿和改稿逐段对照，可保留原文、采用新稿、手改或写批注](写作室/docs/当前对比.png)
 
-## 在手机上改第一章
+**21 套 MAX 公开 Skill** 都放在写作室里，可按编号、名称或用途找。界面和内置 Skill 有中文、日语、英语三个版本。每本书可搭配最多 6 项。可在电脑新增、停用、编辑自建条目，或保存内置条目的副本。外部客户端的 Skill 目录联动需要在电脑上预览并开启。[公开 Skill 清单](写作室/docs/公开Skill.md) · [改稿与写作习惯](写作室/docs/对话与改稿习惯.md) · [桌宠与小游戏](写作室/docs/写作室改版.md)
 
-**1. 电脑启动。** 先解压下载的工具箱，再解压里面的 `小说审批工具.zip`。如果单独下载了 `manuscript-review.zip`，只需解压一次。打开 `manuscript-review` 文件夹，在能看到 `server.py` 的位置打开终端。电脑需安装 Python 3.11 或更高版本，无需安装第三方 Python 库。
+## 手机上改，电脑上接着用
 
-```sh
-python server.py --inbox "./antigravity-inbox"
-```
+在电脑的「手机改稿 → 连接手机」里生成二维码。手机连同一可信局域网，用浏览器扫码，选书就可以改正文、写批注、比较版本、更换本书的 Skill。看到「已保存」后，回电脑点「手机改稿 → 传给 AI」。不需要传文件，手机不用装 App。**电脑和写作室服务需要保持运行。**
 
-Windows 上如果找不到 `python`，可把命令开头换成 `py`。macOS 和 Linux 通常使用 `python3`。审稿时请保持终端运行。
+局域网连接使用 HTTP。配对设备可读写书库并发起 AI 请求。二维码最长有效 8 小时，请勿公开。电脑可随时断开。 [手机逐段修改](写作室/docs/手机逐段修改.png) · [手机对比](写作室/docs/手机对比.png) · [语音支持条件](写作室/docs/语音批注.md)
 
-**2. 导入稿件。** 打开终端显示的「电脑直连」链接，点「导入稿件」。单篇放入 A 稿，两版对照时再填 B 稿。TXT 或 Markdown 合订本可以按章标题拆分。
+## 书稿和模型在哪里
 
-**3. 手机扫码。** 手机和电脑连上同一个可信 Wi-Fi，在电脑网页上点「手机躺改」，用手机扫码。长按选中一句话就能写批注，也可以点「动手改写」直接修改。
+- 本地书库在 `data/books.db`。升级前先在「作品工具」备份，停止旧服务，并保留自己的 `data` 文件夹。程序会在常用写作目录查找符合条件的稿件，分章明确的稿件可以自动复制入库。可在「本地书库」关闭自动发现。导入时保留源文件。
+- 书库在本地，选用云端客户端时，提交给它的书稿和要求可能会发送到云端并消耗额度。要在本机推理，请配置可用的 Ollama 模型。
+- 「当前对话」模式要求该 AI 能在电脑上主动接单并回传结果。只打开普通聊天网页不会自动接稿。[部署说明](写作室/writing-room-deploy/SKILL.md)
+- 本版在 Windows 验证程序启动和浏览器操作。手机采用配对浏览器和触屏尺寸测试，macOS 做了启动逻辑与交接测试，尚未做真机验证。Mac 独立桌宠还需要 Swift 和 macOS SDK。
 
-**4. 整理改动。** 要修一章就点「传本章改稿」，想总结多章的修改习惯就点「上传提炼 Skill」。按上面的命令启动时，结果先写入电脑上的 `antigravity-inbox` 文件夹。需要让 Antigravity 继续处理时，在能访问该文件夹的工作区中使用页面提供的指令。
+## 联系 MAX
 
-> [!TIP]
-> 只在电脑上用时，启动命令末尾加 `--local-only`。请保管好直连链接和二维码，它们包含访问凭据。结束时在终端按 `Ctrl+C`。
+点书架上的「意见反馈」，或直接写信到 [zbb17910@gmail.com](mailto:zbb17910@gmail.com)。写作室只预填收件人和主题。旁边的「去 GitHub 点 Star」是独立入口。
 
----
-
-下载徽章汇总各个正式发行版中 `novel-writing-toolkit.zip` 附件的下载次数。同一个人多次下载可能重复计数。仓库里的单个文件和 GitHub 自动打包的源代码 ZIP 不计入。
+[𝕏 @BbZ33415817501](https://x.com/BbZ33415817501) · [署名说明](写作室/ATTRIBUTION.md) · [第三方声明](写作室/licenses/) · [旧工具箱 v1.3.0](https://github.com/brjs0027-coder/novel-writing-toolkit/tree/v1.3.0)

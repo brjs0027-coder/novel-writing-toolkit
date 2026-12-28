@@ -1,0 +1,603 @@
+{
+ "version": 1,
+ "editions": {
+  "内置/author-style-skill-extractor-en": {
+   "number": 2,
+   "family": "author-style-skill-extractor",
+   "language": "en",
+   "file": "builtin_skills/author-style-skill-extractor-en/SKILL.md",
+   "sha256": "278496ef2a42295daffa2942b9571b1abe013a9dcdd2448328c1590c4c62f1ac",
+   "references": {}
+  },
+  "内置/novel-layered-architecture-framework-en": {
+   "number": 1,
+   "family": "novel-layered-architecture-framework",
+   "language": "en",
+   "file": "builtin_skills/novel-layered-architecture-framework-en/SKILL.md",
+   "sha256": "2f3ea1620a2b50e9269ba99a3efabbdbd8d844e44c621265484540fcf8864cbb",
+   "references": {}
+  },
+  "内置/novel-market-topic-scout-en": {
+   "number": 6,
+   "family": "novel-market-topic-scout",
+   "language": "en",
+   "file": "builtin_skills/novel-market-topic-scout-en/SKILL.md",
+   "sha256": "6cd22c7ff0e302008f8e3dc69d99e421f3737a6041233dcacd211661ed9ac316",
+   "references": {}
+  },
+  "内置/novel-three-layer-architect-en": {
+   "number": 3,
+   "family": "novel-three-layer-architect",
+   "language": "en",
+   "file": "builtin_skills/novel-three-layer-architect-en/SKILL.md",
+   "sha256": "5b71dc736ce05691ec056822e4c16cd235a4be7a39e328c2a79d8bca9dd4cffc",
+   "references": {}
+  },
+  "内置/pragmatic-leader-protagonist-en": {
+   "number": 0,
+   "family": "pragmatic-leader-protagonist",
+   "language": "en",
+   "file": "builtin_skills/pragmatic-leader-protagonist-en/SKILL.md",
+   "sha256": "16a243fcdd79a981c940f304623249bcf844f1e8ed3239e0d56aa62f9ebd56ff",
+   "references": {}
+  },
+  "内置/protagonist-persona-extractor-en": {
+   "number": 5,
+   "family": "protagonist-persona-extractor",
+   "language": "en",
+   "file": "builtin_skills/protagonist-persona-extractor-en/SKILL.md",
+   "sha256": "0631542a281e57a772a0117266bce9d8453a8074760b324c2f99f500e3fdce16",
+   "references": {}
+  },
+  "内置/review-habit-extractor": {
+   "number": 0,
+   "family": "review-habit-extractor",
+   "language": "zh",
+   "file": "builtin_skills/review-habit-extractor/SKILL.md",
+   "sha256": "ca9ee33d9645133f7ca4264772cd10273b4b30f81a2766795c695519c43956e3",
+   "references": {}
+  },
+  "内置/review-habit-extractor-en": {
+   "number": 0,
+   "family": "review-habit-extractor",
+   "language": "en",
+   "file": "builtin_skills/review-habit-extractor-en/SKILL.md",
+   "sha256": "ea85c565b5d4e7af509b3f7373753d3c85ccdbeb4a1f9ad6416ef94edd4665e6",
+   "references": {}
+  },
+  "内置/review-habit-extractor-ja": {
+   "number": 0,
+   "family": "review-habit-extractor",
+   "language": "ja",
+   "file": "builtin_skills/review-habit-extractor-ja/SKILL.md",
+   "sha256": "d4c4ba3d0483afadf0b0e2fc88ad71f413fcb7d69078f8b43d68090db8a6f096",
+   "references": {}
+  },
+  "小说工具箱/novel-layered-architecture-framework": {
+   "number": 1,
+   "family": "novel-layered-architecture-framework",
+   "language": "zh",
+   "file": "author_toolkit/01_大框架Skill_novel-layered-architecture-framework.md",
+   "sha256": "e4477ac7ad6851c81205c676889c249609fa3c4d11587169272da15141795d6e",
+   "references": {}
+  },
+  "小说工具箱/author-style-skill-extractor": {
+   "number": 2,
+   "family": "author-style-skill-extractor",
+   "language": "zh",
+   "file": "author_toolkit/02_逆向内容提炼Skill_author-style-skill-extractor.md",
+   "sha256": "f731f17dba705d420d7e82daf7138acf0cd9bae1b12a9e71950aa80715a0a84f",
+   "references": {}
+  },
+  "小说工具箱/novel-three-layer-architect": {
+   "number": 3,
+   "family": "novel-three-layer-architect",
+   "language": "zh",
+   "file": "author_toolkit/03_通用文风Skill_novel-three-layer-architect.md",
+   "sha256": "6c07de15d0350e6398613c5a3ebf7c383b0a7c24d9be250f5319e655a0b0ac93",
+   "references": {}
+  },
+  "小说工具箱/iron-pragmatist-protagonist": {
+   "number": 4,
+   "family": "iron-pragmatist-protagonist",
+   "language": "zh",
+   "file": "author_toolkit/04_主角风格Skill_iron-pragmatist-protagonist.md",
+   "sha256": "0a3edb292e083902919251768c648ed7a6791cddf96e523c931990a660cb8132",
+   "references": {}
+  },
+  "小说工具箱/pragmatic-leader-protagonist": {
+   "number": 0,
+   "family": "pragmatic-leader-protagonist",
+   "language": "zh",
+   "file": "author_toolkit/04_主角风格Skill_pragmatic-leader-protagonist.md",
+   "sha256": "9a73ecd13b4c826026d54b97449a92ae849cb2a0d401b0b2eb68258f9ee79f37",
+   "references": {}
+  },
+  "小说工具箱/protagonist-persona-extractor": {
+   "number": 5,
+   "family": "protagonist-persona-extractor",
+   "language": "zh",
+   "file": "author_toolkit/05_主角风格提炼插件Skill_protagonist-persona-extractor.md",
+   "sha256": "c3b65cc05bd0548a62069b795bbaa977701a01cc070ddce3ae2ba319657909b7",
+   "references": {}
+  },
+  "小说工具箱/novel-market-topic-scout": {
+   "number": 6,
+   "family": "novel-market-topic-scout",
+   "language": "zh",
+   "file": "author_toolkit/06_市场热点选题与立项Skill_novel-market-topic-scout.md",
+   "sha256": "7472c976ecb3db619428e3f050bf185337da95f59ddb1d86c7d0c29e1e9dfbd0",
+   "references": {}
+  },
+  "小说工具箱/english-webnovel-craft": {
+   "number": 7,
+   "family": "english-webnovel-craft",
+   "language": "en",
+   "file": "author_toolkit/07_英文小说写作Skill_english-webnovel-craft.md",
+   "sha256": "c365a89400fa6e3ba636705bb052acc98941ce87fbe740bb6c660e2fed3ffb3e",
+   "references": {
+    "references/medieval-europe-crusades-en.md": "b5f17e8bf67abe52d3e80b08a7b51da7ab153b8ada4f22a56d7ed2e1ef79a2e6"
+   }
+  },
+  "小说工具箱/japanese-to-chinese-novel-craft": {
+   "number": 8,
+   "family": "japanese-to-chinese-novel-craft",
+   "language": "zh",
+   "file": "author_toolkit/08_日文书转中文小说Skill_japanese-to-chinese-novel-craft.md",
+   "sha256": "8f6e2f0ef7ef4b45d2bbdbe5aebd5b605491fa76c4b2fb196f306a45163ee1cd",
+   "references": {
+    "references/type-a-japanese-historical.md": "ce0d56e25ec0eeb9fa71488bb33bea43bef4f860ba6a515be074901b13171950",
+    "references/type-b-western-fantasy-isekai.md": "8f807fec8c471066159c14eed950f895be2c50692c6a6a65983ca640691056e4",
+    "references/type-c-sino-fantasy-court.md": "e22490021541de2af06eb891e86bb77b18cb0de2501e4438af0f3972d24e8120",
+    "references/type-d-occult-xianxia-modern.md": "35cbbbf472fc53b38924269ef395068ef3d307bb243be6827973773ee83317c7"
+   }
+  },
+  "小说工具箱/japanese-webnovel-craft": {
+   "number": 9,
+   "family": "japanese-webnovel-craft",
+   "language": "zh",
+   "file": "author_toolkit/09_中英转日文小说Skill_japanese-webnovel-craft.md",
+   "sha256": "f57daad2c60cfe96cce9de583bc3ed2ced5c0ffc39b279367225293376821a23",
+   "references": {}
+  },
+  "小说工具箱/english-to-chinese-novel-craft": {
+   "number": 10,
+   "family": "english-to-chinese-novel-craft",
+   "language": "zh",
+   "file": "author_toolkit/10_英文书转中文小说Skill_english-to-chinese-novel-craft.md",
+   "sha256": "5f5015f1d447cb322fe71a740ac97cf451e49f192624f49da2bae9ef58071b65",
+   "references": {}
+  },
+  "小说工具箱/helium-novel-adapter": {
+   "number": 11,
+   "family": "helium-novel-adapter",
+   "language": "zh",
+   "file": "author_toolkit/11_Helium专属语感纠偏Skill_helium-novel-adapter.md",
+   "sha256": "29b44755a0e0daa1e721c08959549791ae6d14a06807a0a3273c209f79de17fc",
+   "references": {}
+  },
+  "小说工具箱/multi-model-novel-pipeline": {
+   "number": 12,
+   "family": "multi-model-novel-pipeline",
+   "language": "zh",
+   "file": "author_toolkit/12_多模型降本协作与点穴精修Skill_multi-model-novel-pipeline.md",
+   "sha256": "1e6ac1c8b857165f3960e5e0e64d886b7e30c1447751517ea3a8ba860672134c",
+   "references": {}
+  },
+  "小说工具箱/novel-draft-routing": {
+   "number": 13,
+   "family": "novel-draft-routing",
+   "language": "zh",
+   "file": "author_toolkit/13_多模型分章路由与存量重修Skill_novel-draft-routing.md",
+   "sha256": "ba6f476fa176aea1dfb1c990be4249139c445161f68af73d7b069f4e3502b6e6",
+   "references": {}
+  },
+  "小说工具箱/chinese-historical-craft": {
+   "number": 14,
+   "family": "chinese-historical-craft",
+   "language": "zh",
+   "file": "author_toolkit/14_中国古代历史小说通用工艺Skill_chinese-historical-craft.md",
+   "sha256": "6ee3bf1b4a8df5862b761adcff4db994bb4d4cca8414ce40b1525b28013f3c31",
+   "references": {}
+  },
+  "小说工具箱/japanese-historical-craft": {
+   "number": 15,
+   "family": "japanese-historical-craft",
+   "language": "zh",
+   "file": "author_toolkit/15_日本古代与近世历史小说工艺Skill_japanese-historical-craft.md",
+   "sha256": "794dffb6821432016b2c349444c3872c37e129b7eb88da6a01a1fd960cb16585",
+   "references": {}
+  },
+  "小说工具箱/western-historical-craft": {
+   "number": 16,
+   "family": "western-historical-craft",
+   "language": "zh",
+   "file": "author_toolkit/16_欧洲中世纪与近代早期西史工艺Skill_western-historical-craft.md",
+   "sha256": "1020efd61b5e678e018245a9a92b3fed42e8ffa825b9808a80c6ce08662cf97d",
+   "references": {
+    "references/crusades-levant.md": "344b8fa9a9fbc2ad4e97350c43ccf4567cb19f259074fd782a661909c0605515",
+    "references/byzantium.md": "d415a17a880bc5ab926962b8d350f9889c59267271b9ac878849ca730c4836fb",
+    "references/maritime-republics-europe.md": "80509e878b2eb35bf92841657e4e029c3857663833f610b8c6da2c533e59643c"
+   }
+  },
+  "小说工具箱/asoiaf-shared-writing": {
+   "number": 17,
+   "family": "asoiaf-shared-writing",
+   "language": "zh",
+   "file": "author_toolkit/17_西幻权谋与冰火同人通用工艺Skill_asoiaf-shared-writing.md",
+   "sha256": "8e1b94023a0e3505a41eafae7943e2c8766c96ed1fb1863b2c48885b74bab800",
+   "references": {}
+  },
+  "小说工具箱/chinese-xianxia-craft": {
+   "number": 18,
+   "family": "chinese-xianxia-craft",
+   "language": "zh",
+   "file": "author_toolkit/18_中国古典仙侠与丹道民俗工艺Skill_chinese-xianxia-craft.md",
+   "sha256": "9b76b77d0c650fcdafacab81fcab1535117bf82b7735f2f307f044a240319fb3",
+   "references": {}
+  },
+  "小说工具箱/ai-prestige-drama-director": {
+   "number": 19,
+   "family": "ai-prestige-drama-director",
+   "language": "zh",
+   "file": "author_toolkit/19_实景电影级AI影视改编与可灵导演Skill_ai-prestige-drama-director.md",
+   "sha256": "cf4720e2fad27142ea5d4adabf33b1876cc3850c0ed9618230fcc5a70149ad6f",
+   "references": {}
+  },
+  "小说工具箱/x-post-craft": {
+   "number": 20,
+   "family": "x-post-craft",
+   "language": "zh",
+   "file": "author_toolkit/20_X实战干货帖与跨端改写工艺Skill_x-post-craft.md",
+   "sha256": "ffe896d02a1e266280bb914e1b628bc0fdb7d5c0da5b42f7171ac8a0891a7fb4",
+   "references": {}
+  },
+  "小说工具箱/carbon-pure-novel-craft": {
+   "number": 21,
+   "family": "carbon-pure-novel-craft",
+   "language": "zh",
+   "file": "author_toolkit/21_纯4C中档单模直写与去AI味重修Skill_carbon-pure-novel-craft.md",
+   "sha256": "b2f8cb5ce2cd3a221a262c099eac1c573818978dd8b57150398672610e645f22",
+   "references": {}
+  },
+  "小说工具箱/ai-prestige-drama-director-ja": {
+   "number": 19,
+   "family": "ai-prestige-drama-director",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/ai-prestige-drama-director-ja/SKILL.md",
+   "sha256": "bc9eafafec85a1cc8fbbe847580c9a22fb83478df65e2a34dd2e5c9cfb63296d",
+   "references": {}
+  },
+  "小说工具箱/asoiaf-shared-writing-ja": {
+   "number": 17,
+   "family": "asoiaf-shared-writing",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/asoiaf-shared-writing-ja/SKILL.md",
+   "sha256": "bbb392e023e7fa63eacfac0e84e8125f3913828643f0fa05f1ac598e0ab04004",
+   "references": {}
+  },
+  "小说工具箱/author-style-skill-extractor-ja": {
+   "number": 2,
+   "family": "author-style-skill-extractor",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/author-style-skill-extractor-ja/SKILL.md",
+   "sha256": "69912a1621c7dfe5426665e2743da0a57cf5e6716d44fe231710198ae012c1de",
+   "references": {}
+  },
+  "小说工具箱/carbon-pure-novel-craft-ja": {
+   "number": 21,
+   "family": "carbon-pure-novel-craft",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/carbon-pure-novel-craft-ja/SKILL.md",
+   "sha256": "4f99a5401a0449b5f18a19313c0aa983f550243544feaf8659236a1b3fc252e7",
+   "references": {}
+  },
+  "小说工具箱/chinese-historical-craft-ja": {
+   "number": 14,
+   "family": "chinese-historical-craft",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/chinese-historical-craft-ja/SKILL.md",
+   "sha256": "6429a9ba06a3accf58af913d8ec5284618dcf10981204388fa7508305f5aa7cd",
+   "references": {}
+  },
+  "小说工具箱/chinese-xianxia-craft-ja": {
+   "number": 18,
+   "family": "chinese-xianxia-craft",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/chinese-xianxia-craft-ja/SKILL.md",
+   "sha256": "d429427cef1276266433f164eb4d7b2fc205a9294995959b1ab69ddf6b305e05",
+   "references": {}
+  },
+  "小说工具箱/english-to-chinese-novel-craft-ja": {
+   "number": 10,
+   "family": "english-to-chinese-novel-craft",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/english-to-chinese-novel-craft-ja/SKILL.md",
+   "sha256": "8c15024d5b8a9f922e8f05e9296eb223d0e740e9c260dc7ea04ee444df00259f",
+   "references": {}
+  },
+  "小说工具箱/english-webnovel-craft-ja": {
+   "number": 7,
+   "family": "english-webnovel-craft",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/english-webnovel-craft-ja/SKILL.md",
+   "sha256": "9529933b6087c189ae697888e8355001e840191b47f9454bf23e18924f7e1384",
+   "references": {
+    "references/medieval-europe-crusades-en-ja.md": "838e7559ed887ed914fee83ce96c4d2e5bea5cb07e16fea6ecf9bee39ecf277c"
+   }
+  },
+  "小说工具箱/foreign-to-japanese-webnovel-craft-ja": {
+   "number": 9,
+   "family": "japanese-webnovel-craft",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/foreign-to-japanese-webnovel-craft-ja/SKILL.md",
+   "sha256": "5bbd78170c4a38139f496cf4a5711222b4e3157df0d894dcda7f6fdafe9ef06a",
+   "references": {}
+  },
+  "小说工具箱/helium-novel-adapter-ja": {
+   "number": 11,
+   "family": "helium-novel-adapter",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/helium-novel-adapter-ja/SKILL.md",
+   "sha256": "75199301f8562b69437110d03745b4ea9a37be2052a39da9be3431ee0da0068d",
+   "references": {}
+  },
+  "小说工具箱/iron-pragmatist-protagonist-ja": {
+   "number": 4,
+   "family": "iron-pragmatist-protagonist",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/iron-pragmatist-protagonist-ja/SKILL.md",
+   "sha256": "926abdc2926e28f456fb05e8964535c2158ad93d04d4bc4a827805e6091098ab",
+   "references": {}
+  },
+  "小说工具箱/japanese-historical-craft-ja": {
+   "number": 15,
+   "family": "japanese-historical-craft",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/japanese-historical-craft-ja/SKILL.md",
+   "sha256": "1dbf22b49b491ea5b257d3fd171a7bc294c948216ca6dad65ff3d40a78f23c57",
+   "references": {}
+  },
+  "小说工具箱/japanese-to-chinese-novel-craft-ja": {
+   "number": 8,
+   "family": "japanese-to-chinese-novel-craft",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/japanese-to-chinese-novel-craft-ja/SKILL.md",
+   "sha256": "5316fd4963c3fb997ecc906eecd7da35fbc0701962d0771ab149c690814b039b",
+   "references": {
+    "references/type-a-japanese-historical.md": "94344e74c78885282a6c3f06a607d5bdc2931631cd8651c4137dfc421fb812a0",
+    "references/type-b-western-fantasy-isekai.md": "4ff0359d42e21f45194a7b38e59cf4bc89685bb10dba7aecfe685048c898bcb5",
+    "references/type-c-sino-fantasy-court.md": "08804a5d78fd52e87203f12ab786be9d07eaf992b76fa6a01b5038309d874ec6",
+    "references/type-d-occult-xianxia-modern.md": "98274bf70196d0a3744c7654501b9f51e003ccb05333849d8a62a7d2f2ef4ef0"
+   }
+  },
+  "小说工具箱/multi-model-novel-pipeline-ja": {
+   "number": 12,
+   "family": "multi-model-novel-pipeline",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/multi-model-novel-pipeline-ja/SKILL.md",
+   "sha256": "2cd63bd118301d65b68db4cc8679413a8bc4524051858422f024f1b75dc390e3",
+   "references": {}
+  },
+  "小说工具箱/novel-draft-routing-ja": {
+   "number": 13,
+   "family": "novel-draft-routing",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/novel-draft-routing-ja/SKILL.md",
+   "sha256": "598997a35aa600428878e204ba71edafbd94b618b34b294049f3aab7e08100df",
+   "references": {}
+  },
+  "小说工具箱/novel-layered-architecture-framework-ja": {
+   "number": 1,
+   "family": "novel-layered-architecture-framework",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/novel-layered-architecture-framework-ja/SKILL.md",
+   "sha256": "d11422b9f3ab3c465247d1b7bc87c34f305e6f7e9049d0859432526570b58ca9",
+   "references": {}
+  },
+  "小说工具箱/novel-market-topic-scout-ja": {
+   "number": 6,
+   "family": "novel-market-topic-scout",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/novel-market-topic-scout-ja/SKILL.md",
+   "sha256": "5bc883911418b7e1a661d59949fcb8784fbc45276b4bd6ca583e456d6afd0207",
+   "references": {}
+  },
+  "小说工具箱/novel-three-layer-architect-ja": {
+   "number": 3,
+   "family": "novel-three-layer-architect",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/novel-three-layer-architect-ja/SKILL.md",
+   "sha256": "1df80a07c5acee135b447d1f6f03266a39eaa35b001f64ba7c13b2f2de58ae9e",
+   "references": {}
+  },
+  "小说工具箱/pragmatic-leader-protagonist-ja": {
+   "number": 0,
+   "family": "pragmatic-leader-protagonist",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/pragmatic-leader-protagonist-ja/SKILL.md",
+   "sha256": "3dcf1315acfb9644fef0c35a62f8727ce1e66ef7deed1b4ae93ee796b97c885b",
+   "references": {}
+  },
+  "小说工具箱/protagonist-persona-extractor-ja": {
+   "number": 5,
+   "family": "protagonist-persona-extractor",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/protagonist-persona-extractor-ja/SKILL.md",
+   "sha256": "29e037adac6d43f1c5e4861edc1b1e177bc204ce11d981468c4c47e8208754d5",
+   "references": {}
+  },
+  "小说工具箱/web-novel-prose-craft-ja": {
+   "number": 0,
+   "family": "web-novel-prose-craft",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/web-novel-prose-craft-ja/SKILL.md",
+   "sha256": "3c0c8af5cb07ec3c7f84454bd1ab79a2d2037cc402922466789a588754e1d230",
+   "references": {}
+  },
+  "小说工具箱/western-historical-craft-ja": {
+   "number": 16,
+   "family": "western-historical-craft",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/western-historical-craft-ja/SKILL.md",
+   "sha256": "48a6f8509b6fedcd42d4679bb9fab697d4bc67a3c883029a91eed60731fd140d",
+   "references": {
+    "references/crusades-levant-ja.md": "509028e0995bf753c6c7f4c61c244e933e03dc5e5cb376fd45f6252982af640f",
+    "references/byzantium-ja.md": "b13e81ac763ec88567a6443136207af205d4ef960fe6650603bebc1cd0f19ecb",
+    "references/maritime-republics-europe-ja.md": "08637449ad27a7a57b272b199ff84d7dbc2117eaa779501057173784a55c30ec"
+   }
+  },
+  "小说工具箱/x-post-craft-ja": {
+   "number": 20,
+   "family": "x-post-craft",
+   "language": "ja",
+   "file": "author_toolkit/ja-skills/x-post-craft-ja/SKILL.md",
+   "sha256": "30125a0d8ecc29c98c8c5c03ceca6f705b9aedc44fe8ce9e280032793b50c60d",
+   "references": {}
+  },
+  "小说工具箱/ai-prestige-drama-director-en": {
+   "number": 19,
+   "family": "ai-prestige-drama-director",
+   "language": "en",
+   "file": "author_toolkit/en-skills/ai-prestige-drama-director-en/SKILL.md",
+   "sha256": "3b2b15d0605289f0ee963238ce6943e908814cae057de251f51a2f817ab12201",
+   "references": {}
+  },
+  "小说工具箱/asoiaf-shared-writing-en": {
+   "number": 17,
+   "family": "asoiaf-shared-writing",
+   "language": "en",
+   "file": "author_toolkit/en-skills/asoiaf-shared-writing-en/SKILL.md",
+   "sha256": "a3ea0bfb92e9c21ea8581ccb689946eae5b8d7a162b11ebe326bdb65d53b8597",
+   "references": {}
+  },
+  "小说工具箱/carbon-pure-novel-craft-en": {
+   "number": 21,
+   "family": "carbon-pure-novel-craft",
+   "language": "en",
+   "file": "author_toolkit/en-skills/carbon-pure-novel-craft-en/SKILL.md",
+   "sha256": "27f64e2dd7a4cb132e1494b2002824cd2bf7e4ab671901606240d019a74fb5ca",
+   "references": {}
+  },
+  "小说工具箱/chinese-historical-craft-en": {
+   "number": 14,
+   "family": "chinese-historical-craft",
+   "language": "en",
+   "file": "author_toolkit/en-skills/chinese-historical-craft-en/SKILL.md",
+   "sha256": "711829f452259e1a084171aea1324780eecf1fc42f6dc1bdb333de80f67e0697",
+   "references": {}
+  },
+  "小说工具箱/chinese-xianxia-craft-en": {
+   "number": 18,
+   "family": "chinese-xianxia-craft",
+   "language": "en",
+   "file": "author_toolkit/en-skills/chinese-xianxia-craft-en/SKILL.md",
+   "sha256": "0a8a9c8625990c5dafcc60686cd8d1af925d1576130e9b080926a751b410f531",
+   "references": {}
+  },
+  "小说工具箱/english-to-chinese-novel-craft-en": {
+   "number": 10,
+   "family": "english-to-chinese-novel-craft",
+   "language": "en",
+   "file": "author_toolkit/en-skills/english-to-chinese-novel-craft-en/SKILL.md",
+   "sha256": "f06b1e3b206f69e7b29d216aa6ff698ed40ba1de3496f2e676aeaa08f80e85ae",
+   "references": {}
+  },
+  "小说工具箱/helium-novel-adapter-en": {
+   "number": 11,
+   "family": "helium-novel-adapter",
+   "language": "en",
+   "file": "author_toolkit/en-skills/helium-novel-adapter-en/SKILL.md",
+   "sha256": "4b00932e7f0f9136c32523a9f1ab02eae94cd6ab7151396d0b29ffbfa8463d54",
+   "references": {}
+  },
+  "小说工具箱/iron-pragmatist-protagonist-en": {
+   "number": 4,
+   "family": "iron-pragmatist-protagonist",
+   "language": "en",
+   "file": "author_toolkit/en-skills/iron-pragmatist-protagonist-en/SKILL.md",
+   "sha256": "cb97b172f082382aee779cd41f2c2eeaffe76fbf7fbae52cddb6a39f2c904c65",
+   "references": {}
+  },
+  "小说工具箱/japanese-historical-craft-en": {
+   "number": 15,
+   "family": "japanese-historical-craft",
+   "language": "en",
+   "file": "author_toolkit/en-skills/japanese-historical-craft-en/SKILL.md",
+   "sha256": "7828da0275ab0c4d623b58b2ab1dfa69fe982c29119a0e718e9de744274dd18a",
+   "references": {}
+  },
+  "小说工具箱/japanese-to-chinese-novel-craft-en": {
+   "number": 8,
+   "family": "japanese-to-chinese-novel-craft",
+   "language": "en",
+   "file": "author_toolkit/en-skills/japanese-to-chinese-novel-craft-en/SKILL.md",
+   "sha256": "15d04a26cf0fb962594ae2b54c653ba10477ccadb00c1923541e3135bc024cf9",
+   "references": {}
+  },
+  "小说工具箱/japanese-webnovel-craft-en": {
+   "number": 9,
+   "family": "japanese-webnovel-craft",
+   "language": "en",
+   "file": "author_toolkit/en-skills/japanese-webnovel-craft-en/SKILL.md",
+   "sha256": "93088b6d0a8078bc7b642bdcefb2c17d847710b6cedbe0ac03fa0d16ae10ce85",
+   "references": {}
+  },
+  "小说工具箱/multi-model-novel-pipeline-en": {
+   "number": 12,
+   "family": "multi-model-novel-pipeline",
+   "language": "en",
+   "file": "author_toolkit/en-skills/multi-model-novel-pipeline-en/SKILL.md",
+   "sha256": "b593a13c53e98aa1ddab483a66b8d2c72015df9fe8c8c2e8723ca1f13f1e61c2",
+   "references": {}
+  },
+  "小说工具箱/novel-draft-routing-en": {
+   "number": 13,
+   "family": "novel-draft-routing",
+   "language": "en",
+   "file": "author_toolkit/en-skills/novel-draft-routing-en/SKILL.md",
+   "sha256": "a1df33e6e1a6d16a7d3055c50b1750c4ef75c1d238d81b172f9d3c475824f319",
+   "references": {}
+  },
+  "小说工具箱/web-novel-prose-craft-en": {
+   "number": 0,
+   "family": "web-novel-prose-craft",
+   "language": "en",
+   "file": "author_toolkit/en-skills/web-novel-prose-craft-en/SKILL.md",
+   "sha256": "73deff3e8a432ab11ac89b3186dfb512fbe9d2835425c5d8266fdfe0f11c9cc5",
+   "references": {}
+  },
+  "小说工具箱/western-historical-craft-en": {
+   "number": 16,
+   "family": "western-historical-craft",
+   "language": "en",
+   "file": "author_toolkit/en-skills/western-historical-craft-en/SKILL.md",
+   "sha256": "e2546e6fb8d8c9626c6566f049bfb06ed6ed6fa420827ca07e85fef71b1545e9",
+   "references": {}
+  },
+  "小说工具箱/x-post-craft-en": {
+   "number": 20,
+   "family": "x-post-craft",
+   "language": "en",
+   "file": "author_toolkit/en-skills/x-post-craft-en/SKILL.md",
+   "sha256": "5345a90d862520ba2899fd3fbc4e5982d14247766d8a3b3428ca3d55c426e639",
+   "references": {}
+  },
+  "小说工具箱/english-webnovel-craft-zh": {
+   "number": 7,
+   "family": "english-webnovel-craft",
+   "language": "zh",
+   "file": "author_toolkit/zh-skills/english-webnovel-craft-zh/SKILL.md",
+   "sha256": "05b733af9f2e7114792f665788b896db6a544668a5956f9c6ee0cd912dc059a2",
+   "references": {}
+  },
+  "小说工具箱/web-novel-prose-craft-zh": {
+   "number": 0,
+   "family": "web-novel-prose-craft",
+   "language": "zh",
+   "file": "author_toolkit/zh-skills/web-novel-prose-craft-zh/SKILL.md",
+   "sha256": "889a4bd2998d0e8993575bdfcb88c1bb4cdd00a55bb9e1200197e5d9f9e9afb5",
+   "references": {}
+  }
+ }
+}

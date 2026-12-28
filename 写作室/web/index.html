@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#ffbb0b">
+<title>写作室</title>
+<link rel="icon" href="/ayan-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="/ayan-180.png"><link rel="manifest" href="/app.webmanifest"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/paper.css">
+<link rel="stylesheet" href="/author.css"><link rel="stylesheet" href="/compare.css"><link rel="stylesheet" href="/handoff.css">
+<link rel="stylesheet" href="/skills.css"><link rel="stylesheet" href="/deploy.css"><link rel="stylesheet" href="/language.css"><link rel="stylesheet" href="/relay.css"><link rel="stylesheet" href="/pet-play.css">
+<link rel="stylesheet" href="/voice.css"><link rel="stylesheet" href="/notes-skill.css"><link rel="stylesheet" href="/atelier.css">
+<link rel="stylesheet" href="/ayan.css"><link rel="stylesheet" href="/flow.css"><link rel="stylesheet" href="/delivery.css">
+<link rel="stylesheet" href="/feedback.css"><link rel="stylesheet" href="/desk.css">
+</head>
+<body data-tab="paper" data-view="shelf" data-mode="write">
+<aside id="library">
+<header><img src="/ayan-192.png" width="44" height="44" alt=""><b>写作室</b><label class="chooseLanguage"></label></header>
+<nav id="shelfNav" aria-label="书架">
+<button data-act="home" aria-current="page"><i data-i="library"></i>我的书架</button>
+<button data-act="new"><i data-i="plus"></i>写新书</button>
+<button data-act="import"><i data-i="upload"></i>导入书稿</button>
+<button data-act="bookFolders" data-pc><i data-i="archive"></i>本地书库</button>
+<hr>
+<button data-act="relay" data-pc><i data-i="phone"></i>手机改稿<span id="shelfInbox" hidden></span></button>
+<button data-act="deployment"><i data-i="settings"></i>AI 部署</button>
+<button data-act="petConfig"><i data-i="pet"></i>桌宠设置</button>
+<button data-act="help"><i data-i="book"></i>使用教程</button>
+</nav>
+<div class="shelf"><button class="current" data-act="home" id="book" title="我的书架"></button>
+<div id="deskActions">
+<button data-act="run" class="primary"><i data-i="feather"></i><span id="writeAction">让 AI 续写</span></button>
+<button data-act="progress"><i data-i="checklist"></i>进度与结果<small id="jobBadge" hidden></small></button>
+<button data-act="assistantPane"><i data-i="chat"></i>写作助手</button>
+<button data-act="help"><i data-i="book"></i>使用教程</button>
+</div>
+<div id="relaySlot"><button data-act="relay" id="relayButton" hidden></button></div>
+<div class="tree" id="bookActions"><button data-act="translateBook"><i data-i="languages"></i>一键翻译</button><button data-act="publish"><i data-i="send"></i>一键投稿<small id="outboxCount" hidden></small></button><button data-act="plan"><i data-i="book"></i>故事大纲</button><button data-act="memory"><i data-i="archive"></i>世界档案</button>
+<button data-act="find"><i data-i="search"></i>全文检索</button><button data-act="config"><i data-i="settings"></i>创作偏好</button></div>
+<div class="cap">章节目录<span id="chapCount"></span><button data-act="add" title="新增章节"><i data-i="plus"></i></button></div>
+<input id="filter" type="search" placeholder="按章名或序号查找" hidden>
+</div>
+<nav id="list"></nav><button id="restingCat" data-act="local" title="本地校对" hidden>
+ <img alt="" width="216" height="114" src="/ayan-proof.png">
+ <span><i data-i="proof"></i>本地校对<small id="ayanCount" hidden></small></span>
+</button>
+<div id="railDesk"></div>
+<a id="stationCredit" href="https://x.com/BbZ33415817501" target="_blank" rel="noopener noreferrer" translate="no" dir="ltr"><strong>MAX的写作站</strong><span>𝕏 @BbZ33415817501</span></a>
+<footer><button data-act="import" id="uploadBook" title="从本地文件导入书稿或粘贴正文"><i data-i="upload"></i>上传稿件</button><button data-act="new" title="写新书"><i data-i="plus"></i>新书</button></footer>
+</aside>
+<main>
+<header id="bar"><button data-act="fold" title="目录" aria-label="目录"><img alt="" src="/ayan-192.png" id="ayanFold" width="27" height="27"><i data-i="panel"></i></button><span id="crumb"></span><small id="saved">正在连接</small><em></em>
+<button data-act="home" id="backToShelf"><i data-i="library"></i><span>书架</span></button>
+<label class="chooseLanguage" id="languageSwitch"></label><button data-act="themes" id="themes" title="主题与排版"><i data-i="palette"></i>主题与排版</button>
+<span id="compactRelay"></span><button data-act="focus" title="专注模式"><i data-i="expand"></i></button><button data-act="more" title="作品工具" aria-label="作品工具"><i data-i="layers"></i><span>作品工具</span></button>
+<button data-act="help" id="quickHelp"><i data-i="book"></i><span>使用教程</span></button></header>
+<section id="homePage" aria-label="我的书架">
+<div class="shelfWrap">
+<div class="shelfHero">
+ <div><h1>我的书架</h1><p id="shelfTotal" aria-live="polite">正在连接</p>
+ <div class="createRow"><button class="primary" data-act="new"><i data-i="plus"></i>写新书</button>
+ <button class="minor" data-act="import"><i data-i="upload"></i>导入书稿</button></div></div>
+ <img alt="" src="/ayan-proof.png" width="296" height="156">
+</div>
+<div id="shelfPocket"><button data-act="deployment" id="shelfHost"><i data-i="settings"></i><span></span></button>
+<button data-act="shelfMenu"><i data-i="panel"></i>更多功能</button>
+<div id="shelfReach">
+<a id="homeFeedback" referrerpolicy="no-referrer"><i data-i="mail"></i><span></span></a>
+<a id="homeStar" target="_blank" rel="noopener noreferrer"></a>
+</div></div>
+<div id="feedbackAddress" role="status" hidden>
+<span></span><b translate="no" dir="ltr"></b>
+<button id="copyAddress" type="button" class="link">复制</button>
+<button id="dismissAddress" type="button" aria-label="关闭">×</button>
+</div>
+<div id="shelfFilter"><h2>全部作品</h2><label><i data-i="search"></i><input type="search" id="bookSearch" placeholder="查找书名或系列" aria-label="查找书名或系列"></label>
+<select id="bookOrder" aria-label="作品排序"><option value="recent">最近修改</option><option value="title">按书名</option><option value="length">按字数</option></select></div>
+<div id="bookGrid"></div>
+</div></section>
+<div class="qbar"><div id="authorTools" role="group" aria-label="改稿工具">
+<button data-act="manuscript"><i data-i="book"></i><span>正文</span></button>
+<button class="goEdit" data-act="paragraphs" title="逐章、逐段修改原文"><i data-i="pen"></i><span>逐段修改</span></button>
+<button data-act="compare" title="对比原稿、历史稿或另一版"><i data-i="compare"></i><span>对比修改</span></button>
+<div class="noteOp"><button data-act="annotate" title="选中文字批注，也可以给整章写意见"><i data-i="note"></i><span>添加批注</span></button><button id="noteCount" hidden data-act="showNotes" aria-label="批注列表"></button></div>
+<button data-act="skills" id="pickSkills"><i data-i="layers"></i><span>选择 Skill</span><small id="skillCount" hidden></small></button>
+<button data-act="handoff" title="AI 批改或修改"><i data-i="send"></i><span>传给 AI</span><small class="aiSub">批改或修改</small></button>
+</div></div>
+<section id="deskBody" tabindex="-1" hidden></section>
+<section id="reading"><article id="sheet">
+<div class="orn"><i data-i="bookmark"></i><span id="folio"></span><b></b></div>
+<input id="heading" aria-label="章名" placeholder="写下章名" maxlength="180">
+<div id="penline"></div>
+<textarea id="body" aria-label="正文" spellcheck="false" placeholder="从第一个细节开始写……"></textarea>
+</article><section id="blank" hidden></section></section>
+<div id="sel" hidden><button data-act="annotate">批注</button><button data-act="line">精修</button><button data-act="quote">问 AI</button><button data-act="copy">复制</button></div>
+<footer id="meter"><button data-act="prev" aria-label="上一章">‹ 上一章</button><span id="length"></span><span class="track"><b></b></span><small id="pct"></small><em></em><button data-act="local" id="lint">检查</button><button data-act="history" id="historyLink">版本记录</button><button data-act="next" aria-label="下一章">下一章 ›</button></footer>
+</main>
+<aside id="pal">
+<div id="sideReturn"><button data-act="paper"><i data-i="panel"></i>返回目录</button><button data-act="home"><i data-i="library"></i>返回书架</button></div>
+<header><i data-i="pet"></i><b>写作助手</b><button data-act="deployment" id="hostSwitch" title="AI 部署"><span id="ai"></span><i data-i="settings"></i></button><em></em><label class="chooseLanguage"></label>
+<button id="floatButton" data-act="floating" hidden><i data-i="pet"></i><span>桌面桌宠</span></button>
+</header>
+<button id="restorePet" data-act="togglePet"><i data-i="pet"></i>叫她回来</button>
+<div id="dock">
+ <div id="scene"><canvas id="actor" width="512" height="576" tabindex="0" role="button" aria-label="轻触摸头，拖动换位置，长按或右击打开桌宠菜单" title="摸摸头 · 拖动换位置 · 右键更多动作"></canvas></div>
+ <div class="tape"><span id="activity">陪你写作</span><em></em><button data-act="petHome" id="petHome" hidden>归位</button><button data-act="petTap" class="pat" title="摸摸头" aria-label="摸摸头"><svg viewBox="0 0 24 24"><path d="M12 21C10 19 3 14 3 8.5a4.8 4.8 0 0 1 9-2.4 4.8 4.8 0 0 1 9 2.4C21 14 14 19 12 21Z"/></svg></button>
+ <button title="播放或暂停" data-act="pauseMotion" id="motion"><i data-i="pause"></i></button><button title="桌宠动作和大小" data-act="theater"><i data-i="expand"></i>桌宠</button></div>
+</div>
+<div id="tabs"><button data-act="write"><i data-i="feather"></i>创作</button><button data-act="notes" title="批注列表"><i data-i="note"></i>批注<small id="sideCount" hidden></small></button><button data-act="jobs"><i data-i="checklist"></i>进度与结果</button></div>
+<div id="info"></div>
+<div id="actions"><div id="askbox">
+<label for="ask" class="composerLabel"><i data-i="chat"></i>对话助手</label>
+<textarea id="ask" placeholder="说说你的想法，或选中一段文字…" rows="2"></textarea>
+<div class="tools"><button data-act="habits" id="habitEntry"><i data-i="bookmark"></i>本书习惯</button><em></em><button data-act="chat" id="studioEntry" class="send" aria-label="打开对话助手">进入对话<i data-i="forward"></i></button></div>
+</div>
+<button class="primary wide" data-act="run"><i data-i="feather"></i><b id="writeActionPal">让 AI 续写</b><span>›</span></button></div></aside>
+<div id="mobile"><button data-act="shelf"><i data-i="book"></i>目录</button><button data-act="paper"><i data-i="pen"></i>正文</button><button data-act="world"><i data-i="archive"></i>档案</button><button data-act="pal"><i data-i="chat"></i>助手</button></div>
+<dialog id="dialog"><header><h2 id="title"></h2><button data-act="close" title="关闭"><i data-i="close"></i></button></header><section id="panel"></section></dialog>
+<div id="dropHint">拖到边缘，移到电脑桌面</div><div id="toast" role="status"></div>
+<script src="/icons.js"></script><script src="/stage.js"></script><script src="/i18n.js"></script>
+<script src="/lang-room.js"></script><script src="/lang-review.js"></script><script src="/lang-tools.js"></script><script src="/lang-panels.js"></script>
+<script src="/lang-atelier.js"></script><script src="/chapters.js"></script><script src="/desk-words.js"></script><script src="/language.js"></script><script src="/studio.js"></script><script src="/panels.js"></script><script src="/themes.js"></script><script src="/peek.js"></script><script src="/tasks.js"></script>
+<script src="/author.js"></script><script src="/compare.js"></script><script src="/handoff.js"></script>
+<script src="/skills.js"></script><script src="/skill-links.js"></script><script src="/deploy.js"></script><script src="/relay.js"></script><script src="/pet-play.js"></script><script src="/mac-pet.js"></script>
+<script src="/voice.js"></script><script src="/notes-skill.js"></script><script src="/habits.js"></script><script src="/assistant.js"></script><script src="/delivery.js"></script>
+<script src="/feedback.js"></script><script src="/desk.js"></script>
+</body></html>

@@ -1,6 +1,7 @@
 'use strict'
 addWords(`
 书架|Bookshelf|本棚
+可拖拽 · 可移动|Drag to move|ドラッグで移動
 使用教程|How to use|使い方
 返回书架|Back to bookshelf|本棚に戻る
 返回目录|Chapters|目次に戻る

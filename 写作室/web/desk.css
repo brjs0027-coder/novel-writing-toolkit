@@ -94,6 +94,15 @@ body[data-view] #actions button b{font-weight:inherit}
 body[data-view] #library #railDesk{flex:none;margin:0 14px;position:relative}
 body[data-view] #railDesk #dock{--pet-height:clamp(86px,14vh,154px);border-radius:15px;gap:2px;overflow:visible;padding:3px 4px;background:transparent;border:0}
 body[data-view=shelf] #railDesk #dock{--pet-height:clamp(120px,22vh,225px)}
+#petDragHint{display:none;pointer-events:none;user-select:none}
+@media(min-width:961px){
+ body[data-view]:not(.mini) :is(#railDesk,#pal) #scene:not(.free){position:relative;margin-top:16px}
+ body[data-view]:not(.mini,.petPeek) :is(#railDesk,#pal) #scene:not(.free):has(>#actor) #petDragHint{
+  display:block;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);
+  font-family:inherit;font-size:11px;line-height:16px;font-weight:400;
+  color:inherit;opacity:.54;white-space:nowrap;letter-spacing:.04em
+ }
+}
 body[data-view] #railDesk #dock .tape{gap:4px;background:none;border:0;color:inherit;max-width:100%;justify-content:center}
 body[data-view] #railDesk .tape button{color:inherit;font-size:12px}
 body[data-view] #railDesk #activity{color:inherit;font-size:12px;padding:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

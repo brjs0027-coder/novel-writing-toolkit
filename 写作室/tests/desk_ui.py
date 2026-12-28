@@ -31,6 +31,24 @@ def run(stack,folder,pw):
         try:
             assert p.locator('#stationCredit').count()==1 and p.is_visible('#stationCredit')
             shot('shelf-'+suffix)
+            hint=p.locator('#petDragHint')
+            assert hint.is_visible()!=phone
+            if not phone:
+                assert hint.inner_text()=={'zh':'可拖拽 · 可移动','en':'Drag to move','ja':'ドラッグで移動'}[lang]
+                assert hint.evaluate("n=>getComputedStyle(n).pointerEvents==='none'")
+                label=hint.bounding_box()
+                actor=p.locator('#actor').bounding_box()
+                assert label['y']+label['height']<=actor['y']+1
+                assert abs(label['x']+label['width']/2-actor['x']-actor['width']/2)<1
+                p.wait_for_function("()=>!!document.querySelector('#actor').onpointerdown")
+                p.mouse.move(actor['x']+actor['width']/2,actor['y']+actor['height']/2)
+                p.mouse.down()
+                p.mouse.move(420,340,steps=6)
+                p.mouse.up()
+                assert not hint.is_visible() and p.is_visible('#scene.free #actor')
+                click('#petHome')
+                assert hint.is_visible() and not p.is_visible('#scene.free')
+
             # Inspect both native links without sending email or visiting a remote site.
             from urllib.parse import urlsplit,parse_qs
             p.evaluate('''()=>{window.outgoing=[];document.addEventListener("click",e=>{
@@ -60,6 +78,7 @@ def run(stack,folder,pw):
             p.wait_for_selector('#body')
             assert p.evaluate('C.n')==1
             shot('book-'+suffix)
+            assert hint.is_visible()!=phone
             click('#meter [data-act=next]')
             p.wait_for_function('()=>C.n===2 && !changing')
             click('#authorTools [data-act=paragraphs]')

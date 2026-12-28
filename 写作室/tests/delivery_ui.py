@@ -385,7 +385,7 @@ def exercise(stack, folder):
         print('PASS one-click write -> automatic comparison -> author choices, zero AI requests during selection -> persistent preview -> commit -> find original')
         q='这两个人刚吵过架，见面之后要不要再说一句？'
         a='不用补对白。让她认出木簪，手从门把上松开就够了。'
-        transport.side_effect=[(json.dumps(dict(answer=a)),{})]
+        transport.side_effect=[(json.dumps(dict(action='talk',skills=[])),{}),(json.dumps(dict(answer=a)),{})]
         if not desk.is_visible('#studioEntry'):desk.click('#deskActions [data-act=assistantPane]')
         desk.click('#studioEntry')
         desk.fill('#vQuestion',q)

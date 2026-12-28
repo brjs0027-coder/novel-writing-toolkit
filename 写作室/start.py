@@ -146,7 +146,7 @@ class Handler(BaseHTTPRequestHandler):
                 clip=self.rfile.read(n)
                 if len(clip)!=n:raise ValueError('录音不完整')
                 return self.reply({'text':voice_stt.transcribe(clip,op[6:])})
-            if op in ('voiceChat','studioChat','voiceOptions') and n>262144:raise ValueError('对话请求过长')
+            if op in ('voiceChat','studioChat','voiceOptions','intentPlan','intentRun') and n>262144:raise ValueError('对话请求过长')
             a=json.loads(self.rfile.read(n))
             if op in ('writerBridge','writingBridge'):
                 if not local or a.get('scope')!=scope_id():return self.reply({},403)

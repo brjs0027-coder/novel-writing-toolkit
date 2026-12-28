@@ -3,6 +3,7 @@ import argparse,json
 from pathlib import Path
 from unittest.mock import patch
 from author_tools import isolated_studio,sync_playwright,ready
+from shelf_actions import choose_book, open_paragraph
 
 def exercise(s,pc,lan,browser,lang,phone,shots,scale):
     cn=lang=='zh'
@@ -37,6 +38,7 @@ def exercise(s,pc,lan,browser,lang,phone,shots,scale):
     later={'zh':'让他在门外多站一会儿，别马上接话。','ja':'すぐには答えず、もう少し玄関の外に立たせて。','en':'Let him wait on the doorstep a little longer before he answers.'}[lang]
     calls=[]
     def reply(spec,prompt):
+        if '你在写作室中为作者判断' in prompt:return json.dumps(dict(action='talk',skills=[])),{}
         calls.append(prompt)
         deeper='改稿依据' in prompt
         return json.dumps(dict(answer=reason,habit=rule,why=reason) if deeper else dict(answer=answer,note=note,original=q,replacement=r)),{}
@@ -66,6 +68,7 @@ def exercise(s,pc,lan,browser,lang,phone,shots,scale):
         print(locale,n,flush=True)
     with patch.dict(s.engine.HOST,host='antigravity',exe='sample',model='gemini-4-carbon-high',actor='Gemini',label='反重力'),patch.object(s.model,'run',side_effect=reply):
         page.goto(lan if phone else pc)
+        choose_book(page,b)
         ready(page)
         wait('()=>typeof studioAssistant==="object" && !!C')
         if phone:
@@ -74,7 +77,7 @@ def exercise(s,pc,lan,browser,lang,phone,shots,scale):
         snap('01home')
         if phone:hit('#mobile [data-act=paper]')
         page.evaluate("s=>body.setSelectionRange(body.value.indexOf(s),body.value.indexOf(s))",q)
-        hit('#authorTools [data-act=paragraphs]')
+        open_paragraph(page,next(i for i,t in enumerate(lines) if q in t))
         wait("()=>!!$('revOpinion')")
         assert q in page.inner_text('#revSource')
         original=page.input_value('#revText')
@@ -100,9 +103,10 @@ def exercise(s,pc,lan,browser,lang,phone,shots,scale):
         hit('.useRewrite');assert page.input_value('#revText')==original
         hit('#talkClear')
         page.fill('#revOpinion','')
-        close()
+        hit('#authorTools [data-act=manuscript]')
         page.evaluate("()=>body.setSelectionRange(0,0)")
         if phone:hit('#mobile [data-act=pal]')
+        if not page.is_visible('#studioEntry'):page.evaluate('acts.assistantPane()')
         hit('#studioEntry')
         wait('()=>!!$("vPanel")&&!$("vPanel").hidden')
         snap('02chat')
@@ -116,7 +120,7 @@ def exercise(s,pc,lan,browser,lang,phone,shots,scale):
         assert '本章正文' in calls[-1]
         snap('03chapter')
         page.fill('#vQuestion',ask)
-        with page.expect_response('**/api/studioChat') as response:hit('#vSend')
+        with page.expect_response('**/api/intentRun') as response:hit('#vSend')
         assert response.value.ok and r in calls[-1]
         wait("()=>!$('vSend').disabled&&!$('vQuestion').value")
         hit('#talkClear')
@@ -138,6 +142,7 @@ def exercise(s,pc,lan,browser,lang,phone,shots,scale):
         hit('.useRewrite');wait('()=>!dlg.open && !dirty')
         assert page.input_value('#body')==src.replace(q,r)
         if phone:hit('#mobile [data-act=pal]')
+        if not page.is_visible('#habitEntry'):page.evaluate('acts.assistantPane()')
         hit('#habitEntry');wait('()=>!!$("habitView")')
         snap('07first')
         assert page.locator('[data-code=dialogue]').count()==1
@@ -147,6 +152,7 @@ def exercise(s,pc,lan,browser,lang,phone,shots,scale):
         page.fill('#body',src.replace(q,r).replace(q2,r2))
         page.evaluate('()=>flush()')
         if phone:hit('#mobile [data-act=pal]')
+        if not page.is_visible('#habitEntry'):page.evaluate('acts.assistantPane()')
         hit('#habitEntry');wait('()=>!!$("habitView")')
         assert page.evaluate('S.habits.used>=1')
         snap('08learn')
@@ -198,6 +204,7 @@ def exercise(s,pc,lan,browser,lang,phone,shots,scale):
         else:
             assert not page.locator('[data-hab=merge]').count()
         close()
+        if not page.is_visible('#studioEntry'):page.evaluate('acts.assistantPane()')
         hit('#studioEntry');wait('()=>!!$("vQuestion") && !$("vPanel").hidden')
         hit('.talkRef summary')
         page.wait_for_function("r=>document.querySelector('.talkRef div').innerText.includes(r)",arg=rule)
@@ -207,7 +214,7 @@ def exercise(s,pc,lan,browser,lang,phone,shots,scale):
         assert rule in calls[-1]
         close()
         if phone:hit('#mobile [data-act=paper]')
-        page.reload();ready(page)
+        page.reload();choose_book(page,b);ready(page)
         snap('26after')
         assert page.evaluate('S.habits.used>=2')
         if phone:
@@ -234,7 +241,7 @@ def exercise(s,pc,lan,browser,lang,phone,shots,scale):
             desktop.add_init_script('localStorage.xjBook='+str(b)+';localStorage.setItem("writingRoom.language","'+lang+'");')
             mobile_page=page;page=desktop.new_page();page.set_default_timeout(10000)
             with patch.object(s.model,'agent',return_value=s.engine.HOST.copy()):
-                page.goto(pc);ready(page)
+                page.goto(pc);choose_book(page,b);ready(page)
                 hit('#relayButton');page.locator('[data-act=relayOpen]').first.wait_for()
                 snap('20inbox')
                 hit('[data-act=relayOpen]');page.locator('#relayPreview').wait_for()
@@ -265,6 +272,7 @@ def exercise(s,pc,lan,browser,lang,phone,shots,scale):
         page.fill('#body',before.replace(needle,replacement))
         page.evaluate('()=>flush()')
         if phone:hit('#mobile [data-act=pal]')
+        if not page.is_visible('#habitEntry'):page.evaluate('acts.assistantPane()')
         hit('#habitEntry');wait('()=>!!$("habitView")')
         hit('[data-hab=tab][data-key="1"]')
         term='[data-code^=term-]'

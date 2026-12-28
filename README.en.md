@@ -20,6 +20,16 @@ If your AI client can run commands locally, open the extracted folder and ask it
 
 To run from source, enter the `写作室` folder and run `python3 -B start.py --deploy codex --language en` with Python 3.11+. Substitute `claude` or `antigravity` as appropriate. For a local model use `--deploy ollama --model MODEL_NAME`.
 
+## Tell your AI what you want
+
+Open Writing chat, type a request, and choose **Ask AI**. The AI connected to this installation chooses an action and relevant Skills for this request. Your saved selection stays intact. You can also ask to skip Skills.
+
+- “Revise this chapter using my notes.” Compare the result and choose which paragraphs to keep.
+- “Translate the first three chapters into Japanese.” The translation gets its own book. Selecting a sentence limits the edit to that selection.
+- “Prepare chapters 2–4 for Royal Road.” Check the site and chapters before you hand the submission to your AI.
+
+Routing uses one additional request to the same AI. It asks a follow-up if a detail is missing. In current-chat mode, keep that conversation active to handle the next step.
+
 ## Working on a book
 
 - **Revise** a paragraph directly or leave a note attached to it. Where dictation is available, check the transcript before saving it to the paragraph.

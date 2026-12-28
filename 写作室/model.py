@@ -49,7 +49,7 @@ def agent(host=None,model=None):
     exe,label={
         'codex':(locate('codex',os.getenv('CODEX_APP_RUNTIME_CLI_PATH'),*sorted(Path('C:/Program Files/WindowsApps').glob('OpenAI.Codex_*_x64*/app/resources/codex.exe'),reverse=True)),'Codex'),
         'claude':(locate('claude',HOME/'.local/bin/claude.exe'),'Claude'),
-        'antigravity':(locate('agy',HOME/'.local/bin/agy.exe',HOME/'AppData/Local/Programs/Antigravity/bin/agy.exe'),'反重力'),
+        'antigravity':(locate('agy',os.getenv('ANTIGRAVITY_CLI_PATH'),HOME/'.local/bin/agy.exe',HOME/'AppData/Local/Programs/Antigravity/bin/agy.exe'),'反重力'),
         'ollama':('loopback','Ollama')
     }[h]
     return dict(host=h,model=m,exe=exe,actor=actor_for(h,m),label=label)
@@ -95,6 +95,10 @@ def _invoke(spec,prompt,author_task=False):
                   '-c','skills.include_instructions=false','-c','skills.bundled.enabled=false','--ephemeral','--skip-git-repo-check','-s','read-only','--json','-o',str(dest),'-c','model_reasoning_effort="low"','--disable','shell_tool']
         elif h=='claude':cmd+=['-p','--tools','','--disable-slash-commands','--no-session-persistence','--output-format','json']
         elif h=='antigravity':
+            if not author_task:
+                # Session only. Text work cannot use the browser, local files or other connectors.
+                deny=[name+'(*)' for name in ('command','read_file','write_file','read_url','execute_url','mcp')]
+                cmd+=['--settings',enc({'permissions':{'deny':deny}})]
             cmd+=['--sandbox','--disable-slash-commands','--input-format','stream-json','--output-format','stream-json','-p','']
             prompt=enc({'event':'user','message':{'role':'user','content':prompt}})+'\n'
         else:raise ValueError('未知部署')

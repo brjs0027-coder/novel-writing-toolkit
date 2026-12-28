@@ -30,7 +30,7 @@
  acts.chat=()=>acts.studio('compose')
  acts.quote=()=>acts.studio('selected')
  acts.studio=async src=>{
-  if(!C)return taskChat()
+  if(!C&&(!H.smartRequests||src!=='compose'))return taskChat()
   if(dirty||saving)await flush()
   if(active())return acts.task(active().id)
   const before=body.value,target=choose(before,src),{scope,quote,from}=target
@@ -41,10 +41,10 @@
   if(src==='compose'&&Array.from($('ask').value).length>1000)return taskChat()
   await flush()
   if(current!==C||body.value!==before)return msg('原句已变，请重新选中后再改')
-  if(scope==='chapter'&&[...before].length>30000)return msg('本章超过 3 万字，请选一段再聊')
+  if(!H.smartRequests&&scope==='chapter'&&[...before].length>30000)return msg('本章超过 3 万字，请选一段再聊')
   $('sel').hidden=true
   const index=scope==='passage'?atOffset(spans(before),from):-1
-  const label=scope==='passage'?ui('第 {0} 章 · 第 {1} 段',C.n,index+1):scope==='patterns'?ui('分析我的改稿'):ui('第{0}章',C.n)+' · '+C.title
+  const label=!C?ui('想让 AI 做什么？'):scope==='passage'?ui('第 {0} 章 · 第 {1} 段',C.n,index+1):scope==='patterns'?ui('分析我的改稿'):ui('第{0}章',C.n)+' · '+C.title
   modal(scope==='patterns'?'分析我的改稿':'对话助手',
    '<div id="talkRoom"><header class="talkScope"><div><small>'+E(B.title)+'　/　'+E(label)+'</small>'+
    (quote?'<p>'+E(quote)+'</p>':'')+'</div><span>'+tr(habitDesk.title(S.habits))+'</span></header>'+
@@ -57,6 +57,7 @@
    if(voiceDesk.busy()||root.inert)return
    if(!field.value.trim())return
    if(current!==C||body.value!==before||!before.startsWith(quote,from))return msg('原句已变，请重新选中后再改')
+   if(!C)return
    if(C.notes.length>=300)return msg('本章已有 300 条批注')
    root.inert=true
    try{
@@ -65,7 +66,7 @@
     closePane();showSide('notes')
    }catch(e){msg(e.message)}finally{root.inert=false}
   }
-  window.voiceDesk.attach({root,field,chapter:C.n,book:bookId,rev:C.rev,source:before,from,quote,scope,index,samples,standalone:true,
+  window.voiceDesk.attach({root,field,chapter:C?.n||0,book:bookId,rev:C?.rev||0,source:before,from,quote,scope,index,samples,standalone:true,autoSend:!!(H.smartRequests&&src==='compose'&&$('ask').value.trim()),
    initial:scope==='patterns'?ui('请分析我为什么这么改，结合批注和选用的 Skill，提出一条能复用的规则，说明适合什么情况，什么时候例外。'):src==='selected'?'':$('ask').value,
    getSelection:()=>target,onTranscript(){field.dataset.voice='1'}})
  }
@@ -77,7 +78,7 @@
   const examples=(x.samples||[]).map(e=>({...e,chosen:true}))
   const selection=()=>examples.filter(e=>e.chosen).map(e=>[e.n,e.para])
   const me=H.host.label||H.host.host
-  let id='',version=C.rev,draftUndo=null
+  let id='',version=C?.rev||0,draftUndo=null
   const rememberKey=()=>{
    const t=x.getSelection()
    return JSON.stringify([x.book,x.chapter,version,scope,t.from,t.quote,uiLanguage,H.host.host,H.host.model,activeSkills(),analysis?[selection(),rev]:null])
@@ -89,6 +90,8 @@
   clear.id='talkClear';clear.type='button';clear.innerHTML=tr('清空对话');head.append(clear)
   const tip=head.nextElementSibling
   tip.textContent=ui(analysis?'发送选中依据、提问、作品设置与 Skill，可能使用云端额度。':pinpoint?'以选段为准，连同前后文、当前意见和所选 Skill 发送。可能使用云端额度。':'本次会带上本章、设定和已选 Skill，可能使用云端额度。')
+  const smart=H.smartRequests&&x.standalone&&!analysis
+  if(smart&&!pinpoint)tip.textContent=ui('按这次要求选择 Skill，处理相关章节。原稿保留，可能使用云端额度。')
   if(x.standalone){
    const source=document.createElement('details')
    source.className='talkRef'
@@ -132,18 +135,19 @@
   }
   const quick=document.createElement('div')
   quick.className='talkQuick'
-  for(const [name,key] of (pinpoint?pairs:analysis?analyze:chapter)){
+  const requests=!C?[['规划大纲','根据我的灵感，拟一份大纲。'],['写第一章','根据我的灵感写第一章。']]:[chapter[0],['按批注改稿','按我的批注改这一章，给我看对比。'],['续写下一章','接着写下一章，先给我看草稿。'],['翻译本章','把这一章翻译成']]
+  for(const [name,key] of (pinpoint?pairs:analysis?analyze:smart?requests:chapter)){
    const button=document.createElement('button')
    button.type='button';button.textContent=ui(name)
-   button.onclick=()=>{if(busy())return;q.value=ui(key);q.dispatchEvent(new Event('input'));q.focus()}
+   button.onclick=()=>{if(busy())return;q.value=ui(key)+(name==='翻译本章'&&uiLanguage==='en'?' ':'');q.dispatchEvent(new Event('input'));q.focus()}
    quick.append(button)
   }
   const empty=document.createElement('div')
   empty.className='talkEmpty'
-  empty.innerHTML='<img alt="" src="/ayan-192.png"><div><b>'+tr(analysis?'分析我的改稿':pinpoint?'想把这句改成什么感觉？':'想先看看这一章的哪里？')+'</b><p>'+tr(analysis?'从修改和批注里找共性，建议由你决定是否记住。':pinpoint?'聊完可以先对照改动，再保存或记为批注。':'直接问，或点下面的选项。只想改一句，在正文选中它再问。')+'</p></div>'
+  empty.innerHTML='<img alt="" src="/ayan-192.png"><div><b>'+tr(analysis?'分析我的改稿':pinpoint?'想把这句改成什么感觉？':smart?'想让 AI 做什么？':'想先看看这一章的哪里？')+'</b><p>'+tr(analysis?'从修改和批注里找共性，建议由你决定是否记住。':pinpoint?'聊完可以先对照改动，再保存或记为批注。':smart?'直接说想法，AI 会选合适的 Skill。选中一句，就只改那一句。':'直接问，或点下面的选项。只想改一句，在正文选中它再问。')+'</p></div>'
   log.before(empty)
   q.before(quick)
-  if(!pinpoint)q.placeholder=ui(analysis?'补充你的想法，或问问原因…':'想聊聊这一章的哪件事？')
+  if(!pinpoint)q.placeholder=ui(analysis?'补充你的想法，或问问原因…':smart?'想让 AI 做什么？比如，按批注改这一章…':'想聊聊这一章的哪件事？')
   if(pinpoint)q.placeholder=ui('问问这句话，或直接说你想怎么改…')
   if(x.standalone){
    box.classList.add('talkFull')
@@ -191,8 +195,13 @@
    const toolbar=section.querySelector('.vLine')
    const chip=section.querySelector('small')
    chip.className='talkQuestion'
-   if(analysis)toolbar.firstElementChild.hidden=true
-   if(scope==='chapter'&&x.standalone&&x.source.trim()&&pair.answer&&!result.blocked){
+   if(result.autoSkills?.length){
+    const line=document.createElement('small')
+    line.className='intentSkills';line.textContent=ui('本次 Skill')+' · '+result.autoSkills.map(name=>ui(name)).join(' · ')
+    toolbar.before(line)
+   }
+   if(analysis||result.action==='patterns'||result.action==='clarify')toolbar.firstElementChild.hidden=true
+   if(scope==='chapter'&&x.standalone&&x.source.trim()&&pair.answer&&!result.blocked&&!['patterns','clarify'].includes(result.action)){
     const revise=document.createElement('button')
     revise.type='button';revise.className='talkRevise primary'
     revise.textContent=ui('按这个思路改一版')
@@ -300,9 +309,19 @@
   function reset(){id='';controller.clear();q.value='';update()}
   clear.onclick=()=>{if(!busy()){sessions.delete(id);x.initial='';reset();open()}}
   q.addEventListener('input',()=>{if(id)persist(sessions.get(id)?.items||[])})
-  if(x.standalone)queueMicrotask(()=>{if(!alive())return;controller.open();open();if(!mobile())q.focus()})
+  if(x.standalone)queueMicrotask(()=>{if(!alive())return;controller.open();open();if(x.autoSend){x.autoSend=false;controller.send()}else if(!mobile())q.focus()})
   update()
   return {saved,decorate,reset,open,selection,dispose(){if(id&&q.value)persist(sessions.get(id)?.items||[])}}
  }
- window.studioAssistant={enhance}
+ async function deliver(r,initial,book){
+  if(bookId!==book)return
+  if(r.job){
+   side='jobs';if(mobile())mapTab('pal')
+   if(r.action==='edit')window.followRevision=r.job
+   await refresh()
+   if(bookId===book&&dlg.open)await acts.task(r.job)
+  }else await window.craftStudio.prepare(r)
+  if(bookId===book&&initial&&initial===$('ask').value){$('ask').value='';$('ask').oninput()}
+ }
+ window.studioAssistant={enhance,deliver}
 })()

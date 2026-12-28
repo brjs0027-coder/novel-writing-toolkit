@@ -204,6 +204,9 @@ def pet_status(c):
 def api(op,a,local=True):
     import voice_chat
     with voice_chat.gate(op,a):
+        if op in ('intentPlan','intentRun'):
+            import writing_intent
+            return writing_intent.plan(a,local) if op=='intentPlan' else writing_intent.run(a,local)
         if op=='voiceChat':return voice_chat.answer(a,local)
         if op=='studioChat':return voice_chat.studio(a,local)
         return _api(op,a,local)
@@ -287,7 +290,7 @@ def _api(op,a,local):
         if op=='pet':return pet_status(c)
         if op=='home':
             return dict(books=rows(c,"select b.id,b.title,b.rev,b.stamp,json_extract(b.cfg,'$.series') series,count(h.id) cnt,coalesce(sum(h.chars),0) chars,(select state from jobs j where b.id=j.b order by j.id desc limit 1) job from books b left join chapters h on h.b=b.id group by b.id order by b.stamp desc,b.id desc"),
-                local=local,locale=language_policy(local),theme=deployment_theme(),host={k:v for k,v in engine.HOST.items() if k!='exe'},ready=model.available(engine.HOST),labels=editor.LABEL,kinds=engine.K)
+                smartRequests=True,local=local,locale=language_policy(local),theme=deployment_theme(),host={k:v for k,v in engine.HOST.items() if k!='exe'},ready=model.available(engine.HOST),labels=editor.LABEL,kinds=engine.K)
         if op=='new':
             if not local and a.get('cfg',{}).get('skills'):raise ValueError('请在电脑端设置技能')
             b=create(c,a['title'],a.get('seed',''),a.get('cfg',{}))
@@ -339,6 +342,8 @@ def _api(op,a,local):
         if op=='steps':
             j=engine.job(c,a['id'])
             if j['b']!=b:raise ValueError('任务与书稿不匹配')
+            import writing_intent
+            j['autoSkills']=writing_intent.receipt(c,j['id'])
             if j['kind']=='translate':j['translation']=translator.info(j)
             if j['kind'] in ('ask','review','edit'):
                 import review_batches

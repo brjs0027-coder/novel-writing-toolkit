@@ -123,6 +123,13 @@ def context(c,j):
                        '每字段最多 160 字，跟随界面语言。标有仅这次、今回だけ、Just this once 的意见一律排除。不要复述已有规则，不将情节变动、模型自己的写法或单次纠错当作偏好，证据不足时省略字段。')
     if s in ('review','ask') and habits.enabled(c,b) and habits.automatic(c,j['id']) and not habits.one_off(j['ask']):
         instructions+='\n本次已勾选自动完善写作 Skill。结合可见的原稿、作者修改与批注分析具体写作手法。仅在有作者依据时，将最明确、能跨段复用的一条写成有场景条件和例外边界的 styleHint。不会另行确认，证据不足务必不填。'
+    if j.get('kind')=='edit' and s in ('review','polish'):
+        # The target length belongs to drafting. It must not cause a short edit to grow a subplot.
+        ctx.pop('字数目标',None)
+        instructions+=('\n这次修订已有稿件。作者的本次要求和批注决定修改范围，Skill 仅用于表达。'
+                       '除非作者明确要求扩写或改变情节，保留原有篇幅、事件顺序、人物、时间、数字和结尾。'
+                       '不要引入新事实、设定、角色、事件、伏笔或后续情节。只改批注时，未涉及的段落逐字保留。'
+                       '短稿按短稿处理，事实不足时少列，不得为了凑条数扩写。')
     if '批注定位' in ctx:
         instructions+='\n批注定位按作者批注列表顺序从 1 编号，段号只计非空段，段内起始字从 1 算。仅处理对应原句所在位置，无法定位时不要猜测或改动同名句。'
     if sequence and len(sequence['spans'])>1:

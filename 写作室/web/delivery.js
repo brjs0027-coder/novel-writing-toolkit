@@ -167,7 +167,7 @@ AI 正在核对进度|AI is checking progress|AI が進捗を確認中
  const listHtml=(root,s)=>{root.innerHTML=s;return root}
  const fieldHtml=(key,label,x,length,multi=false)=>`<label>${text(label)}${multi?`<textarea data-field="${key}" rows="3" maxlength="${length}">${E(x)}</textarea>`:`<input data-field="${key}" value="${E(x)}" maxlength="${length}">`}</label>`
  let session=0
- async function open(kind,inject){
+ async function open(kind,inject,preset){
   await flush()
   if(!bookId)return
   const run=++session,original=bookId
@@ -485,7 +485,11 @@ AI 正在核对进度|AI is checking progress|AI が進捗を確認中
   }
   const pending=(await send('List',{kind})).some(j=>!complete(j.state))
   if(!live())return
-  if(pending){await historyList();return}
+  if(preset){
+   const range=preset.range==='all'?'all':{mode:'custom',text:preset.range}
+   if(!extract&&!sites.some(site=>site.id===preset.site))throw Error(ui('请选择投稿平台'))
+   batch.push(newItem(original,{range,...(extract?{focus:preset.focus}:{dest:preset.site})}))
+  }else if(pending){await historyList();return}
   await editBatch()
  }
  acts.publish=()=>open('publish')
@@ -495,6 +499,6 @@ AI 正在核对进度|AI is checking progress|AI が進捗を確認中
   tag.hidden=!(counts.waiting||counts.live)
   tag.textContent=counts.waiting?(counts.waiting>99?'99+':counts.waiting):'…'
  }
- window.craftStudio={open:inject=>open('extract',inject),badge}
+ window.craftStudio={prepare:p=>open(p.action,null,p),open:inject=>open('extract',inject),badge}
  setTimeout(async()=>{try{if(key&&B&&!offline)badge(await api('outboxBrief'))}catch{}},1200)
 })()

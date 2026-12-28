@@ -1,5 +1,26 @@
 'use strict'
 addWords(`
+规划大纲|Plan an outline|あらすじを作る
+根据我的灵感，拟一份大纲。|Draft an outline from my idea.|私のアイデアからあらすじを作って。
+写第一章|Write chapter one|第1話を書く
+根据我的灵感写第一章。|Write chapter one from my idea.|私のアイデアで第1話を書いて。
+交给 AI|Ask AI|AI に頼む
+想让 AI 做什么？比如，按批注改这一章…|What would you like AI to do? Try “Revise this chapter using my notes.”|AI に何を頼みますか？ 例「メモに沿ってこの話を直して」
+想让 AI 做什么？|What would you like AI to do?|AI に何を頼みますか？
+直接说想法，AI 会选合适的 Skill。选中一句，就只改那一句。|Describe your goal. AI will pick Skills for this request. Select text to limit the edit.|やりたいことを伝えると AI が Skill を選びます。選択した部分だけの修正もできます。
+正在理解要求、挑选 Skill…|Understanding your request and choosing Skills…|依頼に合う Skill を選んでいます…
+正在交给当前 AI…|Sending to your current AI…|接続中の AI に依頼しています…
+本次 Skill|Skills for this request|今回の Skill
+按批注改稿|Apply my notes|メモに沿って修正
+按我的批注改这一章，给我看对比。|Revise this chapter using my notes and show me the changes.|メモに沿ってこの話を修正し、変更点を見せて。
+续写下一章|Write next chapter|次の話を書く
+接着写下一章，先给我看草稿。|Write the next chapter and show me the draft.|続きを一話書いて、下書きを見せて。
+翻译本章|Translate chapter|この話を翻訳
+把这一章翻译成|Translate this chapter into|この話の翻訳先は
+翻译所选章节|Translate selected chapters|選択した話を翻訳
+按这次要求选择 Skill，处理相关章节。原稿保留，可能使用云端额度。|AI chooses Skills and works on the relevant chapters. Originals are kept. Cloud usage may apply.|依頼に合う Skill を選び、対象の話を処理します。原稿は残ります。クラウドの利用枠を消費する場合があります。
+没有看懂这次要求，请换一种说法。原稿未改动。|Please rephrase your request. The original is unchanged.|依頼の内容を言い換えてください。原稿は変更されていません。
+书稿、部署或技能已变化，请重新提交。|The draft, AI or Skills changed. Please send again.|原稿、接続先の AI または Skill が変わりました。もう一度送信してください。
 书架|Bookshelf|本棚
 可拖拽 · 可移动|Drag to move|ドラッグで移動
 使用教程|How to use|使い方

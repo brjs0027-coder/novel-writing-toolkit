@@ -75,6 +75,9 @@ class HostPromptTest(unittest.TestCase):
             self.assertEqual(cmd[cmd.index('--output-format') + 1], 'json')
         else:
             self.assertIn('--sandbox', cmd)
+            denied = json.loads(cmd[cmd.index('--settings')+1])['permissions']['deny']
+            for capability in ('command','read_file','write_file','read_url','execute_url','mcp'):
+                self.assertIn(capability+'(*)',denied)
             self.assertIn('--disable-slash-commands', cmd)
             for flag in ('--input-format', '--output-format'):
                 self.assertEqual(cmd[cmd.index(flag) + 1], 'stream-json')

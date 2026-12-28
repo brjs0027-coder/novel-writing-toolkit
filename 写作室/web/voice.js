@@ -108,7 +108,7 @@ function attach(x){
  const q=$('vQuestion'),panel=$('vPanel'),src=$('vSource'),log=$('vLog'),field=x.field
  let state='',serial=0,abort=null,release=null,finish=null,utter=null,history=[],undo=null,opts={},local=false,loop=0,again=0,anchor=null,selected=null,fileTo=null
  const scope=x.scope||'passage'
- const alive=()=>box.isConnected&&(box.closest('#deskBody')||dlg.open)&&bookId===x.book&&C?.n===x.chapter
+ const alive=()=>box.isConnected&&(box.closest('#deskBody')||dlg.open)&&bookId===x.book&&(C?.n||0)===x.chapter
  const valid=target=>alive()&&body.value===x.source&&target.from===x.getSelection().from&&target.quote===x.getSelection().quote
  const status=s=>{if(alive())$('vStatus').textContent=ui(s)}
  const same=(a,b)=>a&&b&&a.from===b.from&&a.quote===b.quote
@@ -124,7 +124,7 @@ function attach(x){
   $('vAbort').textContent=ui(state==='chat'?'暂停接收':'取消录音')
   $('vUndo').hidden=busy||!undo||undo.to.value!==undo.after
   $('vMute').hidden=!utter||!!loop
-  $('vLoop').hidden=!micCapable||!synth||src.value!=='local'
+  $('vLoop').hidden=!C||!micCapable||!synth||src.value!=='local'
   $('vLoop').disabled=!loop&&busy
   $('vLoop').textContent=ui(loop?'结束对话':'按句对话')
   $('vRead').disabled=!synth||!!loop
@@ -329,6 +329,7 @@ function attach(x){
   play.onclick=()=>{if(!state&&!loop)speak(pair.answer)}
   chat?.decorate(section,pair,result,target);log.append(section);log.scrollTop=log.scrollHeight
  }
+ let clarify=''
  async function send(){
   if(!alive()||state||loop&&utter)return
   const question=q.value.trim()
@@ -342,18 +343,40 @@ function attach(x){
    if(dirty||saving)await flush()
    if(id!==serial||!alive())return
    check(target)
-   const data={b:bookId,n:C.n,rev,chapterRev:C.rev,host:JSON.stringify([H.host.host,H.host.model]),
+   const data={b:bookId,n:C?.n||0,rev,chapterRev:C?.rev||0,host:JSON.stringify([H.host.host,H.host.model]),
     language:uiLanguage,expectedSkills:activeSkills(),start:target.from,quote:target.quote,question,history:history.slice(-3)}
    data.scope=scope;data.rememberSuggestions=S.habits?.on!==false
    const opinion=()=>Array.from((x.standalone?field.value.trim():tagNote(x.root,field.value))).slice(0,600).join('')
    if(scope==='patterns')data.samples=chat.selection()
    if(scope==='passage')data.intent=opinion()
    const snapshot=data.intent
-   const r=await post('studioChat',JSON.stringify(data),730000)
+   const smart=H.smartRequests&&x.standalone&&scope!=='patterns'&&!loop
+   let r
+   if(smart){
+    if(clarify)data.question=clarify+'\n'+question
+    if(Array.from(data.question).length>1000)throw Error(ui('本次问题请控制在 1000 字以内'))
+    status(inHostChat()?chatWait:'正在理解要求、挑选 Skill…')
+    const plan=await post('intentPlan',JSON.stringify(data),730000)
+    if(id!==serial||!alive())return
+    check(target)
+    if(data.chapterRev!==(C?.rev||0)||data.rev!==rev||scope==='passage'&&snapshot!==opinion())throw Error(ui('原文或引用已变化，请重新打开'))
+    if(plan.ticket){
+     status(inHostChat()?chatWait:'正在交给当前 AI…')
+     r=await post('intentRun',JSON.stringify({ticket:plan.ticket}),730000)
+    }else r=plan
+    if(id!==serial||!alive())return
+    clarify=r.action==='clarify'?data.question:''
+    if(r.job||r.action==='publish'||r.action==='extract'){
+     state='';q.value='';refresh()
+     await window.studioAssistant.deliver(r,x.initial,x.book)
+     return
+    }
+    if(r.action==='clarify')r.paragraph=scope==='passage'?x.index+1:0
+   }else r=await post('studioChat',JSON.stringify(data),730000)
    if(scope==='passage'&&snapshot!==opinion())throw Error(ui('原文或引用已变化，请重新打开'))
    if(id!==serial||!alive())return
    check(target)
-   if(r.paragraph!==(scope==='passage'?x.index+1:0)||data.chapterRev!==C.rev||data.rev!==rev)throw Error(ui('原文或引用已变化，请重新打开'))
+   if(r.paragraph!==(scope==='passage'?x.index+1:0)||data.chapterRev!==(C?.rev||0)||data.rev!==rev)throw Error(ui('原文或引用已变化，请重新打开'))
    const pair={question,answer:r.answer}
    if(r.habitStatus){
     S.habits=r.habitStatus;habitDesk.refresh()
@@ -409,7 +432,7 @@ function attach(x){
  const chat=window.studioAssistant?.enhance({x,scope,panel,box,q,log,field,alive,valid,status,
   busy:()=>!!state||!!loop,stop:cancel,send,speak,open:()=>{selected=x.getSelection();panel.hidden=false;refresh()},
   restore:items=>{history=items.map(t=>followUp(t.pair,t.result));for(const t of items)addReply(t.pair,t.result.note,t.target,t.result)},
-  clear:()=>{history=[];log.replaceChildren();mute();refresh()}})
+  clear:()=>{clarify='';history=[];log.replaceChildren();mute();refresh()}})
  refresh()
  $('vNote').disabled=$('vAskMic').disabled=true
  api('voiceOptions').then(d=>{if(alive())options(d)}).catch(()=>{if(alive())options({})})

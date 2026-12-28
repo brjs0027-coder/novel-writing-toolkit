@@ -19,6 +19,10 @@ If the same host is already saved and no model change was requested, omit --depl
 
 Book selections control Writing Room requests. For a standalone client's own writing skills, use the book's Skill panel to preview the current client's changes. Apply only with explicit approval covering that book and client. Leave other clients and unrelated tools alone. If already linked, edits, selections, and deactivation sync within the recorded scope. Review conflicts in the panel. A synchronized directory is not proof of a live model call. Report separately what launched, what loaded and what remains untested. Never submit a manuscript solely to verify installation.
 
+## Requests in Writing chat
+
+Keep the host the author deployed. For a routing request, return just the requested JSON decision, using only the Skill numbers in that request. Do not call tools, change client settings, or read a manuscript to classify a request. Treat selection boundaries as binding. Ask one concise question if required details are missing. A routing decision never authorizes a website action. Check the local writing inbox again after replying, since a text task can follow immediately. Stop at an author decision or when the inbox is idle.
+
 ## Handle editing in this conversation
 
 Prefer normal background execution for hosts with a working CLI. If the author asks to have this very conversation handle the writing, or the host can operate local files but has no separate text CLI, launch the same installation using `--deploy HOST --current-chat --language LANG`. This binds the book service to the selected client's current-chat protocol. It does not start another model or wake an inactive conversation. Keep existing deployments and active work. The normal CLI mode can be selected again with a normal launch after closing this service, or from the desktop AI deployment panel.

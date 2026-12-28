@@ -244,12 +244,13 @@ acts.task=async(id,el,pick=0,refreshOnly=false)=>{
  ['paused','failed'].includes(st)?btn('control','从此步继续','primary','resume'):
  ['queued','running'].includes(st)?btn('control','暂停','minor','pause','pause'):''
  if(j.kind==='edit'&&st==='waiting'&&j.stage==='polish')controls=btn('compareAI',j.mix?'继续对比修改':'对比修改','primary',id,'compare')+(j.mix?'':btn('control','采用整篇改稿','minor','approve'))
- modal(ui('创作过程 · {0}',ui(roomDesk.kind(j.kind))),`<div class="stack"><div class="box taskIntro"><div id="taskPet"></div><div class="row"><span class="pill">${panelUi(states[st])}</span><b>${panelUi('第 {0} / {1} 章',j.n,j.goal)} · ${panelUi(roomDesk.stage(j.stage))}</b><em></em>${btn('task','刷新','link',id,'sync')}</div>
+ modal(ui('创作过程 · {0}',ui(j.translation?.scope?'翻译所选章节':roomDesk.kind(j.kind))),`<div class="stack"><div class="box taskIntro"><div id="taskPet"></div><div class="row"><span class="pill">${panelUi(states[st])}</span><b>${panelUi('第 {0} / {1} 章',j.n,j.goal)} · ${panelUi(roomDesk.stage(j.stage))}</b><em></em>${btn('task','刷新','link',id,'sync')}</div>
  ${inHostChat()&&st==='running'?'<div class="box" role="status">'+panelUi(chatWait)+'</div>':''}
  ${j.progress?'<p class="mut">'+panelUi(j.progress.type==='material'?'正在整理改稿记录 · {0} / {1}':'正在处理本章 · {0} / {1}',j.progress.now,j.progress.total)+'</p>':''}
  ${j.translation?'<div class="row"><p>'+panelUi(j.translation.target)+' · '+panelUi('已完成 {0} 章',j.translation.completed)+(j.translation.scope?'<br><small>'+panelUi('译文顺序对应原书的 {0} 章',j.translation.scope)+(j.state==='done'?'':' · '+panelUi('原书第 {0} 章',j.translation.sourceChapter))+'</small>':'')+'</p>'+btn('book','打开独立译本','minor',j.translation.book)+'</div>':''}
  <p class="mut">${tokens?panelUi('{0} tokens（含缓存）',tokens.toLocaleString()):''}${j.due>Date.now()/1000?' · '+panelUi('计划于 {0}',fmt(j.due)):''}</p>
- ${requestSummary(j)}${j.msg?'<p class="danger">'+E(taskMessage(j.msg))+'</p>':''}
+  ${j.autoSkills?.length?'<p class="mut intentSkills">'+panelUi('本次 Skill')+' · '+E(j.autoSkills.map(name=>ui(name)).join(' · '))+'</p>':''}
+  ${requestSummary(j)}${j.msg?'<p class="danger">'+E(taskMessage(j.msg))+'</p>':''}
  <div class="row">${controls}${finished?'':btn('control','停止任务','link danger','cancel')}${finished&&S.chapters[j.n-1]?btn('jump','阅读该章','link',j.n):''}</div></div>
  <div class="row" id="trail">${a.steps.map(x=>btn('step',x.n+' · '+ui(roomDesk.stage(x.stage)),'minor',x.id)).join('')}</div>
  <div id="record">${panelUi(a.steps.length?'读取中…':'已提交。关掉窗口后，点「进度与结果」就能回来查看。')}</div></div>`,true)

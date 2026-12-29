@@ -14,12 +14,12 @@ def run(folder):
     model.run=lambda *a,**kw: (_ for _ in ()).throw(AssertionError("No model calls in this test"))
     engine.HOST=dict(host='antigravity',actor='Gemini',model='',exe='offline-test',label='Antigravity')
     catalog=service.api('skillCatalog',{},False)
-    assert len(catalog)==72
+    assert len(catalog)==63
     assert all(row['bundled'] and row['group']!='其他工具' for row in catalog)
     public={lang:{x['publicNo']:x['key'] for x in catalog if x['publicNo'] and x['language']==lang} for lang in sc.LANGUAGES}
     paths=sc.paths(model.DATA)
     idx=sc._bundle()
-    assert len(paths)==len(idx)==72 and all(set(v)==set(range(1,22)) for v in public.values())
+    assert len(paths)==len(idx)==63 and all(set(v)==set(range(1,22)) for v in public.values())
     for key,row in idx.items():
         f=root/row['file']
         assert f==paths[key] and hashlib.sha256(f.read_text('utf8').encode()).hexdigest()==row['sha256']
@@ -32,7 +32,7 @@ def run(folder):
         profiles=sc.profiles(model.DATA,source,False)
         for lang,d in profiles.items():
             assert d['keys']==[public[lang][n] for n in range(1,22)] and not d['disabled']
-    print('PASS 72 bundled editions, 21 public families × 3 source × 3 target languages')
+    print('PASS 63 bundled editions, 21 public families × 3 source × 3 target languages')
     for lang,entries in public.items():
         for i in range(1,22,3):
             keys=[entries[n] for n in range(i,i+3)]
@@ -83,10 +83,9 @@ def run(folder):
     # survives both the limited and the expanded request, including aliases.
     seen=set()
     for language in sc.LANGUAGES:
-        pool=[k for k,row in idx.items() if row['language']==language and (
-              row['number'] in (2,3,4,5,21,*range(7,19)) or
-              row['family'] in ('web-novel-prose-craft','pragmatic-leader-protagonist'))]
-        assert len(pool)==19
+        pool=[k for k,row in idx.items() if row['language']==language and
+              row['number'] in (2,3,4,5,21,*range(7,19))]
+        assert len(pool)==17
         for offset in range(0,len(pool),6):
             keys=(pool+pool)[offset:offset+6]
             short=sc.material(model.DATA,keys)
@@ -100,8 +99,8 @@ def run(folder):
                 assert len(first)>20 and first in short[k] and first in shared[k],(language,k)
                 seen.add(k)
             assert len(model.enc(ctx))<=69000
-    assert len(seen)==57
-    print('PASS 57 complete lead instructions in six-Skill combinations, both limited and long-chapter contexts')
+    assert len(seen)==51
+    print('PASS 51 complete lead instructions in six-Skill combinations, both limited and long-chapter contexts')
     # Even with a matching filename, a private installation gets no PUBLIC badge or higher budget.
     native=sc.HOME/'.gemini/config/skills/carbon-pure-novel-craft/SKILL.md'
     native.parent.mkdir(parents=True)

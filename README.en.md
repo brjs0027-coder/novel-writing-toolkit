@@ -34,7 +34,7 @@ Routing uses one additional request to the same AI. It asks a follow-up if a det
 
 - **Revise** a paragraph directly or leave a note attached to it. Where dictation is available, check the transcript before saving it to the paragraph.
 - **Send to AI** for comments or a revised draft. **Compare** opens both versions in the reading area. Choose the wording for each paragraph or type your own.
-- **Skills** lets you combine up to six methods per book from a library that includes 21 public MAX Skills in all three languages. Create your own on the computer, edit a copy or turn a Skill off. You can also let the assistant learn preferences from your notes and edits for this book.
+- **Skills** lets you combine up to six methods per book from a library that includes 21 public MAX Skills in all three languages. The public filter shows only bundled editions. Locally discovered and user-created Skills are separate from the download. Create your own on the computer, edit a copy or turn a Skill off. You can also let the assistant learn preferences from your notes and edits for this book.
 - **Continue with AI** starts after the last chapter. Choose how many chapters to draft and when to stop for your review. **Progress & results** lets you read, pause and resume. The assistant can also compile characters, events and unresolved clues from existing chapters.
 - **Book tools** includes translation, export and submission. Translate a range of chapters into a separate book. Submission requires a connected AI with browser access and a signed-in publishing account. Check the platform’s receipt for the outcome.
 

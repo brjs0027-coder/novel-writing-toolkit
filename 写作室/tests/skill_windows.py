@@ -20,6 +20,7 @@ def run(binary, folder, shots):
     work.mkdir()
     binary = shutil.copy2(binary, work/'写作室.exe')
     shutil.copytree(ROOT/'web', work/'web')
+    shutil.copytree(ROOT/'author_toolkit', work/'author_toolkit')
     shutil.copytree(ROOT/'builtin_skills', work/'builtin_skills')
     shutil.copy2(ROOT/'example.json', work/'example.json')
     paths = {}
@@ -29,12 +30,12 @@ def run(binary, folder, shots):
         marker = '---\nname: '+ID+'\ndescription: 写作与修改\n---\n保留作者的批注。'+secrets.token_hex(16)
         dst.write_bytes(marker.encode())
         paths[label] = dst, marker
-    env = dict(os.environ, XINGJIAN_DATA=str(data), XINGJIAN_TOOLKIT=str(home/'empty'),
+    env = dict(os.environ, XINGJIAN_DATA=str(data), XINGJIAN_TOOLKIT=str(work/'author_toolkit'),
                USERPROFILE=str(home), HOME=str(home))
     with socket.socket() as sock:
         sock.bind(('127.0.0.1',0))
         port = sock.getsockname()[1]
-    p = sp.Popen([binary,'--silent','--port',str(port),'--deploy','codex'], cwd=work,
+    p = sp.Popen([binary,'--silent','--port',str(port),'--deploy','codex','--language','zh'], cwd=work,
                  env=env,creationflags=sp.CREATE_NEW_PROCESS_GROUP|sp.CREATE_NO_WINDOW)
     try:
         for _ in range(150):
@@ -49,7 +50,12 @@ def run(binary, folder, shots):
             errors = []
             t.on('pageerror', lambda e: errors.append(str(e)))
             t.goto('http://127.0.0.1:%d/'%port)
+            from shelf_actions import choose_book
+            choose_book(t)
             t.wait_for_function('()=>!!C && !changing && H.local')
+            rows = t.evaluate("api('skillCatalog')")
+            assert len(rows)==66 and sum(bool(x['publicNo']) for x in rows)==63
+            assert all(not x['bundled'] for x in rows if x['name']==ID)
             # Refuse to perform any native mutation until all three roots are proven isolated.
             for label,(dst,marker) in paths.items():
                 if t.evaluate("key=>api('skillRead',{key}).then(x=>x.text)",label+'/'+ID)!=marker:

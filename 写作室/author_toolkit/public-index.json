@@ -33,44 +33,12 @@
    "sha256": "afe150a7ece4eabd804983f99fb0368a15db892bf173b5640ec41b173ea65755",
    "references": {}
   },
-  "内置/pragmatic-leader-protagonist-en": {
-   "number": 0,
-   "family": "pragmatic-leader-protagonist",
-   "language": "en",
-   "file": "builtin_skills/pragmatic-leader-protagonist-en/SKILL.md",
-   "sha256": "8f5a621dd7071b5a21626b20439c1d76dc80be9add251fda8051f9e2031e65dc",
-   "references": {}
-  },
   "内置/protagonist-persona-extractor-en": {
    "number": 5,
    "family": "protagonist-persona-extractor",
    "language": "en",
    "file": "builtin_skills/protagonist-persona-extractor-en/SKILL.md",
    "sha256": "f7f218ddf132c7fa0a89a594b09737c07c7a22954005e56f4a985c3769701c6c",
-   "references": {}
-  },
-  "内置/review-habit-extractor": {
-   "number": 0,
-   "family": "review-habit-extractor",
-   "language": "zh",
-   "file": "builtin_skills/review-habit-extractor/SKILL.md",
-   "sha256": "ca9ee33d9645133f7ca4264772cd10273b4b30f81a2766795c695519c43956e3",
-   "references": {}
-  },
-  "内置/review-habit-extractor-en": {
-   "number": 0,
-   "family": "review-habit-extractor",
-   "language": "en",
-   "file": "builtin_skills/review-habit-extractor-en/SKILL.md",
-   "sha256": "ea85c565b5d4e7af509b3f7373753d3c85ccdbeb4a1f9ad6416ef94edd4665e6",
-   "references": {}
-  },
-  "内置/review-habit-extractor-ja": {
-   "number": 0,
-   "family": "review-habit-extractor",
-   "language": "ja",
-   "file": "builtin_skills/review-habit-extractor-ja/SKILL.md",
-   "sha256": "d4c4ba3d0483afadf0b0e2fc88ad71f413fcb7d69078f8b43d68090db8a6f096",
    "references": {}
   },
   "小说工具箱/novel-layered-architecture-framework": {
@@ -103,14 +71,6 @@
    "language": "zh",
    "file": "author_toolkit/04_主角风格Skill_iron-pragmatist-protagonist.md",
    "sha256": "08f43d8d5086c85857815b73f42fb621ef0ee9091f1ba17cd601689ae9773d99",
-   "references": {}
-  },
-  "小说工具箱/pragmatic-leader-protagonist": {
-   "number": 0,
-   "family": "pragmatic-leader-protagonist",
-   "language": "zh",
-   "file": "author_toolkit/04_主角风格Skill_pragmatic-leader-protagonist.md",
-   "sha256": "d0690a1583a019fce52558e6dc120530602bcb658f8a88f22848e0106b5f1a9c",
    "references": {}
   },
   "小说工具箱/protagonist-persona-extractor": {
@@ -411,28 +371,12 @@
    "sha256": "b58643ddbbad081be391dc1efa0e732d216b7fff7a87f54afb325e6af9c13ecb",
    "references": {}
   },
-  "小说工具箱/pragmatic-leader-protagonist-ja": {
-   "number": 0,
-   "family": "pragmatic-leader-protagonist",
-   "language": "ja",
-   "file": "author_toolkit/ja-skills/pragmatic-leader-protagonist-ja/SKILL.md",
-   "sha256": "734e1c1ecc4d1b8bad9439acd4cf5b2a29964cf3696e0e4573b5d5b7afac605c",
-   "references": {}
-  },
   "小说工具箱/protagonist-persona-extractor-ja": {
    "number": 5,
    "family": "protagonist-persona-extractor",
    "language": "ja",
    "file": "author_toolkit/ja-skills/protagonist-persona-extractor-ja/SKILL.md",
    "sha256": "fc40070d9d84bc902f4451c4f872162317e6128a376de5730319a1fee7613c3e",
-   "references": {}
-  },
-  "小说工具箱/web-novel-prose-craft-ja": {
-   "number": 0,
-   "family": "web-novel-prose-craft",
-   "language": "ja",
-   "file": "author_toolkit/ja-skills/web-novel-prose-craft-ja/SKILL.md",
-   "sha256": "de6046f00718ebedcd1bf150972db5970140c0c729c6dbce887ecb83fd2ef25c",
    "references": {}
   },
   "小说工具箱/western-historical-craft-ja": {
@@ -559,14 +503,6 @@
    "sha256": "bf57e550ea264d1addf9334b522705502c33123e41c2b6d570ae267b1b704ebf",
    "references": {}
   },
-  "小说工具箱/web-novel-prose-craft-en": {
-   "number": 0,
-   "family": "web-novel-prose-craft",
-   "language": "en",
-   "file": "author_toolkit/en-skills/web-novel-prose-craft-en/SKILL.md",
-   "sha256": "a9412dc22a7a1a467870bf1c3adfe4d3e3f52c42149a45e45c7f0984e9331c26",
-   "references": {}
-  },
   "小说工具箱/western-historical-craft-en": {
    "number": 16,
    "family": "western-historical-craft",
@@ -589,14 +525,6 @@
    "language": "zh",
    "file": "author_toolkit/zh-skills/english-webnovel-craft-zh/SKILL.md",
    "sha256": "b50f145f52f5d45c50c44b5aee502780a35fc96526357232b30c52a5ac4c8095",
-   "references": {}
-  },
-  "小说工具箱/web-novel-prose-craft-zh": {
-   "number": 0,
-   "family": "web-novel-prose-craft",
-   "language": "zh",
-   "file": "author_toolkit/zh-skills/web-novel-prose-craft-zh/SKILL.md",
-   "sha256": "c34e450c30bf68be9e4967bdd7d654e0506d755886bcd55cc404bc886569909a",
    "references": {}
   }
  }

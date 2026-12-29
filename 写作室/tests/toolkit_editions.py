@@ -14,24 +14,24 @@ def run():
     engine.HOST=dict(host='codex',model='',label='Codex',exe='fake',actor='GPT')
     items=sc.catalog(store.DATA)
     kinds={x['family'] for x in items}
-    assert len(items)==72 and len(kinds)==24,(len(items),len(kinds))
+    assert len(items)==63 and len(kinds)==21,(len(items),len(kinds))
     zh={x['family']:x['key'] for x in items if x['language']=='zh'}
-    assert len(zh)==24
+    assert len(zh)==21
     match=sc.profiles(store.DATA,list(zh.values()))
     for lang in ('zh','en','ja'):
-        assert len(match[lang]['keys'])==24 and not match[lang]['disabled']
+        assert len(match[lang]['keys'])==21 and not match[lang]['disabled']
         assert set(x['family'] for x in items if x['key'] in match[lang]['keys'])==kinds
         assert all(x['language']==lang for x in items if x['key'] in match[lang]['keys'])
-    print('PASS all 24 bundled writing families × 3 languages have exactly one usable edition each')
-    native=store.DATA/'.gemini/config/skills/web-novel-prose-craft'
+    print('PASS all 21 bundled writing families × 3 languages have exactly one usable edition each')
+    native=store.DATA/'.gemini/config/skills/carbon-pure-novel-craft'
     native.mkdir(parents=True)
-    private='---\nname: web-novel-prose-craft\nlanguage: zh\n---\n只保留这台电脑上的私有修改。'
+    private='---\nname: carbon-pure-novel-craft\nlanguage: zh\n---\n只保留这台电脑上的私有修改。'
     (native/'SKILL.md').write_text(private,'utf8')
-    chosen='反重力/web-novel-prose-craft'
+    chosen='反重力/carbon-pure-novel-craft'
     versions=sc.profiles(store.DATA,[chosen])
     assert versions['zh']['keys']==[chosen]
     for lang in ('en','ja'):
-        assert versions[lang]['keys']==['小说工具箱/web-novel-prose-craft-'+lang]
+        assert versions[lang]['keys']==['小说工具箱/carbon-pure-novel-craft-'+lang]
     skill_library.handle(store.DATA,'skillToggle',dict(key=chosen,enabled=False),True)
     assert all(not lang['keys'] for lang in sc.profiles(store.DATA,[chosen]).values())
     skill_library.handle(store.DATA,'skillToggle',dict(key=chosen,enabled=True),True)

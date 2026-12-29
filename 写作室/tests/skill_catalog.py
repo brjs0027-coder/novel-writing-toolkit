@@ -39,7 +39,7 @@ def run(folder):
     extra=seed(sc.HOME/'.codex/skills','forge-assistant')
     seed(sc.HOME/'.claude/skills','author-style-skill-extractor',6000)
     seed(sc.HOME/'.gemini/config/skills','protagonist-persona-extractor',10000)
-    seed(sc.HOME/'.gemini/config/skills','web-novel-prose-craft')
+    seed(sc.HOME/'.gemini/config/skills','novel-three-layer-architect')
     seed(sc.HOME/'.gemini/config/skills','novel-market-topic-scout')
     seed(data/'skills','japanese-to-chinese-novel-craft',16400)
     fixture(folder/'toolkit/10_testSkill_english-to-chinese-novel-craft.md','english-to-chinese-novel-craft')
@@ -116,7 +116,7 @@ def run(folder):
                     p.screenshot(path=WORK/('skill-phone.png' if mobile else 'skill-desktop.png'))
                 assert p.evaluate("['dialog','panel','choices','skillPicker'].every(k=>$(k).scrollWidth<=$(k).clientWidth+1)")
                 if mobile:
-                    assert p.evaluate('B.cfg.skills.length')==3
+                    assert p.evaluate('B.cfg.skills.length')==2
                     assert '其他工具' not in p.inner_text('#skCategories')
                     p.tap('#skRemoveAll')
                     p.tap('#skPresets button:has-text("日译中")')
@@ -129,8 +129,8 @@ def run(folder):
                     assert '双行描述' in p.inner_text('#choices') and not p.locator('#choices script').count()
                     p.select_option('#skCategories','')
                     p.click('#skPresets button:has-text("改稿提炼")')
-                    assert p.locator('#skSelected button').count()==3
-                    for i in range(4):p.locator('.skItem input:not(:checked):enabled').first.click()
+                    assert p.locator('#skSelected button').count()==2
+                    for i in range(5):p.locator('.skItem input:not(:checked):enabled').first.click()
                     assert p.locator('#skSelected button').count()==6 and '最多' in p.inner_text('#skMessage')
                     p.click('#skRemoveAll')
                     p.click('#skPresets button:has-text("改稿提炼")')
@@ -138,7 +138,7 @@ def run(folder):
                 p.wait_for_function('()=>!dlg.open || !!document.querySelector("#panel .notice")')
                 assert p.evaluate('!dlg.open'),(mobile,p.inner_text('#panel .notice'),errors)
                 current=p.evaluate('B.cfg.skills')
-                assert set(current)==set(['星笺/japanese-to-chinese-novel-craft','反重力/web-novel-prose-craft'] if mobile else chosen),current
+                assert set(current)==set(['星笺/japanese-to-chinese-novel-craft','反重力/novel-three-layer-architect'] if mobile else [k for k in chosen if 'review-habit' not in k]),current
                 context.close()
             browser.close()
             assert not errors,errors
@@ -146,7 +146,7 @@ def run(folder):
             assert store.book(c,b)['cfg']['skills']==current
             j=engine.submit(c,b,'ask',1,'本章有哪些翻译问题？')
             prompt=editor.context(c,engine.job(c,j))
-            assert '隐私内容 japanese-to-chinese-novel-craft' in prompt and '隐私内容 web-novel-prose-craft' in prompt
+            assert '隐私内容 japanese-to-chinese-novel-craft' in prompt and '隐私内容 novel-three-layer-architect' in prompt
             assert '隐私内容 forge-assistant' not in prompt
         print('PASS desktop and paired phone presets, search, 6-item cap, separate permissions and selected Skill context')
     finally:

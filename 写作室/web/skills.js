@@ -1,6 +1,7 @@
 'use strict';
 (()=>{
  addWords(`
+逐段审改|Paragraph review|段落ごとに推敲
 MAX 公开 Skill|MAX’s public skills|MAX 公開スキル
 搜名称或编号|Name or ID|名前・番号
 已选 {0} 字。过长时保留首尾。|{0} characters. Long skills keep the start and end.|全{0}文字。長い場合は冒頭と末尾を残します。
@@ -42,8 +43,8 @@ AI 返回的内容不完整，已保留原有设置。|The AI reply was incomple
 客户端联动|Client sync|クライアント連携
 本书搭配有改动。请先保存搭配，再打开客户端联动。|Save the changes to this book’s skills before opening client sync.|この作品のスキル構成を保存してからクライアント連携を開いてください。
 反重力 CLI|Antigravity CLI|Antigravity CLI
-默认仅用于写作室任务。需要同步时，点击「客户端联动」。|Applies only to Writing Room tasks by default. Use Client sync to share.|通常は執筆室のタスクにのみ適用されます。同期には「クライアント連携」を使います。
-默认仅用于写作室任务。技能管理与客户端联动请在电脑上设置。|Applies only in Writing Room by default. Manage skills and client sync on your computer.|通常は執筆室内でのみ有効です。スキル管理とクライアント連携はパソコンで設定してください。
+「MAX 公开 Skill」只显示随软件发布的版本。本机扫描和自建的 Skill 不随软件发布。|MAX’s public skills shows only the releases bundled with the app. Skills found or created locally stay out of the download.|「MAX 公開スキル」には同梱版のみ表示されます。端末で見つかったスキルや自作スキルは配布されません。
+可选择电脑上的写作 Skill。点「MAX 公开 Skill」只看随软件发布的版本。|Select writing skills from your computer. MAX’s public skills shows only bundled editions.|パソコン上のスキルを選べます。「MAX 公開スキル」には同梱版のみ表示されます。
 保存本书搭配时也将同步到 {0}。|Saving this book’s skills also syncs them to {0}.|この作品のスキル構成を保存すると {0} にも同期されます。
 已开启联动的客户端也会跟随调整。|Linked clients will also be updated.|連携中のクライアントにも変更が反映されます。
 未改动时保留原选择。|Unchanged selections are kept.|変更しない限り元の選択を保持します。
@@ -115,14 +116,14 @@ AI 返回的内容不完整，已保留原有设置。|The AI reply was incomple
  const groups=['习惯提炼','写作精修','翻译改写','构思规划','人物设定','题材考据','其他工具']
  const presets=[
   ['4C 直写','carbon-pure-novel-craft','novel-three-layer-architect'],
-  ['改稿提炼','review-habit-extractor','author-style-skill-extractor','protagonist-persona-extractor'],
+  ['改稿提炼','author-style-skill-extractor','protagonist-persona-extractor'],
   ['长篇开书','novel-layered-architecture-framework','novel-three-layer-architect','novel-market-topic-scout'],
-  ['去 AI 腔','web-novel-prose-craft','novel-three-layer-architect'],
-  ['日译中','japanese-to-chinese-novel-craft','web-novel-prose-craft'],
-  ['英译中','english-to-chinese-novel-craft','web-novel-prose-craft'],
+  ['逐段审改','multi-model-novel-pipeline','novel-three-layer-architect'],
+  ['日译中','japanese-to-chinese-novel-craft','novel-three-layer-architect'],
+  ['英译中','english-to-chinese-novel-craft','novel-three-layer-architect'],
   ['中英转日','japanese-webnovel-craft','foreign-to-japanese-webnovel-craft'],
   ['转英文','english-webnovel-craft'],
-  ['历史人物','chinese-historical-craft','pragmatic-leader-protagonist']
+  ['历史人物','chinese-historical-craft','iron-pragmatist-protagonist']
  ]
  const unique=a=>[...new Set(a)]
  const languageLabel=locale=>ui(({zh:'简体中文',en:'英语',ja:'日语'})[locale]||'其他')
@@ -265,7 +266,7 @@ AI 返回的内容不完整，已保留原有设置。|The AI reply was incomple
   $('skSource').closest('.skFilter').classList.toggle('skPublicMode',!!s.publicOnly)
   const rows=(s.publicOnly?published:s.catalog).filter(x=>(!source||x.source===source)&&query.every(q=>
    x.publicNo&&/^#?\d{1,2}$/.test(q)?x.publicNo===Number(q.replace('#','')):x.search.includes(q)))
-  const matches=(x,g)=>g==='all'||(g==='disabled'?!x.enabled:g?x.group===g:x.group!=='其他工具')
+  const matches=(x,g)=>g==='all'||(g==='disabled'?!x.enabled:g?x.group===g:x.group!=='其他工具'&&(!x.bundled||x.language===ui.lang||!!query.length))
   const pool=s.publicOnly?published:s.catalog
   const filters=[...(s.publicOnly?['']:['','all']),...groups.filter(g=>pool.some(x=>x.group===g))]
   if(pool.some(x=>!x.enabled))filters.push('disabled')
@@ -579,7 +580,7 @@ AI 返回的内容不完整，已保留原有设置。|The AI reply was incomple
    s.group=''
   }else if(sources.includes(source))$('skSource').value=source
   $('skScope').textContent=effects.length?ui('保存本书搭配时也将同步到 {0}。',effects.map(host=>ui(host)).join(' / ')):
-   ui(H.local?'默认仅用于写作室任务。需要同步时，点击「客户端联动」。':'默认仅用于写作室任务。技能管理与客户端联动请在电脑上设置。')
+   ui(H.local?'「MAX 公开 Skill」只显示随软件发布的版本。本机扫描和自建的 Skill 不随软件发布。':'可选择电脑上的写作 Skill。点「MAX 公开 Skill」只看随软件发布的版本。')
   if(H.local){
    const host=H.host.host, name={codex:'Codex',claude:'Claude',antigravity:ui('反重力')}[host]||H.host.label||host
    const link=links.find(row=>row.host===host),bound=link?.book===s.id

@@ -133,7 +133,9 @@ def run(stack,folder,pw):
                 p.click('[data-act=skCommitToggle]');ready(p)
                 assert p.locator('[data-public="21"] input').is_checked()
             p.click('#skPublic')
-            assert p.locator('#choices .skItem').count()==72
+            assert p.locator('#choices .skItem').count()==21
+            p.select_option('#skCategories','all')
+            assert p.locator('#choices .skItem').count()==63
             size(p)
             save(p)
         p.context.close()

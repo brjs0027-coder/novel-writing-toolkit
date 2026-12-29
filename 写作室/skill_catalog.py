@@ -128,9 +128,13 @@ def _edition(name,text):
 def _discover(data):
     for slug,text,_,_ in skill_library.entries(data):
         yield skill_library.SOURCE,slug,None,text
+    # App-owned folders use the distribution index. Client roots remain
+    # local sources and never acquire a public badge, even with the same ID.
+    index=_bundle()
     for org,root in _sources(data):
         for f,text in _files(root,'*/SKILL.md'):
             name=f.parent.name
+            if org=='内置' and index and not _verified(index,org+'/'+name,f,text):continue
             if name.startswith('wr-link-') and '<!-- writing-room managed edition -->' in text:continue
             if name.startswith('.') or len(name)>215 or any(ord(s)<32 for s in name):continue
             yield org,name,f,text
@@ -149,6 +153,7 @@ def _discover(data):
                 if folder.name in ('en-skills','ja-skills','日本語版_Skills') and _family(name)==name:
                     name+='-en' if folder.name=='en-skills' else '-ja'
                 if name in seen or not _known(name):continue
+                if root==ROOT/'author_toolkit' and index and not _verified(index,'小说工具箱/'+name,f,text):continue
                 seen.add(name)
                 yield '小说工具箱',name,f,text
 
@@ -196,7 +201,9 @@ def _bundle():
         if not path.is_file() or _link(path) or _link(path.parent) or path.stat().st_size>300_000:return {}
         payload=json.loads(path.read_text('utf8'))
         if isinstance(payload,dict) and payload.get('version')==1 and isinstance(payload.get('editions'),dict):
-            return payload['editions']
+            return {k:v for k,v in payload['editions'].items()
+                    if isinstance(v,dict) and type(v.get('number')) is int
+                    and 1<=v['number']<=21 and v.get('language') in LANGUAGES}
     except (OSError,ValueError,RuntimeError):pass
     return {}
 
